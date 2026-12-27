@@ -88,9 +88,18 @@ async function tiempo(request: Request, env: Env, ctx: ExecutionContext): Promis
   return res;
 }
 
+/* Dirección oficial: workers.dev y www redirigen aquí para que Google vea una sola web */
+const CANONICAL_HOST = "meteopals.com";
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
+    if (url.hostname === `www.${CANONICAL_HOST}` || url.hostname.endsWith(".workers.dev")) {
+      url.hostname = CANONICAL_HOST;
+      url.protocol = "https:";
+      url.port = "";
+      return Response.redirect(url.toString(), 301);
+    }
     if (url.pathname.startsWith("/api/tiempo/")) return tiempo(request, env, ctx);
     return env.ASSETS.fetch(request);
   },
