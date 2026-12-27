@@ -11,6 +11,7 @@ import {
   CloudSun,
   Droplets,
   RefreshCw,
+  Share2,
   Sunrise,
   Umbrella,
   Snowflake,
@@ -24,6 +25,7 @@ import Historico from "@/components/historico";
 import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
 import type { Dict } from "@/lib/dict";
+import { SITE_URL } from "@/lib/site";
 
 /* Platja de Pals (Baix Empordà). El punto marino está un poco mar adentro para que haya datos de agua. */
 const CACHE_KEY = "pals-tiempo-v1";
@@ -405,6 +407,24 @@ export default function Weather() {
   const ago = data ? Math.round((Date.now() - data.at) / 60000) : null;
   const agoText = ago == null ? "" : ago < 1 ? t.ui.justNow : ago < 60 ? t.ui.minAgo(ago) : t.ui.hAgo(Math.round(ago / 60));
   const uvToday = days[0]?.uv;
+  const [copied, setCopied] = useState(false);
+  /* Compartir: menú del móvil (WhatsApp, Telegram…) o, si no existe, copiar el enlace */
+  const share = async () => {
+    const url = `${SITE_URL}/${P.lang}`;
+    const emoji = today ? ["🌬️", "⛅", "👍", "☀️"][today.level] : "";
+    const text = today ? `${t.ui.shareText(today.title)} ${emoji}` : t.ui.shareTextPlain;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: "MeteoPals", text, url });
+      } catch {}
+      return;
+    }
+    try {
+      await navigator.clipboard.writeText(`${text} ${url}`);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2500);
+    } catch {}
+  };
   const flag = days[0] && bathingSeason(days[0].date) ? flagLevel(days[0]) : null;
 
   return (
@@ -421,15 +441,26 @@ export default function Weather() {
                 {cur ? `${sky(t, cur.weather_code).t} · ${t.ui.updated(agoText)}` : t.ui.loading}
               </p>
             </div>
-            <button
-              onClick={load}
-              disabled={loading}
-              aria-label={t.ui.refresh}
-              title={t.ui.refresh}
-              className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition hover:bg-white/30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-95 disabled:opacity-60"
-            >
-              <RefreshCw width={20} height={20} className={loading ? "animate-spin" : ""} />
-            </button>
+            <div className="flex shrink-0 gap-2">
+              <button
+                onClick={share}
+                aria-label={t.ui.share}
+                title={t.ui.share}
+                className="flex h-11 cursor-pointer items-center gap-1.5 rounded-full bg-white/20 px-3.5 text-sm font-semibold backdrop-blur-md transition hover:bg-white/30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-95"
+              >
+                <Share2 width={18} height={18} aria-hidden />
+                <span className="hidden min-[380px]:inline">{t.ui.share}</span>
+              </button>
+              <button
+                onClick={load}
+                disabled={loading}
+                aria-label={t.ui.refresh}
+                title={t.ui.refresh}
+                className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition hover:bg-white/30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-95 disabled:opacity-60"
+              >
+                <RefreshCw width={20} height={20} className={loading ? "animate-spin" : ""} />
+              </button>
+            </div>
           </div>
 
           {today && (
@@ -445,6 +476,12 @@ export default function Weather() {
                   <li key={w}>{w}</li>
                 ))}
               </ul>
+            </div>
+          )}
+
+          {copied && (
+            <div role="status" className="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 rounded-full bg-white px-5 py-3 text-sm font-semibold text-[#0a2a4f] shadow-2xl">
+              {t.ui.copied}
             </div>
           )}
 
