@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description: DESCRIPTION,
   alternates: { canonical: "/" },
   robots: { index: true, follow: true },
+  verification: { google: "C3YPzJazTTt6tnN77Od3IIfgdz8mqrdvDmNfTbfPxrU" },
   icons: { icon: "/favicon-64.png", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Pals", statusBarStyle: "black-translucent" },
   openGraph: {
