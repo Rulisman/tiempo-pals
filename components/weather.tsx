@@ -291,16 +291,20 @@ function Scene() {
   );
 }
 
-function Stat({ I, label, value, sub }: { I: LucideIcon; label: string; value: string; sub?: string }) {
+function Stat({ I, label, value, sub, href }: { I: LucideIcon; label: string; value: string; sub?: string; href?: string }) {
+  const Box = href ? "a" : "div";
   return (
-    <div className="rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-md">
+    <Box
+      href={href}
+      className={`rounded-3xl border border-white/15 bg-white/10 p-4 backdrop-blur-md ${href ? "transition hover:bg-white/20 focus-visible:outline-3 focus-visible:outline-orange-400" : ""}`}
+    >
       <div className="flex items-center gap-2 text-sm text-sky-100">
         <I width={16} height={16} aria-hidden />
         {label}
       </div>
       <div className="mt-1 text-3xl font-bold leading-tight">{value}</div>
       {sub && <div className="text-sm text-sky-100">{sub}</div>}
-    </div>
+    </Box>
   );
 }
 
@@ -513,7 +517,7 @@ export default function Weather() {
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <Stat I={Thermometer} label={t.ui.air} value={`${r(cur.temperature_2m)}°`} sub={t.ui.feels(r(cur.apparent_temperature))} />
-                <Stat I={Droplets} label={t.ui.water} value={water == null ? "–" : `${num(water)}°`} sub={t.ui.seaTemp} />
+                <Stat I={Droplets} label={t.ui.water} value={water == null ? "–" : `${num(water)}°`} sub={`${t.ui.seaTemp} ›`} href={`/${P.lang}/sea-temperature`} />
                 <Stat I={Waves} label={t.ui.waves} value={waveNow == null ? "–" : `${num(waveNow)} m`} sub={t.ui.heightNow} />
                 <Stat I={Sun} label={t.ui.uv} value={r(uvToday)} sub={uvToday == null ? undefined : t.ui.uvLevels[uvLevel(uvToday)]} />
                 <Stat I={Sunrise} label={t.ui.sun} value={days[0]?.sunrise ?? "–"} sub={days[0]?.sunset ? t.ui.sunset(days[0].sunset) : undefined} />

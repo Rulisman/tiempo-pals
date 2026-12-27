@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Globe, Info } from "lucide-react";
+import { Check, ChevronDown, Droplets, Globe, Info } from "lucide-react";
 import { LANGS, LANG_COOKIE, type Lang } from "@/lib/i18n";
 import { DICTS } from "@/lib/dict";
 import { WIND_UNITS } from "@/lib/units";
@@ -125,6 +125,9 @@ export default function Header({ path = "" }: { path?: string }) {
                   ))}
                 </div>
               </div>
+              <a href={`/${lang}/sea-temperature`} className={`mt-1 flex min-h-11 items-center gap-2 rounded-xl border-t border-white/10 px-3 text-[15px] hover:bg-white/10 ${focus}`}>
+                <Droplets width={16} height={16} aria-hidden /> {t.sea.nav}
+              </a>
               <a href={`/${lang}/about`} className={`mt-1 flex min-h-11 items-center gap-2 rounded-xl border-t border-white/10 px-3 text-[15px] hover:bg-white/10 ${focus}`}>
                 <Info width={16} height={16} aria-hidden /> {t.nav.about}
               </a>

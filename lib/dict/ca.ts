@@ -1,5 +1,10 @@
 import type { Dict } from "./es";
 
+/* «al juny» però «a l'agost»; «del juny» però «de l'octubre» */
+const vow = (m: string) => /^[aeiouàèéíòóú]/i.test(m);
+const al = (m: string) => (vow(m) ? `a l'${m}` : `al ${m}`);
+const del = (m: string) => (vow(m) ? `de l'${m}` : `del ${m}`);
+
 const ca: Dict = {
   locale: "ca-ES",
   ogLocale: "ca_ES",
@@ -221,6 +226,42 @@ const ca: Dict = {
       { q: "Cada quant s'actualitza la previsió?", a: "Les dades de previsió es renoven com a màxim cada 15 minuts, i les del mar cada 30. El web les torna a demanar quan l'obres." },
       { q: "D'on surten les dades?", a: "D'Open-Meteo, que combina models meteorològics de serveis nacionals europeus, per al punt exacte de la platja de Pals i per al mar just al davant." },
     ],
+  },
+  sea: {
+    nav: "Temperatura de l'aigua",
+    title: "Temperatura de l'aigua a Pals avui i per mesos",
+    description: "L'aigua és bona a la platja de Pals? Temperatura del mar avui, previsió a 7 dies i el normal de cada mes, de gener a desembre.",
+    h1: "Temperatura de l'aigua a Pals",
+    intro: "La temperatura del mar a la Platja de Pals avui, els propers dies i el normal de cada mes de l'any.",
+    now: "Ara al mar",
+    loading: "Carregant la temperatura del mar…",
+    error: "No he pogut carregar la temperatura d'avui. A sota tens el normal de cada mes.",
+    normal: (month, v) => `El normal ${al(month)}: ${v} °C`,
+    vsNormal: (d) => `${d} respecte al normal`,
+    next: "Propers dies",
+    feelNow: (f) => `Sensació en banyar-se: ${f}`,
+    byMonth: "Temperatura de l'aigua per mesos",
+    byMonthIntro: (span) => `Mitjana diària del mar davant la platja de Pals entre ${span}. La barra va del dia més fred al més càlid de cada mes; el punt és la mitjana.`,
+    cols: ["Mes", "Mitjana", "Mínima", "Màxima", "Dies ≥ 20 °C"],
+    summary: (warm, wv, cold, cv, from, to) =>
+      `L'aigua és més calenta ${al(warm)} (${wv} °C de mitjana) i més freda ${al(cold)} (${cv} °C). Per a la majoria de banyistes és agradable ${del(from)} ${al(to)}, quan supera els 20 °C gairebé cada dia.`,
+    feelTitle: "Com es nota l'aigua?",
+    feel: [
+      { r: "< 16 °C", n: "Molt freda", d: "Només amb neoprè de 4/3 mm." },
+      { r: "16–19 °C", n: "Freda", d: "Bany curt o neoprè fi." },
+      { r: "19–22 °C", n: "Fresca", d: "Es nota en entrar, però s'hi pot nedar." },
+      { r: "22–25 °C", n: "Agradable", d: "La majoria s'hi banya sense problema." },
+      { r: "> 25 °C", n: "Càlida", d: "S'hi pot estar molta estona." },
+    ],
+    faqTitle: "Preguntes sobre l'aigua a Pals",
+    faqMonthQ: (month) => `Com és l'aigua a Pals ${al(month)}?`,
+    faqMonthA: (month, avg, min, max, p) =>
+      `${al(month).replace(/^a/, "A")} el mar és de mitjana a ${avg} °C, entre ${min} °C els dies més freds i ${max} °C els més càlids. El ${p} % dels dies supera els 20 °C.`,
+    faqWarmQ: "Quan és més calenta l'aigua a Pals?",
+    faqWarmA: (warm, wv, max) => `${al(warm).replace(/^a/, "A")}, amb ${wv} °C de mitjana i dies de fins a ${max} °C. L'aigua continua calenta bona part del setembre: el mar triga a refredar-se.`,
+    faqSourceQ: "D'on surten aquestes dades?",
+    faqSourceA: (span) => `Del model marí d'Open-Meteo per al mar just davant de la platja de Pals, amb dades diàries de ${span}. És la temperatura de la superfície mar endins; a tocar de la vora, els dies de calma, pot ser una mica més calenta.`,
+    more: "Temperatura de l'aigua per mesos",
   },
   about: {
     h1: "Sobre MeteoPals",

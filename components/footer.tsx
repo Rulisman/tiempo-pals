@@ -36,9 +36,14 @@ export default function Footer({ lang, path = "" }: { lang: Lang; path?: string 
         <a href={`/${lang}`} className="flex items-center gap-2 text-sm font-bold text-white">
           <Logo size={24} /> MeteoPals
         </a>
-        <a href={`/${lang}/about`} className={link}>
-          {t.nav.about}
-        </a>
+        <span className="flex gap-4">
+          <a href={`/${lang}/sea-temperature`} className={link}>
+            {t.sea.nav}
+          </a>
+          <a href={`/${lang}/about`} className={link}>
+            {t.nav.about}
+          </a>
+        </span>
       </div>
     </footer>
   );
