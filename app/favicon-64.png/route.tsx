@@ -4,5 +4,5 @@ import { IconArt } from "@/components/icon-art";
 export const dynamic = "force-static";
 
 export function GET() {
-  return new ImageResponse(<IconArt size={64} />, { width: 64, height: 64 });
+  return new ImageResponse(<IconArt size={64} rounded />, { width: 64, height: 64 });
 }

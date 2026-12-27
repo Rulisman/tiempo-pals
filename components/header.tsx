@@ -8,13 +8,24 @@ import { WIND_UNITS } from "@/lib/units";
 import { usePrefs } from "./prefs";
 
 export function Logo({ size = 34 }: { size?: number }) {
+  /* Sol detrás de las Illes Medes (Meda Gran, Meda Petita y el Carall Bernat), mar y arena */
   return (
     <svg width={size} height={size} viewBox="0 0 64 64" aria-hidden className="shrink-0 drop-shadow">
-      <rect width="64" height="64" rx="16" fill="#0a2a4f" />
-      <circle cx="32" cy="27" r="12" fill="#fbbf24" />
-      <path d="M6 42 q6.5 -5 13 0 t13 0 t13 0 t13 0 V64 H6 Z" fill="#38bdf8" />
-      <path d="M6 50 q6.5 -5 13 0 t13 0 t13 0 t13 0 V64 H6 Z" fill="#0ea5e9" />
-      <path d="M0 58 Q32 52 64 58 V64 H0 Z" fill="#f5deb3" />
+      <defs>
+        <clipPath id="mp-logo">
+          <rect width="64" height="64" rx="16" />
+        </clipPath>
+      </defs>
+      <g clipPath="url(#mp-logo)">
+        <rect width="64" height="64" fill="#1d5fa8" />
+        <circle cx="38" cy="24" r="11" fill="#fbbf24" />
+        <path d="M12 40 C15 33 19 29 23 29 C26 29 28 32 30 35 C31 33 33 32 35 33 C37 34 39 37 40 40 Z" fill="#0a2a4f" />
+        <path d="M42 40 L44.5 33 L46 36 L48 40 Z" fill="#0a2a4f" />
+        <path d="M49 40 Q51.5 37 54 40 Z" fill="#0a2a4f" />
+        <rect y="40" width="64" height="16" fill="#38bdf8" />
+        <path d="M0 46 q8 -4 16 0 t16 0 t16 0 t16 0 V58 H0 Z" fill="#0ea5e9" />
+        <path d="M0 55 Q32 50 64 55 V64 H0 Z" fill="#f5deb3" />
+      </g>
     </svg>
   );
 }
@@ -47,7 +58,7 @@ export default function Header({ path = "" }: { path?: string }) {
   return (
     <header className="relative z-20 flex items-center justify-between gap-2">
       <a href={`/${lang}`} className={`flex min-h-11 items-center gap-2 rounded-xl ${focus}`} aria-label={`MeteoPals · ${t.nav.home}`}>
-        <Logo />
+        <Logo size={38} />
         <span className="text-xl font-extrabold tracking-tight drop-shadow">
           Meteo<span className="text-amber-300">Pals</span>
         </span>
