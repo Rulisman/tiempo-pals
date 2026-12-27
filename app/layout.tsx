@@ -5,6 +5,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   title: "El tiempo en la playa de Pals",
   description: "Viento, temperatura del aire y del agua, olas y previsión a 7 días en la Platja de Pals",
+  icons: { icon: "/favicon-64.png", apple: "/apple-touch-icon.png" },
   appleWebApp: { capable: true, title: "Pals", statusBarStyle: "black-translucent" },
   openGraph: {
     title: "El tiempo en la playa de Pals",

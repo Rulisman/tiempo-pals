@@ -1,22 +1,30 @@
 # El tiempo en la playa de Pals
 
 Web app con el tiempo en la Platja de Pals: viento, temperatura del aire y del agua, olas,
-previsión a 7 días e histórico de 5 años. Hecha con Next.js y datos de [Open-Meteo](https://open-meteo.com/).
+previsión a 7 días e histórico de 5 años. Hecha con Next.js (exportada como web estática) y
+datos de [Open-Meteo](https://open-meteo.com/), publicada en Cloudflare Workers.
 
-## Publicar en Netlify
+## Publicar en Cloudflare
 
-1. En Netlify: **Add new project → Import an existing project → GitHub** y elige este repositorio.
-2. Deja los valores que detecta (comando `npm run build`, se lee de `netlify.toml`) y pulsa **Deploy**.
+1. En el panel de Cloudflare: **Workers & Pages → Create → Import a repository** (o *Connect to Git*)
+   y elige este repositorio de GitHub.
+2. Comprueba estos valores y pulsa **Deploy**:
+   - Build command: `npm run build`
+   - Deploy command: `npx wrangler deploy`
 3. Uso comercial (por ejemplo, para los clientes de un negocio): contrata un plan de Open-Meteo y añade
-   la variable de entorno `OPEN_METEO_API_KEY` en *Project configuration → Environment variables*.
-   Sin ella, la app usa la API gratuita, que solo se permite para uso no comercial.
+   el secreto `OPEN_METEO_API_KEY` en *Settings → Variables and Secrets* del worker.
+   Sin él, la app usa la API gratuita, que solo se permite para uso no comercial.
 
-Los datos pasan por `/api/tiempo/*`, que los pide a Open-Meteo y los deja en la caché de Netlify
-(15 min la previsión, 30 min el mar, 12 h el histórico), así todos los visitantes comparten consulta.
+## Cómo funciona
+
+- `next build` genera la web estática en `out/`.
+- `worker/index.ts` sirve esa carpeta y responde en `/api/tiempo/forecast`, `/api/tiempo/marine` y
+  `/api/tiempo/archive`: pide los datos a Open-Meteo y los guarda en la caché de Cloudflare
+  (15 min la previsión, 30 min el mar, 12 h el histórico), así todos los visitantes comparten consulta.
 
 ## En local
 
 ```bash
 npm install
-npm run dev
+npm run preview   # compila y arranca el worker en http://localhost:8787
 ```
