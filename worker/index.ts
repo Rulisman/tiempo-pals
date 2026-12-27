@@ -91,6 +91,26 @@ async function tiempo(request: Request, env: Env, ctx: ExecutionContext): Promis
 /* Dirección oficial: workers.dev y www redirigen aquí para que Google vea una sola web */
 const CANONICAL_HOST = "meteopals.com";
 
+/* Idiomas: meteopals.com/ lleva a /es, /ca, /en, /fr, /de o /nl según la cookie o el idioma del navegador */
+const LANGS = ["es", "ca", "en", "fr", "de", "nl"];
+const DEFAULT_LANG = "en";
+
+function pickLang(request: Request): string {
+  const cookie = request.headers.get("Cookie") ?? "";
+  const m = cookie.match(/(?:^|;\s*)meteopals_lang=([a-z]{2})/);
+  if (m && LANGS.includes(m[1])) return m[1];
+  const prefs = (request.headers.get("Accept-Language") ?? "")
+    .split(",")
+    .map((part) => {
+      const [tag, ...rest] = part.trim().toLowerCase().split(";");
+      const q = rest.find((x) => x.trim().startsWith("q="));
+      return { l: tag.slice(0, 2), q: q ? Number(q.trim().slice(2)) || 0 : 1 };
+    })
+    .filter((x) => x.l)
+    .sort((a, b) => b.q - a.q);
+  return prefs.find((x) => LANGS.includes(x.l))?.l ?? DEFAULT_LANG;
+}
+
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
@@ -101,6 +121,18 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname.startsWith("/api/tiempo/")) return tiempo(request, env, ctx);
+    if (url.pathname === "/" || url.pathname === "/index.html") {
+      const to = new URL(`/${pickLang(request)}${url.search}`, url);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: to.toString(), Vary: "Accept-Language, Cookie", "Cache-Control": "private, no-store" },
+      });
+    }
+    /* /es/ → /es (una sola dirección por página) */
+    if (url.pathname.length > 1 && url.pathname.endsWith("/")) {
+      url.pathname = url.pathname.replace(/\/+$/, "");
+      return Response.redirect(url.toString(), 301);
+    }
     return env.ASSETS.fetch(request);
   },
 } satisfies ExportedHandler<Env>;

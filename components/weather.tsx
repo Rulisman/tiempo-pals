@@ -11,6 +11,8 @@ import {
   CloudSun,
   Droplets,
   RefreshCw,
+  Sunrise,
+  Umbrella,
   Snowflake,
   Sun,
   Thermometer,
@@ -19,6 +21,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import Historico from "@/components/historico";
+import Header from "@/components/header";
+import { usePrefs } from "@/components/prefs";
+import type { Dict } from "@/lib/dict";
 
 /* Platja de Pals (Baix Empordà). El punto marino está un poco mar adentro para que haya datos de agua. */
 const CACHE_KEY = "pals-tiempo-v1";
@@ -74,38 +79,52 @@ type Data = { f: Forecast; m: Marine | null; at: number };
 
 /* ---------- utilidades ---------- */
 
-const WINDS = [
-  { n: "Tramontana", d: "del norte" },
-  { n: "Gregal", d: "del nordeste" },
-  { n: "Levante", d: "del este" },
-  { n: "Siroco", d: "del sudeste" },
-  { n: "Migjorn", d: "del sur" },
-  { n: "Garbí", d: "del suroeste" },
-  { n: "Poniente", d: "del oeste" },
-  { n: "Mistral", d: "del noroeste" },
-];
-const windName = (deg: number) => WINDS[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
+const windName = (t: Dict, deg: number) => t.winds[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
-function windWord(kmh: number) {
-  if (kmh < 6) return "Calma";
-  if (kmh < 12) return "Brisa suave";
-  if (kmh < 20) return "Brisa";
-  if (kmh < 29) return "Viento moderado";
-  if (kmh < 39) return "Viento fuerte";
-  if (kmh < 50) return "Muy fuerte";
-  return "Temporal";
+function windWord(t: Dict, kmh: number) {
+  const w = t.windWords;
+  if (kmh < 6) return w[0];
+  if (kmh < 12) return w[1];
+  if (kmh < 20) return w[2];
+  if (kmh < 29) return w[3];
+  if (kmh < 39) return w[4];
+  if (kmh < 50) return w[5];
+  return w[6];
 }
 
-function sky(code: number): { t: string; I: LucideIcon } {
-  if (code === 0) return { t: "Despejado", I: Sun };
-  if (code <= 2) return { t: "Algunas nubes", I: CloudSun };
-  if (code === 3) return { t: "Cubierto", I: Cloud };
-  if (code === 45 || code === 48) return { t: "Niebla", I: CloudFog };
-  if (code >= 51 && code <= 57) return { t: "Llovizna", I: CloudDrizzle };
-  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { t: "Lluvia", I: CloudRain };
-  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { t: "Nieve", I: Snowflake };
-  if (code >= 95) return { t: "Tormenta", I: CloudLightning };
-  return { t: "Variable", I: CloudSun };
+function sky(t: Dict, code: number): { t: string; I: LucideIcon } {
+  const k = t.sky;
+  if (code === 0) return { t: k.clear, I: Sun };
+  if (code <= 2) return { t: k.partly, I: CloudSun };
+  if (code === 3) return { t: k.overcast, I: Cloud };
+  if (code === 45 || code === 48) return { t: k.fog, I: CloudFog };
+  if (code >= 51 && code <= 57) return { t: k.drizzle, I: CloudDrizzle };
+  if ((code >= 61 && code <= 67) || (code >= 80 && code <= 82)) return { t: k.rain, I: CloudRain };
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return { t: k.snow, I: Snowflake };
+  if (code >= 95) return { t: k.storm, I: CloudLightning };
+  return { t: k.variable, I: CloudSun };
+}
+
+/* Bandera orientativa (no oficial) con las olas y el viento previstos */
+function flagLevel(d: Day): 0 | 1 | 2 | null {
+  if (d.wave == null) return null;
+  if (d.wave >= 1.5 || d.gust >= 60) return 2;
+  if (d.wave >= 0.8 || d.wind >= 25 || d.gust >= 45) return 1;
+  return 0;
+}
+const FLAG = ["#22c55e", "#facc15", "#ef4444"];
+/* Temporada de baño con socorristas: de junio a septiembre */
+const bathingSeason = (date: string) => {
+  const m = Number(date.slice(5, 7));
+  return m >= 6 && m <= 9;
+};
+
+function uvLevel(uv: number) {
+  if (uv < 3) return 0;
+  if (uv < 6) return 1;
+  if (uv < 8) return 2;
+  if (uv < 11) return 3;
+  return 4;
 }
 
 const r = (n: number | null | undefined) => (n == null || Number.isNaN(n) ? "–" : Math.round(n).toString());
@@ -115,17 +134,15 @@ const parseDay = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d, 12);
 };
-const fmtDay = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" });
-const fmtShort = new Intl.DateTimeFormat("es-ES", { weekday: "short", day: "numeric" });
-
-function dayLabel(i: number, date: string) {
-  if (i === -1) return "Ayer";
-  if (i === 0) return "Hoy";
-  if (i === 1) return "Mañana";
-  if (i === 2) return "Pasado mañana";
-  const s = fmtDay.format(parseDay(date));
+function dayLabel(t: Dict, i: number, date: string) {
+  if (i === -1) return t.ui.yesterday;
+  if (i === 0) return t.ui.today;
+  if (i === 1) return t.ui.tomorrow;
+  if (i === 2) return t.ui.dayAfter;
+  const s = new Intl.DateTimeFormat(t.locale, { weekday: "long", day: "numeric", month: "long" }).format(parseDay(date));
   return s.charAt(0).toUpperCase() + s.slice(1);
 }
+const shortDay = (t: Dict, date: string) => new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric" }).format(parseDay(date));
 
 const avg = (a: number[]) => (a.length ? a.reduce((x, y) => x + y, 0) / a.length : null);
 const max = (a: number[]) => (a.length ? Math.max(...a) : null);
@@ -165,6 +182,8 @@ function summarize(d: Data, i: number) {
     dir: d.f.daily.wind_direction_10m_dominant[i],
     rain,
     uv: d.f.daily.uv_index_max[i],
+    sunrise: d.f.daily.sunrise?.[i]?.slice(11, 16) ?? null,
+    sunset: d.f.daily.sunset?.[i]?.slice(11, 16) ?? null,
     water,
     wave,
   };
@@ -172,26 +191,29 @@ function summarize(d: Data, i: number) {
 type Day = ReturnType<typeof summarize>;
 
 type Verdict = { level: 0 | 1 | 2 | 3; title: string; why: string[] };
-function verdict(s: Day): Verdict {
+type Fmt = { t: Dict; wind: (kmh: number) => string; num: (v: number, dec?: number) => string };
+/* Umbrales en km/h; el texto sale en la unidad elegida */
+function verdict(s: Day, { t, wind, num }: Fmt): Verdict {
+  const V = t.verdict;
   const bad: string[] = [];
   const meh: string[] = [];
   const good: string[] = [];
-  if (s.wind >= 35 || s.gust >= 55) bad.push(`Viento muy fuerte: ${r(s.wind)} km/h con rachas de ${r(s.gust)}`);
-  else if (s.wind >= 22 || s.gust >= 38) meh.push(`Ventoso: ${r(s.wind)} km/h, rachas de ${r(s.gust)}. Volará la arena y la sombrilla`);
-  else good.push(s.wind < 12 ? "Casi sin viento" : `Brisa agradable de ${r(s.wind)} km/h`);
-  if (s.rain >= 60) bad.push(`Probabilidad de lluvia alta (${r(s.rain)}%)`);
-  else if (s.rain >= 30) meh.push(`Puede llover (${r(s.rain)}%)`);
-  if (s.wave != null && s.wave >= 1.5) bad.push(`Mar movida: olas de hasta ${s.wave.toFixed(1)} m`);
-  else if (s.wave != null && s.wave >= 0.8) meh.push(`Algo de oleaje: hasta ${s.wave.toFixed(1)} m`);
-  else if (s.wave != null) good.push("Mar tranquila");
-  if (s.tmax < 16) meh.push(`Fresco: máxima de ${r(s.tmax)} °C. Para pasear, no para tomar el sol`);
-  else if (s.tmax >= 24) good.push(`Calor de playa: ${r(s.tmax)} °C`);
-  if (s.water != null && s.water < 18) meh.push(`Agua fría para bañarse (${r(s.water)} °C)`);
-  else if (s.water != null && s.water >= 22) good.push(`Agua buena: ${r(s.water)} °C`);
-  if (bad.length) return { level: 0, title: "Mejor otro día", why: [...bad, ...meh] };
-  if (meh.length >= 2) return { level: 1, title: "Regular", why: meh };
-  if (meh.length === 1) return { level: 2, title: "Se puede ir", why: [...meh, ...good] };
-  return { level: 3, title: "Día de playa", why: good };
+  if (s.wind >= 35 || s.gust >= 55) bad.push(V.veryWindy(wind(s.wind), wind(s.gust)));
+  else if (s.wind >= 22 || s.gust >= 38) meh.push(V.windy(wind(s.wind), wind(s.gust)));
+  else good.push(s.wind < 12 ? V.calm : V.breeze(wind(s.wind)));
+  if (s.rain >= 60) bad.push(V.rainHigh(r(s.rain)));
+  else if (s.rain >= 30) meh.push(V.rainMaybe(r(s.rain)));
+  if (s.wave != null && s.wave >= 1.5) bad.push(V.seaRough(num(s.wave)));
+  else if (s.wave != null && s.wave >= 0.8) meh.push(V.seaSome(num(s.wave)));
+  else if (s.wave != null) good.push(V.seaCalm);
+  if (s.tmax < 16) meh.push(V.cool(r(s.tmax)));
+  else if (s.tmax >= 24) good.push(V.hot(r(s.tmax)));
+  if (s.water != null && s.water < 18) meh.push(V.waterCold(r(s.water)));
+  else if (s.water != null && s.water >= 22) good.push(V.waterGood(r(s.water)));
+  if (bad.length) return { level: 0, title: V.titles[0], why: [...bad, ...meh] };
+  if (meh.length >= 2) return { level: 1, title: V.titles[1], why: meh };
+  if (meh.length === 1) return { level: 2, title: V.titles[2], why: [...meh, ...good] };
+  return { level: 3, title: V.titles[3], why: good };
 }
 const LEVEL = [
   { bg: "#fb7185", ink: "#3b0a14" },
@@ -208,7 +230,8 @@ function Arrow({ deg, size = 18 }: { deg: number; size?: number }) {
 }
 
 function Compass({ deg, speed }: { deg: number; speed: number }) {
-  const w = windName(deg);
+  const { t, windV, uLabel } = usePrefs();
+  const w = windName(t, deg);
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[220px]">
       <svg viewBox="0 0 200 200" className="absolute inset-0 h-full w-full" aria-hidden>
@@ -216,8 +239,8 @@ function Compass({ deg, speed }: { deg: number; speed: number }) {
         {Array.from({ length: 36 }, (_, i) => (
           <line key={i} x1="100" y1="10" x2="100" y2={i % 9 === 0 ? 22 : 16} stroke="rgba(255,255,255,.5)" strokeWidth={i % 9 === 0 ? 2 : 1} transform={`rotate(${i * 10} 100 100)`} />
         ))}
-        {["N", "E", "S", "O"].map((l, i) => (
-          <text key={l} x="100" y="40" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700" transform={`rotate(${i * 90} 100 100)`}>
+        {t.compass.map((l, i) => (
+          <text key={i} x="100" y="40" textAnchor="middle" fill="#fff" fontSize="14" fontWeight="700" transform={`rotate(${i * 90} 100 100)`}>
             {l}
           </text>
         ))}
@@ -228,11 +251,11 @@ function Compass({ deg, speed }: { deg: number; speed: number }) {
         <circle cx="100" cy="100" r="40" fill="#0a2a4f" />
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-        <span className="text-3xl font-bold leading-none">{r(speed)}</span>
-        <span className="text-xs text-sky-100">km/h</span>
+        <span className="text-3xl font-bold leading-none">{windV(speed)}</span>
+        <span className="text-xs text-sky-100">{uLabel}</span>
       </div>
       <p className="sr-only">
-        {w.n}, viento {w.d}
+        {t.ui.windSr(w.n, w.d)}
       </p>
     </div>
   );
@@ -279,17 +302,12 @@ function Stat({ I, label, value, sub }: { I: LucideIcon; label: string; value: s
   );
 }
 
-/* ---------- lluvia ---------- */
-
-const fmtMonth = new Intl.DateTimeFormat("es-ES", { month: "short" });
-const fmtMonthLong = new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric" });
-const fmtDM = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" });
-const ym = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-const mm = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace(".", ",");
-
 /* ---------- página ---------- */
 
-export default function Page() {
+export default function Weather() {
+  const P = usePrefs();
+  const { t, wind, num } = P;
+  const fx: Fmt = { t, wind, num };
   const [data, setData] = useState<Data | null>(null);
   const [err, setErr] = useState<string | null>(null);
   const [loading, setLoading] = useState(true);
@@ -317,7 +335,7 @@ export default function Page() {
         localStorage.setItem(CACHE_KEY, JSON.stringify(d));
       } catch {}
     } catch {
-      setErr("No he podido actualizar los datos. Revisa tu conexión y vuelve a intentarlo.");
+      setErr("x");
     } finally {
       setLoading(false);
     }
@@ -359,9 +377,9 @@ export default function Page() {
   const cur = data?.f.current;
   const water = data?.m?.current?.sea_surface_temperature ?? days[0]?.water ?? null;
   const waveNow = data?.m?.current?.wave_height ?? null;
-  const today = days[0] ? verdict(days[0]) : null;
+  const today = days[0] ? verdict(days[0], fx) : null;
   const day = all[Math.min(Math.max(offset + sel, 0), Math.max(all.length - 1, 0))];
-  const dayV = day ? verdict(day) : null;
+  const dayV = day ? verdict(day, fx) : null;
 
   const hours = useMemo(() => {
     if (!data || !day) return [];
@@ -385,25 +403,29 @@ export default function Page() {
   }, [data, day]);
 
   const ago = data ? Math.round((Date.now() - data.at) / 60000) : null;
-  const agoText = ago == null ? "" : ago < 1 ? "ahora mismo" : ago < 60 ? `hace ${ago} min` : `hace ${Math.round(ago / 60)} h`;
+  const agoText = ago == null ? "" : ago < 1 ? t.ui.justNow : ago < 60 ? t.ui.minAgo(ago) : t.ui.hAgo(Math.round(ago / 60));
+  const uvToday = days[0]?.uv;
+  const flag = days[0] && bathingSeason(days[0].date) ? flagLevel(days[0]) : null;
 
   return (
-    <main className="min-h-dvh pb-24" style={{ paddingBottom: "max(6rem, env(safe-area-inset-bottom))" }}>
+    <div>
       {/* Cabecera con escena */}
       <section className="relative overflow-hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <Scene />
-        <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-6">
-          <div className="flex items-start justify-between gap-3">
+        <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
+          <Header />
+          <div className="mt-6 flex items-start justify-between gap-3">
             <div>
-              <h1 className="text-4xl font-extrabold leading-none tracking-tight drop-shadow sm:text-5xl">Platja de Pals</h1>
-              <p className="mt-1 text-sm text-sky-50 drop-shadow">
-                {cur ? `${sky(cur.weather_code).t} · actualizado ${agoText}` : "Cargando el tiempo…"}
+              <h1 className="text-[2.1rem] font-extrabold leading-[1.05] tracking-tight drop-shadow sm:text-5xl">{t.ui.h1}</h1>
+              <p className="mt-1.5 text-sm text-sky-50 drop-shadow">
+                {cur ? `${sky(t, cur.weather_code).t} · ${t.ui.updated(agoText)}` : t.ui.loading}
               </p>
             </div>
             <button
               onClick={load}
               disabled={loading}
-              aria-label="Actualizar"
+              aria-label={t.ui.refresh}
+              title={t.ui.refresh}
               className="flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full bg-white/20 backdrop-blur-md transition hover:bg-white/30 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-95 disabled:opacity-60"
             >
               <RefreshCw width={20} height={20} className={loading ? "animate-spin" : ""} />
@@ -416,7 +438,7 @@ export default function Page() {
               style={{ background: LEVEL[today.level].bg, color: LEVEL[today.level].ink }}
               aria-live="polite"
             >
-              <div className="text-sm font-semibold">Hoy en la playa</div>
+              <div className="text-sm font-semibold">{t.ui.todayAtBeach}</div>
               <div className="text-4xl font-extrabold leading-tight">{today.title}</div>
               <ul className="mt-2 space-y-1 text-[15px]">
                 {today.why.slice(0, 3).map((w) => (
@@ -426,29 +448,46 @@ export default function Page() {
             </div>
           )}
 
+          {flag != null && (
+            <div className="mt-3 flex items-start gap-3 rounded-3xl border border-white/15 bg-[#0a2a4f]/60 p-4 backdrop-blur-md" aria-live="polite">
+              <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden className="shrink-0">
+                <rect x="2" y="2" width="3" height="36" rx="1.5" fill="#e2e8f0" />
+                <path d="M5 4 H32 L27 12 L32 20 H5 Z" fill={FLAG[flag]} />
+              </svg>
+              <div className="min-w-0">
+                <div className="text-sm text-sky-100">{t.ui.flagTitle}</div>
+                <div className="text-xl font-bold" style={{ color: FLAG[flag] }}>{t.ui.flagNames[flag]}</div>
+                <div className="text-sm">{t.ui.flagWhy[flag]}</div>
+                <p className="mt-1 text-xs text-sky-200">{t.ui.flagNote}</p>
+              </div>
+            </div>
+          )}
+
           {cur && (
             <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
               <div className="rounded-3xl border border-white/15 bg-[#0a2a4f]/55 p-4 backdrop-blur-md">
                 <Compass deg={cur.wind_direction_10m} speed={cur.wind_speed_10m} />
                 <div className="mt-3 text-center">
-                  <div className="text-xl font-bold">{windName(cur.wind_direction_10m).n}</div>
+                  <div className="text-xl font-bold">{windName(t, cur.wind_direction_10m).n}</div>
                   <div className="text-sm text-sky-100">
-                    {windWord(cur.wind_speed_10m)}, {windName(cur.wind_direction_10m).d} · rachas de {r(cur.wind_gusts_10m)} km/h
+                    {windWord(t, cur.wind_speed_10m)}, {windName(t, cur.wind_direction_10m).d} · {t.ui.gustsOf(wind(cur.wind_gusts_10m))}
                   </div>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
-                <Stat I={Thermometer} label="Aire" value={`${r(cur.temperature_2m)}°`} sub={`Sensación ${r(cur.apparent_temperature)}°`} />
-                <Stat I={Droplets} label="Agua" value={water == null ? "–" : `${water.toFixed(1)}°`} sub="Temperatura del mar" />
-                <Stat I={Waves} label="Olas" value={waveNow == null ? "–" : `${waveNow.toFixed(1)} m`} sub="Altura ahora" />
-                <Stat I={Sun} label="UV máx. hoy" value={r(days[0]?.uv)} sub={days[0] && days[0].uv != null && days[0].uv >= 6 ? "Protégete bien" : "Moderado o bajo"} />
+                <Stat I={Thermometer} label={t.ui.air} value={`${r(cur.temperature_2m)}°`} sub={t.ui.feels(r(cur.apparent_temperature))} />
+                <Stat I={Droplets} label={t.ui.water} value={water == null ? "–" : `${num(water)}°`} sub={t.ui.seaTemp} />
+                <Stat I={Waves} label={t.ui.waves} value={waveNow == null ? "–" : `${num(waveNow)} m`} sub={t.ui.heightNow} />
+                <Stat I={Sun} label={t.ui.uv} value={r(uvToday)} sub={uvToday == null ? undefined : t.ui.uvLevels[uvLevel(uvToday)]} />
+                <Stat I={Sunrise} label={t.ui.sun} value={days[0]?.sunrise ?? "–"} sub={days[0]?.sunset ? t.ui.sunset(days[0].sunset) : undefined} />
+                <Stat I={Umbrella} label={t.ui.rainToday} value={days[0] ? `${r(days[0].rain)}%` : "–"} sub={t.ui.rainChance} />
               </div>
             </div>
           )}
 
           {err && (
             <div className="mt-4 rounded-2xl bg-[#3b0a14]/80 p-4 text-sm" role="alert">
-              {err} {data && "Te muestro los últimos datos guardados."}
+              {t.ui.error} {data && t.ui.errorCached}
             </div>
           )}
           {!data && loading && (
@@ -464,12 +503,12 @@ export default function Page() {
       {/* Previsión */}
       {days.length > 0 && (
         <section className="mx-auto max-w-3xl px-4 pt-6">
-          <h2 className="text-2xl font-bold">Previsión</h2>
-          <p className="text-sm text-sky-200">Toca un día para ver el viento hora a hora.</p>
+          <h2 className="text-2xl font-bold">{t.ui.forecast}</h2>
+          <p className="text-sm text-sky-200">{t.ui.forecastHint}</p>
           <div className="mt-3 grid gap-2">
             {days.map((d, i) => {
-              const v = verdict(d);
-              const S = sky(d.code);
+              const v = verdict(d, fx);
+              const S = sky(t, d.code);
               const active = i === sel;
               return (
                 <button
@@ -484,9 +523,9 @@ export default function Page() {
                     <S.I width={28} height={28} aria-hidden className="shrink-0 text-amber-200" />
                     <div className="min-w-0">
                       <div className="truncate font-semibold">
-                        {i <= 2 ? dayLabel(i, d.date) : fmtShort.format(parseDay(d.date))}
-                        {i === 3 && <span className="font-normal text-sky-200"> · en 3 días</span>}
-                        {i === 7 && <span className="font-normal text-sky-200"> · en una semana</span>}
+                        {i <= 2 ? dayLabel(t, i, d.date) : shortDay(t, d.date)}
+                        {i === 3 && <span className="font-normal text-sky-200"> · {t.ui.in3}</span>}
+                        {i === 7 && <span className="font-normal text-sky-200"> · {t.ui.in7}</span>}
                       </div>
                       <div className="flex flex-wrap items-center gap-x-3 text-sm text-sky-100">
                         <span>
@@ -494,9 +533,9 @@ export default function Page() {
                         </span>
                         <span className="inline-flex items-center gap-1">
                           <Arrow deg={d.dir} size={14} />
-                          {r(d.wind)} km/h · rachas {r(d.gust)}
+                          {wind(d.wind)} · {t.ui.gustsShort(P.windV(d.gust))}
                         </span>
-                        {d.water != null && <span>agua {r(d.water)}°</span>}
+                        {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
                       </div>
                     </div>
                   </div>
@@ -528,13 +567,13 @@ export default function Page() {
       {/* Histórico */}
       {past.length > 0 && (
         <section className="mx-auto max-w-3xl px-4 pt-8">
-          <h2 className="text-2xl font-bold">Días pasados</h2>
-          <p className="text-sm text-sky-200">Cómo fueron los últimos {past.length} días en Pals. Toca uno para ver su viento hora a hora.</p>
+          <h2 className="text-2xl font-bold">{t.ui.past}</h2>
+          <p className="text-sm text-sky-200">{t.ui.pastHint(past.length)}</p>
           <div className="mt-3 grid gap-2">
             {past.slice(0, showAll ? past.length : 7).map((d, j) => {
               const i = -(j + 1);
-              const v = verdict(d);
-              const S = sky(d.code);
+              const v = verdict(d, fx);
+              const S = sky(t, d.code);
               const active = i === sel;
               const strong = d.wind >= 22 || d.gust >= 38;
               return (
@@ -548,7 +587,7 @@ export default function Page() {
                 >
                   <span className="flex items-center gap-2 font-semibold">
                     <S.I width={18} height={18} aria-label={S.t} className="shrink-0 text-amber-200" />
-                    {i === -1 ? "Ayer" : fmtShort.format(parseDay(d.date))}
+                    {i === -1 ? t.ui.yesterday : shortDay(t, d.date)}
                   </span>
                   <span className="min-w-0">
                     <span className="flex flex-wrap items-center gap-x-3 text-sky-100">
@@ -557,9 +596,9 @@ export default function Page() {
                       </span>
                       <span className="inline-flex items-center gap-1">
                         <Arrow deg={d.dir} size={13} />
-                        {r(d.wind)} · rachas {r(d.gust)} km/h
+                        {P.windV(d.wind)} · {t.ui.gustsShort(wind(d.gust))}
                       </span>
-                      {d.water != null && <span>agua {r(d.water)}°</span>}
+                      {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
                     </span>
                     <span className="relative mt-1 block h-1.5 rounded-full bg-white/10">
                       <span className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${Math.min(100, (d.gust / 80) * 100)}%` }} />
@@ -578,7 +617,7 @@ export default function Page() {
               onClick={() => setShowAll((x) => !x)}
               className="mt-3 min-h-11 w-full cursor-pointer rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99]"
             >
-              {showAll ? "Ver solo la última semana" : `Ver los ${past.length} días`}
+              {showAll ? t.ui.showWeek : t.ui.showAll(past.length)}
             </button>
           )}
         </section>
@@ -588,12 +627,12 @@ export default function Page() {
       {day && dayV && (
         <section id="detalle" className="mx-auto max-w-3xl scroll-mt-4 px-4 pt-8">
           <h2 className="text-2xl font-bold">
-            {dayLabel(sel, day.date)}
-            {sel < 0 && <span className="font-normal text-sky-200"> · cómo fue</span>}
+            {dayLabel(t, sel, day.date)}
+            {sel < 0 && <span className="font-normal text-sky-200"> · {t.ui.howItWas}</span>}
           </h2>
           <p className="text-sm text-sky-200">
-            {sky(day.code).t} · viento dominante: {windName(day.dir).n} ({windName(day.dir).d}) · lluvia {r(day.rain)}%
-            {day.wave != null && ` · olas hasta ${day.wave.toFixed(1)} m`}
+            {sky(t, day.code).t} · {t.ui.dominant(windName(t, day.dir).n, windName(t, day.dir).d)} · {t.ui.rainPct(r(day.rain))}
+            {day.wave != null && ` · ${t.ui.wavesUpTo(num(day.wave))}`}
           </p>
           <ul className="mt-3 space-y-1 text-[15px]">
             {dayV.why.map((w) => (
@@ -606,11 +645,11 @@ export default function Page() {
 
           <div className="mt-5 rounded-3xl border border-white/10 bg-white/5 p-4">
             <div className="mb-3 flex items-center gap-2 font-semibold">
-              <Wind width={18} height={18} aria-hidden /> Viento hora a hora
+              <Wind width={18} height={18} aria-hidden /> {t.ui.hourly}
             </div>
             <div className="grid gap-2">
               {hours.map((h) => {
-                const S = sky(h.code);
+                const S = sky(t, h.code);
                 const w = Math.min(100, (h.wind / 60) * 100);
                 const g = Math.min(100, (h.gust / 60) * 100);
                 const strong = h.wind >= 22 || h.gust >= 38;
@@ -623,9 +662,9 @@ export default function Page() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1">
                           <Arrow deg={h.dir} size={14} />
-                          <b>{r(h.wind)}</b> km/h <span className="text-sky-200">rachas {r(h.gust)}</span>
+                          <b>{P.windV(h.wind)}</b> {P.uLabel} <span className="text-sky-200">{t.ui.gustsShort(P.windV(h.gust))}</span>
                         </span>
-                        {h.rain >= 30 && <span className="text-sky-200">{r(h.rain)}% lluvia</span>}
+                        {h.rain >= 30 && <span className="text-sky-200">{t.ui.rainH(r(h.rain))}</span>}
                       </div>
                       <div className="relative mt-1 h-2 rounded-full bg-white/10">
                         <div className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${g}%` }} />
@@ -636,25 +675,11 @@ export default function Page() {
                 );
               })}
             </div>
-            <p className="mt-3 text-xs text-sky-200">Barra de color: viento medio. Barra clara: rachas. Naranja a partir de 22 km/h.</p>
+            <p className="mt-3 text-xs text-sky-200">{t.ui.barNote(wind(22))}</p>
           </div>
         </section>
       )}
 
-      <footer className="mx-auto grid max-w-3xl gap-2 px-4 pt-10 text-xs text-sky-200">
-        <p className="text-sm font-semibold text-white">Previsión orientativa. En la playa, respeta siempre las banderas y las indicaciones de los socorristas.</p>
-        <p>
-          Datos meteorológicos de{" "}
-          <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
-            Open-Meteo.com
-          </a>{" "}
-          (licencia{" "}
-          <a href="https://creativecommons.org/licenses/by/4.0/deed.es" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-white">
-            CC BY 4.0
-          </a>
-          ), previsión y modelo marino para la playa de Pals. La temperatura del agua es la de la superficie del mar mar adentro; junto a la orilla puede variar un poco.
-        </p>
-      </footer>
-    </main>
+    </div>
   );
 }

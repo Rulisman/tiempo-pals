@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { CloudRain, History, Thermometer, Wind, type LucideIcon } from "lucide-react";
+import { usePrefs } from "./prefs";
 
 const KEY = "pals-historico-v1";
 
@@ -29,28 +30,8 @@ const parseDay = (s: string) => {
   const [y, m, d] = s.split("-").map(Number);
   return new Date(y, m - 1, d, 12);
 };
-const fDay = new Intl.DateTimeFormat("es-ES", { weekday: "long", day: "numeric", month: "long" });
-const fDM = new Intl.DateTimeFormat("es-ES", { day: "numeric", month: "short" });
-const fMon = new Intl.DateTimeFormat("es-ES", { month: "short" });
-const fMonLong = new Intl.DateTimeFormat("es-ES", { month: "long", year: "numeric" });
 const cap = (s: string) => s.replace(/^./, (c) => c.toUpperCase());
-const dm = (t: string) => fDM.format(parseDay(t));
-const day = (t: string) => cap(fDay.format(parseDay(t)));
-const mon = (d: Date) => fMon.format(d).replace(".", "").slice(0, 3);
-const n1 = (v: number) => v.toFixed(1).replace(".", ",");
-const mm = (v: number) => (v < 10 ? v.toFixed(1) : Math.round(v).toString()).replace(".", ",");
 const pct = (a: number, b: number) => `${a >= b ? "+" : "−"}${Math.abs(Math.round(((a - b) / b) * 100))}%`;
-const delta = (a: number, b: number) => `${a >= b ? "+" : "−"}${n1(Math.abs(a - b))}°`;
-const SECT = [
-  { n: "Tramontana", d: "del norte" },
-  { n: "Gregal", d: "del nordeste" },
-  { n: "Levante", d: "del este" },
-  { n: "Siroco", d: "del sudeste" },
-  { n: "Migjorn", d: "del sur" },
-  { n: "Garbí", d: "del suroeste" },
-  { n: "Poniente", d: "del oeste" },
-  { n: "Mistral", d: "del noroeste" },
-];
 const sector = (deg: number) => Math.round((((deg % 360) + 360) % 360) / 45) % 8;
 /* Día ventoso en el histórico: rachas de 50 km/h o más */
 const GUST = 50;
@@ -187,13 +168,28 @@ type View = {
   aria: string;
 };
 
-const METRICS: { id: Metric; label: string; I: LucideIcon }[] = [
-  { id: "lluvia", label: "Lluvia", I: CloudRain },
-  { id: "temp", label: "Temperatura", I: Thermometer },
-  { id: "viento", label: "Viento", I: Wind },
+const METRICS: { id: Metric; k: "rain" | "temp" | "wind"; I: LucideIcon }[] = [
+  { id: "lluvia", k: "rain", I: CloudRain },
+  { id: "temp", k: "temp", I: Thermometer },
+  { id: "viento", k: "wind", I: Wind },
 ];
 
 export default function Historico({ recent, offset }: { recent: Recent; offset: number }) {
+  const { t, wind, uLabel, windV, num } = usePrefs();
+  const H = t.hist;
+  const RU = H.rainUnit;
+  const fmt = (o: Intl.DateTimeFormatOptions) => new Intl.DateTimeFormat(t.locale, o);
+  const fDay = fmt({ weekday: "long", day: "numeric", month: "long" });
+  const fDM = fmt({ day: "numeric", month: "short" });
+  const fMon = fmt({ month: "short" });
+  const fMonLong = fmt({ month: "long", year: "numeric" });
+  const dm = (x: string) => fDM.format(parseDay(x));
+  const day = (x: string) => cap(fDay.format(parseDay(x)));
+  const mon = (d: Date) => fMon.format(d).replace(".", "").slice(0, 4).replace(/\.$/, "");
+  const n1 = (v: number) => num(v, 1);
+  const mm = (v: number) => (v < 10 ? num(v, 1) : num(v, 0));
+  const delta = (a: number, b: number) => `${a >= b ? "+" : "−"}${n1(Math.abs(a - b))}°`;
+  const SECT = t.winds;
   const [arch, setArch] = useState<Cache | null>(null);
   const [err, setErr] = useState(false);
   const [metric, setMetric] = useState<Metric>("lluvia");
@@ -313,33 +309,35 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
   const ytdAvg = avgStat(fullYears.map((y) => groups.ytd[String(y)]));
   const yNow = groups.ys[String(thisYear)];
 
-  const periodName = period === "12" ? "los últimos 12 meses" : period;
+  const periodName = period === "12" ? H.last12In : period;
   const monthHead = (m: (typeof months)[number]) => <b>{cap(fMonLong.format(m.d))}</b>;
-  const noData = (m: (typeof months)[number]) => (m.future ? "aún no ha llegado" : "sin datos");
+  const noData = (m: (typeof months)[number]) => (m.future ? H.notYet : H.noData);
+  const metricLabel = H.metrics[METRICS.find((x) => x.id === metric)!.k];
+  const aria = `${H.title}: ${metricLabel} · ${mode === "mes" ? H.modes.day : mode === "meses" ? H.modes.month : H.modes.year}`;
+  const uy = ` ${H.untilYesterday}`;
 
   function build(): View | null {
     /* ----- último mes, día a día ----- */
     if (mode === "mes") {
       const L = last30;
       if (!L.length) return null;
-      const ends = [dm(L[0][0]), dm(L[Math.floor(L.length / 2)][0]), "ayer"];
-      const base = { labels: null, ends, gap: "gap-[2px]", prompt: "Toca o desliza sobre el gráfico para ver cada día." };
+      const ends = [dm(L[0][0]), dm(L[Math.floor(L.length / 2)][0]), H.yesterday];
+      const base = { labels: null, ends, gap: "gap-[2px]", prompt: H.promptDay, aria };
       if (metric === "lluvia") {
         const tot = L.reduce((a, [, x]) => a + x.p, 0);
         const mx = argmax(L, ([, x]) => x.p)!;
         return {
           ...base,
           stats: [
-            { big: mm(tot), small: "l/m² en 30 días", accent: true },
-            { big: String(L.filter(([, x]) => x.p >= 1).length), small: "días con lluvia" },
-            { big: mm(mx[1].p), small: mx[1].p > 0 ? `máx., el ${dm(mx[0])}` : "máximo diario" },
+            { big: mm(tot), small: H.rain30, accent: true },
+            { big: String(L.filter(([, x]) => x.p >= 1).length), small: H.rainDays },
+            { big: mm(mx[1].p), small: mx[1].p > 0 ? H.maxOn(dm(mx[0])) : H.dailyMax },
           ],
           bars: L.map(([t, x]) => ({ key: t, lo: 0, hi: x.p, top: "", color: RAIN })),
           min: 0,
           max: Math.max(5, mx[1].p),
-          hover: (i) => <><b>{day(L[i][0])}</b>: {L[i][1].p >= 0.1 ? `${mm(L[i][1].p)} l/m²` : "sin lluvia"}</>,
+          hover: (i) => <><b>{day(L[i][0])}</b>: {L[i][1].p >= 0.1 ? `${mm(L[i][1].p)} ${RU}` : H.noRain}</>,
           legend: null,
-          aria: `Lluvia diaria de los últimos 30 días: ${mm(tot)} l/m² en total`,
         };
       }
       if (metric === "temp") {
@@ -347,35 +345,33 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         return {
           ...base,
           stats: [
-            { big: `${n1(s.tx)}°`, small: "media de las máximas", accent: true },
-            { big: `${n1(s.tn)}°`, small: "media de las mínimas" },
-            { big: `${Math.round(s.hi)}°/${Math.round(s.lo)}°`, small: `extremos: ${dm(s.hiT)} y ${dm(s.loT)}` },
+            { big: `${n1(s.tx)}°`, small: H.maxAvg, accent: true },
+            { big: `${n1(s.tn)}°`, small: H.minAvg },
+            { big: `${Math.round(s.hi)}°/${Math.round(s.lo)}°`, small: H.extremes(dm(s.hiT), dm(s.loT)) },
           ],
           bars: L.map(([t, x]) => ({ key: t, lo: x.tn, hi: x.tx, top: "", color: TEMP })),
           min: Math.floor(s.lo) - 1,
           max: Math.ceil(s.hi) + 1,
-          hover: (i) => <><b>{day(L[i][0])}</b>: mínima {n1(L[i][1].tn)}°, máxima {n1(L[i][1].tx)}°</>,
-          legend: <span>Cada barra va de la mínima a la máxima del día.</span>,
-          aria: `Temperaturas de los últimos 30 días: máximas de ${n1(s.tx)} y mínimas de ${n1(s.tn)} grados de media`,
+          hover: (i) => <><b>{day(L[i][0])}</b>: {H.dayTemp(n1(L[i][1].tn), n1(L[i][1].tx))}</>,
+          legend: <span>{H.tempLegend}</span>,
         };
       }
       const s = stat(L);
       return {
         ...base,
         stats: [
-          { big: String(s.windy), small: "días ventosos", accent: true },
-          { big: String(Math.round(s.gmax)), small: `km/h, racha máx. (${dm(s.gmaxT)})` },
-          { big: SECT[s.dom].n, small: "el viento más frecuente" },
+          { big: String(s.windy), small: H.windyDays, accent: true },
+          { big: windV(s.gmax), small: H.gustMax(uLabel, dm(s.gmaxT)) },
+          { big: SECT[s.dom].n, small: H.mostFrequent },
         ],
         bars: L.map(([t, x]) => ({ key: t, lo: 0, hi: x.w, ghost: x.g, top: "", color: windy(x) ? STRONG : RAIN })),
         min: 0,
         max: Math.max(40, s.gmax),
         hover: (i) => {
           const x = L[i][1];
-          return <><b>{day(L[i][0])}</b>: hasta {Math.round(x.w)} km/h, rachas de {Math.round(x.g)} · {SECT[sector(x.d)].n}</>;
+          return <><b>{day(L[i][0])}</b>: {H.dayWind(wind(x.w), wind(x.g), SECT[sector(x.d)].n)}</>;
         },
-        legend: <><Key c={RAIN}>Viento máximo</Key><Key c="rgba(255,255,255,.2)">Rachas</Key><Key c={STRONG}>Día ventoso</Key></>,
-        aria: `Viento de los últimos 30 días: ${s.windy} días ventosos, racha máxima de ${Math.round(s.gmax)} km/h`,
+        legend: <><Key c={RAIN}>{H.legendWindMax}</Key><Key c="rgba(255,255,255,.2)">{H.legendGusts}</Key><Key c={STRONG}>{H.legendWindy}</Key></>,
       };
     }
 
@@ -384,9 +380,9 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
       if (!arch) return null;
       const done = months.filter((m) => !m.future && m.s);
       const labels = months.map((m) => mon(m.d));
-      const partialNote = months.some((m) => m.partial) ? <span>El mes en curso va rayado: aún no ha terminado.</span> : null;
-      const legend = <><Key c={metric === "temp" ? TEMP : RAIN}>{period === "12" ? "Últimos 12 meses" : period}</Key><Key c="rgba(255,255,255,.25)">Media {span}</Key>{partialNote}</>;
-      const base = { labels, gap: "gap-1", prompt: "Toca un mes para ver su detalle.", legend };
+      const partialNote = months.some((m) => m.partial) ? <span>{H.partialMonth}</span> : null;
+      const legend = <><Key c={metric === "temp" ? TEMP : RAIN}>{period === "12" ? H.last12 : period}</Key><Key c="rgba(255,255,255,.25)">{H.avgOf(span)}</Key>{partialNote}</>;
+      const base = { labels, gap: "gap-1", prompt: H.promptMonth, legend, aria };
       if (metric === "lluvia") {
         const tot = done.reduce((a, m) => a + m.s!.p, 0);
         const avgTot = done.reduce((a, m) => a + (m.avg?.p ?? 0), 0);
@@ -394,18 +390,17 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         return {
           ...base,
           stats: [
-            { big: mm(tot), small: period === "12" ? "l/m² en 12 meses" : `l/m² en ${period}`, accent: true },
-            { big: avgTot > 0 ? pct(tot, avgTot) : "–", small: "que la media de 5 años" },
-            { big: mx ? mm(mx.s!.p) : "–", small: mx ? `más lluvioso: ${mon(mx.d)}` : "más lluvioso" },
+            { big: mm(tot), small: H.rainIn(periodName), accent: true },
+            { big: avgTot > 0 ? pct(tot, avgTot) : "–", small: H.vs5y },
+            { big: mx ? mm(mx.s!.p) : "–", small: mx ? H.wettest(mon(mx.d)) : H.wettestLabel },
           ],
           bars: months.map((m) => ({ key: m.key, lo: 0, hi: m.s && !m.future ? m.s.p : null, cLo: 0, cHi: m.avg?.p ?? null, top: m.s && !m.future ? String(Math.round(m.s.p)) : " ", color: RAIN, striped: m.partial })),
           min: 0,
           max: Math.max(20, ...months.map((m) => Math.max(m.s?.p ?? 0, m.avg?.p ?? 0))),
           hover: (i) => {
             const m = months[i];
-            return <>{monthHead(m)}: {m.future || !m.s ? noData(m) : `${mm(m.s.p)} l/m²${m.partial ? " hasta ayer" : ""}`}{m.avg && <span className="text-sky-200"> · media del mes, {mm(m.avg.p)}</span>}</>;
+            return <>{monthHead(m)}: {m.future || !m.s ? noData(m) : `${mm(m.s.p)} ${RU}${m.partial ? uy : ""}`}{m.avg && <span className="text-sky-200"> · {H.monthAvg(mm(m.avg.p))}</span>}</>;
           },
-          aria: `Lluvia mes a mes en ${periodName}`,
         };
       }
       if (metric === "temp") {
@@ -416,18 +411,17 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         return {
           ...base,
           stats: [
-            { big: done.length ? `${n1(mT)}°` : "–", small: `temperatura media en ${periodName}`, accent: true },
-            { big: done.length && aT ? delta(mT, aT) : "–", small: "respecto a la media de 5 años" },
-            { big: hot1 ? `${Math.round(hot1.s!.tx)}°` : "–", small: hot1 ? `máximas más altas: ${mon(hot1.d)}` : "mes más cálido" },
+            { big: done.length ? `${n1(mT)}°` : "–", small: H.tempAvgIn(periodName), accent: true },
+            { big: done.length && aT ? delta(mT, aT) : "–", small: H.vs5yTemp },
+            { big: hot1 ? `${Math.round(hot1.s!.tx)}°` : "–", small: hot1 ? H.hottest(mon(hot1.d)) : H.hottestLabel },
           ],
           bars: months.map((m) => ({ key: m.key, lo: m.s?.tn ?? 0, hi: m.s && !m.future ? m.s.tx : null, cLo: m.avg?.tn ?? null, cHi: m.avg?.tx ?? null, top: m.s && !m.future ? `${Math.round(m.s.tx)}°` : " ", color: TEMP, striped: m.partial })),
           min: Math.floor(Math.min(...vals, 10)) - 1,
           max: Math.ceil(Math.max(...vals, 15)) + 1,
           hover: (i) => {
             const m = months[i];
-            return <>{monthHead(m)}: {m.future || !m.s ? noData(m) : `máximas de ${n1(m.s.tx)}° y mínimas de ${n1(m.s.tn)}° de media`}{m.avg && <span className="text-sky-200"> · lo normal, {n1(m.avg.tx)}° y {n1(m.avg.tn)}°</span>}</>;
+            return <>{monthHead(m)}: {m.future || !m.s ? noData(m) : H.monthTemp(n1(m.s.tx), n1(m.s.tn))}{m.avg && <span className="text-sky-200"> · {H.normal(n1(m.avg.tx), n1(m.avg.tn))}</span>}</>;
           },
-          aria: `Temperaturas mes a mes en ${periodName}`,
         };
       }
       const tot = done.reduce((a, m) => a + m.s!.windy, 0);
@@ -436,9 +430,9 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
       return {
         ...base,
         stats: [
-          { big: String(tot), small: `días ventosos en ${periodName}`, accent: true },
-          { big: avgTot > 0 ? pct(tot, avgTot) : "–", small: "que la media de 5 años" },
-          { big: mx ? String(mx.s!.windy) : "–", small: mx ? `más ventoso: ${mon(mx.d)}` : "mes más ventoso" },
+          { big: String(tot), small: H.windyIn(periodName), accent: true },
+          { big: avgTot > 0 ? pct(tot, avgTot) : "–", small: H.vs5y },
+          { big: mx ? String(mx.s!.windy) : "–", small: mx ? H.windiest(mon(mx.d)) : H.windiestLabel },
         ],
         bars: months.map((m) => ({ key: m.key, lo: 0, hi: m.s && !m.future ? m.s.windy : null, cLo: 0, cHi: m.avg?.windy ?? null, top: m.s && !m.future ? String(m.s.windy) : " ", color: RAIN, striped: m.partial })),
         min: 0,
@@ -446,25 +440,24 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         hover: (i) => {
           const m = months[i];
           if (m.future || !m.s) return <>{monthHead(m)}: {noData(m)}</>;
-          return <>{monthHead(m)}: {m.s.windy} días ventosos{m.partial ? " hasta ayer" : ""}, racha máx. de {Math.round(m.s.gmax)} km/h, sobre todo {SECT[m.s.dom].n}{m.avg && <span className="text-sky-200"> · media del mes, {n1(m.avg.windy)} días</span>}</>;
+          return <>{monthHead(m)}{m.partial ? ` (${H.untilYesterday})` : ""}: {H.periodWind(m.s.windy, wind(m.s.gmax), SECT[m.s.dom].n)}{m.avg && <span className="text-sky-200"> · {H.monthWindAvg(n1(m.avg.windy))}</span>}</>;
         },
-        aria: `Días ventosos mes a mes en ${periodName}`,
       };
     }
 
     /* ----- por años ----- */
     if (!arch || !yNow || !yAvg) return null;
     const labels = years.map((y) => y.y);
-    const note = <span>{thisYear} va rayado: el año aún no ha terminado.</span>;
-    const base = { labels, gap: "gap-3", prompt: "Toca un año para ver su detalle." };
+    const note = <span>{H.partialYear(String(thisYear))}</span>;
+    const base = { labels, gap: "gap-3", prompt: H.promptYear, aria };
     if (metric === "lluvia") {
       const mx = argmax(years.filter((y) => y.s && !y.partial), (y) => y.s!.p);
       return {
         ...base,
         stats: [
-          { big: mm(yNow.p), small: `l/m² en ${thisYear}, hasta ayer`, accent: true },
-          { big: ytdAvg && ytdAvg.p > 0 ? pct(yNow.p, ytdAvg.p) : "–", small: "que la media a estas alturas del año" },
-          { big: mm(yAvg.p), small: `media anual ${span}` },
+          { big: mm(yNow.p), small: H.rainYtd(String(thisYear)), accent: true },
+          { big: ytdAvg && ytdAvg.p > 0 ? pct(yNow.p, ytdAvg.p) : "–", small: H.vsYtd },
+          { big: mm(yAvg.p), small: H.annualAvg(span) },
         ],
         bars: years.map((y) => ({ key: y.y, lo: 0, hi: y.s?.p ?? null, top: y.s ? String(Math.round(y.s.p)) : " ", color: RAIN, striped: y.partial })),
         min: 0,
@@ -472,11 +465,10 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         line: yAvg.p,
         hover: (i) => {
           const y = years[i];
-          if (!y.s) return <><b>{y.y}</b>: sin datos</>;
-          return <><b>{y.y}</b>: {mm(y.s.p)} l/m²{y.partial ? " hasta ayer" : <span className="text-sky-200"> · {pct(y.s.p, yAvg.p)} respecto a la media</span>}</>;
+          if (!y.s) return <><b>{y.y}</b>: {H.noData}</>;
+          return <><b>{y.y}</b>: {mm(y.s.p)} {RU}{y.partial ? uy : <span className="text-sky-200"> · {H.vsAvg(pct(y.s.p, yAvg.p))}</span>}</>;
         },
-        legend: <><Key c={STRONG} dashed>Media anual</Key>{note}{mx && <span>Año más lluvioso: {mx.y}.</span>}</>,
-        aria: `Lluvia por años: ${years.map((y) => `${y.y} ${y.s ? mm(y.s.p) : "sin datos"}`).join(", ")}`,
+        legend: <><Key c={STRONG} dashed>{H.legendAnnual}</Key>{note}{mx && <span>{H.wettestYear(mx.y)}</span>}</>,
       };
     }
     if (metric === "temp") {
@@ -486,9 +478,9 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
       return {
         ...base,
         stats: [
-          { big: `${n1(mean(yNow))}°`, small: `media de ${thisYear}, hasta ayer`, accent: true },
-          { big: ytdAvg ? delta(mean(yNow), mean(ytdAvg)) : "–", small: "que la media a estas alturas del año" },
-          { big: warm ? `${n1(mean(warm.s!))}°` : "–", small: warm ? `año más cálido: ${warm.y}` : "año más cálido" },
+          { big: `${n1(mean(yNow))}°`, small: H.tempYtd(String(thisYear)), accent: true },
+          { big: ytdAvg ? delta(mean(yNow), mean(ytdAvg)) : "–", small: H.vsYtd },
+          { big: warm ? `${n1(mean(warm.s!))}°` : "–", small: warm ? H.warmest(warm.y) : H.warmestLabel },
         ],
         bars: years.map((y) => ({ key: y.y, lo, hi: y.s ? mean(y.s) : null, top: y.s ? `${n1(mean(y.s))}°` : " ", color: TEMP, striped: y.partial })),
         min: lo,
@@ -497,20 +489,19 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
         lineColor: "#ffffff",
         hover: (i) => {
           const y = years[i];
-          if (!y.s) return <><b>{y.y}</b>: sin datos</>;
-          return <><b>{y.y}</b>: media de {n1(mean(y.s))}° (máximas de {n1(y.s.tx)}°, mínimas de {n1(y.s.tn)}°) · más calor, {Math.round(y.s.hi)}° el {dm(y.s.hiT)}</>;
+          if (!y.s) return <><b>{y.y}</b>: {H.noData}</>;
+          return <><b>{y.y}</b>: {H.yearTemp(n1(mean(y.s)), n1(y.s.tx), n1(y.s.tn), String(Math.round(y.s.hi)), dm(y.s.hiT))}</>;
         },
-        legend: <><Key c="#ffffff" dashed>Media {span}: {n1(mean(yAvg))}°</Key>{note}</>,
-        aria: `Temperatura media por años: ${years.map((y) => `${y.y} ${y.s ? n1(mean(y.s)) : "sin datos"}`).join(", ")}`,
+        legend: <><Key c="#ffffff" dashed>{H.legendAvgTemp(span, n1(mean(yAvg)))}</Key>{note}</>,
       } as View & { lineColor: string };
     }
     const mxw = argmax(years.filter((y) => y.s && !y.partial), (y) => y.s!.windy);
     return {
       ...base,
       stats: [
-        { big: String(yNow.windy), small: `días ventosos en ${thisYear}`, accent: true },
-        { big: ytdAvg && ytdAvg.windy > 0 ? pct(yNow.windy, ytdAvg.windy) : "–", small: "que la media a estas alturas del año" },
-        { big: String(Math.round(yNow.gmax)), small: `km/h, racha máx. de ${thisYear} (${dm(yNow.gmaxT)})` },
+        { big: String(yNow.windy), small: H.windyIn(String(thisYear)), accent: true },
+        { big: ytdAvg && ytdAvg.windy > 0 ? pct(yNow.windy, ytdAvg.windy) : "–", small: H.vsYtd },
+        { big: windV(yNow.gmax), small: H.gustMaxYear(uLabel, String(thisYear), dm(yNow.gmaxT)) },
       ],
       bars: years.map((y) => ({ key: y.y, lo: 0, hi: y.s?.windy ?? null, top: y.s ? String(y.s.windy) : " ", color: RAIN, striped: y.partial })),
       min: 0,
@@ -518,11 +509,10 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
       line: yAvg.windy,
       hover: (i) => {
         const y = years[i];
-        if (!y.s) return <><b>{y.y}</b>: sin datos</>;
-        return <><b>{y.y}</b>: {y.s.windy} días ventosos{y.partial ? " hasta ayer" : ""}, racha máx. de {Math.round(y.s.gmax)} km/h ({dm(y.s.gmaxT)}), sobre todo {SECT[y.s.dom].n}</>;
+        if (!y.s) return <><b>{y.y}</b>: {H.noData}</>;
+        return <><b>{y.y}</b>{y.partial ? ` (${H.untilYesterday})` : ""}: {H.periodWind(y.s.windy, `${wind(y.s.gmax)} (${dm(y.s.gmaxT)})`, SECT[y.s.dom].n)}</>;
       },
-      legend: <><Key c={STRONG} dashed>Media anual: {Math.round(yAvg.windy)} días</Key>{note}{mxw && <span>Año más ventoso: {mxw.y}.</span>}</>,
-      aria: `Días ventosos por años: ${years.map((y) => `${y.y} ${y.s ? y.s.windy : "sin datos"}`).join(", ")}`,
+      legend: <><Key c={STRONG} dashed>{H.legendAnnualWindy(String(Math.round(yAvg.windy)))}</Key>{note}{mxw && <span>{H.windiestYear(mxw.y)}</span>}</>,
     };
   }
 
@@ -538,10 +528,10 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
   return (
     <section className="mx-auto max-w-3xl px-4 pt-8">
       <h2 className="flex items-center gap-2 text-2xl font-bold">
-        <History width={24} height={24} aria-hidden className="text-sky-300" /> Histórico
+        <History width={24} height={24} aria-hidden className="text-sky-300" /> {H.title}
       </h2>
-      <div className="mt-3 grid grid-cols-3 gap-2" role="group" aria-label="Qué quieres ver">
-        {METRICS.map(({ id, label, I }) => (
+      <div className="mt-3 grid grid-cols-3 gap-2" role="group" aria-label={H.what}>
+        {METRICS.map(({ id, k, I }) => (
           <button
             key={id}
             onClick={() => { setMetric(id); reset(); }}
@@ -551,12 +541,12 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
             }`}
           >
             <I width={20} height={20} aria-hidden className={metric === id ? "text-orange-300" : "text-sky-200"} />
-            {label}
+            {H.metrics[k]}
           </button>
         ))}
       </div>
       <div className="mt-2 flex gap-2">
-        {([["mes", "Último mes"], ["meses", "Mes a mes"], ["anos", "Por años"]] as [Mode, string][]).map(([id, label]) => (
+        {([["mes", H.modes.day], ["meses", H.modes.month], ["anos", H.modes.year]] as [Mode, string][]).map(([id, label]) => (
           <button key={id} onClick={() => { setMode(id); reset(); }} aria-pressed={mode === id} className={`flex-1 px-3 text-[15px] ${pill(mode === id)}`}>
             {label}
           </button>
@@ -573,7 +563,7 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
                 period === p ? "border-sky-300 bg-sky-300/20" : "border-white/15 hover:bg-white/10"
               }`}
             >
-              {p === "12" ? "Últimos 12 meses" : p}
+              {p === "12" ? H.last12 : p}
             </button>
           ))}
         </div>
@@ -610,15 +600,15 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
             {v.legend && <p className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-sky-200">{v.legend}</p>}
           </>
         ) : err ? (
-          <p className="text-sm">No he podido cargar el histórico. Prueba a actualizar en un rato.</p>
+          <p className="text-sm">{H.loadError}</p>
         ) : (
           <div className="h-64 animate-pulse rounded-2xl bg-white/10" />
         )}
       </div>
       <p className="mt-2 text-xs text-sky-200">
-        {metric === "lluvia" && "1 l/m² equivale a 1 mm de lluvia. "}
-        {metric === "viento" && `Día ventoso: con rachas de ${GUST} km/h o más. `}
-        Datos del archivo histórico de Open-Meteo para Pals.
+        {metric === "lluvia" && `${H.noteRain} `}
+        {metric === "viento" && `${H.noteWindy(wind(GUST))} `}
+        {H.source}
       </p>
     </section>
   );
