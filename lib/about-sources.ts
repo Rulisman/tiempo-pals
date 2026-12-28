@@ -1,0 +1,189 @@
+import type { Lang } from "./i18n";
+import { LINKS } from "./official";
+
+/* «Acerca de»: datos oficiales que usa la web y lista de fuentes con su enlace */
+
+type Src = { key: string; href: string };
+export const ABOUT_SOURCES: Src[] = [
+  { key: "openmeteo", href: "https://open-meteo.com/" },
+  { key: "aemet", href: LINKS.aemet },
+  { key: "meteoalarm", href: LINKS.meteoalarm },
+  { key: "status", href: LINKS.statusData },
+  { key: "services", href: LINKS.servicesData },
+  { key: "aca", href: LINKS.waterQuality },
+  { key: "nayade", href: LINKS.nayade },
+  { key: "council", href: "https://www.pals.cat/ca/arees/platges/" },
+  { key: "tourism", href: "https://www.visitpals.com/" },
+];
+
+type T = {
+  official: { h: string; p: string[] };
+  flagNote: string;
+  sourcesTitle: string;
+  sourcesIntro: string;
+  names: Record<string, string>;
+};
+
+const es: T = {
+  official: {
+    h: "Datos oficiales",
+    p: [
+      "Además de la previsión, MeteoPals muestra información de organismos oficiales:",
+      "• Avisos de AEMET: cuando hay un aviso amarillo, naranja o rojo para el Empordà (costa o interior), sale arriba en la portada y en la página de kitesurf. Se lee de Meteoalarm, el servicio europeo donde AEMET publica sus avisos, y se renueva cada 15 minutos. El detalle del aviso lo da AEMET en castellano.",
+      "• Bandera oficial: en temporada de baño se muestra el último parte de los socorristas de la Platja Gran y la Platja del Grau (bandera, motivo, estado del mar, transparencia del agua y medusas), publicado por la Generalitat de Catalunya. Solo aparece si el parte es de hoy o de ayer, y se renueva cada 30 minutos.",
+      "• Servicios de las playas: socorristas, lavabos, duchas, accesos adaptados, aparcamiento y demás, según los datos abiertos de la Generalitat para la temporada 2026.",
+      "• Calidad del agua de baño: la analizan en temporada la Agència Catalana de l'Aigua y el Ministerio de Sanidad (Náyade). MeteoPals no la copia: enlaza a sus resultados oficiales.",
+    ],
+  },
+  flagNote: "Cuando hay parte oficial de los socorristas, la portada muestra la bandera oficial en lugar de esta.",
+  sourcesTitle: "Fuentes",
+  sourcesIntro: "Todas las fuentes que usa MeteoPals, con su enlace:",
+  names: {
+    openmeteo: "Open-Meteo: previsión, mar, olas e histórico (CC BY 4.0)",
+    aemet: "AEMET: avisos meteorológicos",
+    meteoalarm: "Meteoalarm: avisos de AEMET en formato abierto",
+    status: "Generalitat de Catalunya: estado de las playas (datos abiertos)",
+    services: "Generalitat de Catalunya: servicios de las playas (datos abiertos)",
+    aca: "Agència Catalana de l'Aigua: calidad del agua de baño",
+    nayade: "Náyade, Ministerio de Sanidad: calidad del agua de baño",
+    council: "Ayuntamiento de Pals: playas",
+    tourism: "Oficina de turismo de Pals: deportes náuticos",
+  },
+};
+
+const ca: T = {
+  official: {
+    h: "Dades oficials",
+    p: [
+      "A més de la previsió, MeteoPals mostra informació d'organismes oficials:",
+      "• Avisos de l'AEMET: quan hi ha un avís groc, taronja o vermell per a l'Empordà (costa o interior), surt a dalt de la portada i a la pàgina de kitesurf. Es llegeix de Meteoalarm, el servei europeu on l'AEMET publica els avisos, i es renova cada 15 minuts. El detall de l'avís l'AEMET el dona en castellà.",
+      "• Bandera oficial: en temporada de bany es mostra l'últim part dels socorristes de la Platja Gran i la Platja del Grau (bandera, motiu, estat de la mar, transparència de l'aigua i meduses), publicat per la Generalitat de Catalunya. Només surt si el part és d'avui o d'ahir, i es renova cada 30 minuts.",
+      "• Serveis de les platges: socorristes, lavabos, dutxes, accessos adaptats, aparcament i altres, segons les dades obertes de la Generalitat per a la temporada 2026.",
+      "• Qualitat de l'aigua de bany: l'analitzen en temporada l'Agència Catalana de l'Aigua i el Ministeri de Sanitat (Náyade). MeteoPals no la copia: enllaça als seus resultats oficials.",
+    ],
+  },
+  flagNote: "Quan hi ha part oficial dels socorristes, la portada mostra la bandera oficial en lloc d'aquesta.",
+  sourcesTitle: "Fonts",
+  sourcesIntro: "Totes les fonts que fa servir MeteoPals, amb el seu enllaç:",
+  names: {
+    openmeteo: "Open-Meteo: previsió, mar, onades i històric (CC BY 4.0)",
+    aemet: "AEMET: avisos meteorològics",
+    meteoalarm: "Meteoalarm: avisos de l'AEMET en format obert",
+    status: "Generalitat de Catalunya: estat de les platges (dades obertes)",
+    services: "Generalitat de Catalunya: serveis de les platges (dades obertes)",
+    aca: "Agència Catalana de l'Aigua: qualitat de l'aigua de bany",
+    nayade: "Náyade, Ministeri de Sanitat: qualitat de l'aigua de bany",
+    council: "Ajuntament de Pals: platges",
+    tourism: "Oficina de turisme de Pals: esports nàutics",
+  },
+};
+
+const en: T = {
+  official: {
+    h: "Official data",
+    p: [
+      "Besides the forecast, MeteoPals shows information from official bodies:",
+      "• AEMET warnings: when there is a yellow, orange or red warning for the Empordà (coast or inland), it appears at the top of the home page and on the kitesurf page. It is read from Meteoalarm, the European service where AEMET (the Spanish Met Office) publishes its warnings, and refreshed every 15 minutes. AEMET gives the warning details in Spanish.",
+      "• Official flag: during the bathing season the home page shows the latest lifeguards' report for Platja Gran and Platja del Grau (flag, reason, sea state, water clarity and jellyfish), published by the Government of Catalonia. It only appears if the report is from today or yesterday, and is refreshed every 30 minutes.",
+      "• Beach facilities: lifeguards, toilets, showers, accessible access, parking and more, from the Government of Catalonia's open data for the 2026 season.",
+      "• Bathing water quality: tested during the season by the Catalan Water Agency and the Spanish Ministry of Health (Náyade). MeteoPals does not copy it: it links to their official results.",
+    ],
+  },
+  flagNote: "When there is an official lifeguards' report, the home page shows the official flag instead of this one.",
+  sourcesTitle: "Sources",
+  sourcesIntro: "Every source MeteoPals uses, with its link:",
+  names: {
+    openmeteo: "Open-Meteo: forecast, sea, waves and history (CC BY 4.0)",
+    aemet: "AEMET (Spanish Met Office): weather warnings",
+    meteoalarm: "Meteoalarm: AEMET warnings in an open format",
+    status: "Government of Catalonia: beach status (open data)",
+    services: "Government of Catalonia: beach facilities (open data)",
+    aca: "Catalan Water Agency: bathing water quality",
+    nayade: "Náyade, Spanish Ministry of Health: bathing water quality",
+    council: "Pals Town Council: beaches",
+    tourism: "Pals tourist office: water sports",
+  },
+};
+
+const fr: T = {
+  official: {
+    h: "Données officielles",
+    p: [
+      "En plus des prévisions, MeteoPals affiche des informations d'organismes officiels :",
+      "• Vigilances de l'AEMET : quand une vigilance jaune, orange ou rouge est en cours pour l'Empordà (côte ou intérieur), elle s'affiche en haut de l'accueil et sur la page kitesurf. Elle provient de Meteoalarm, le service européen où l'AEMET (la météo espagnole) publie ses vigilances, et est mise à jour toutes les 15 minutes. L'AEMET donne le détail en espagnol.",
+      "• Drapeau officiel : en saison de baignade, l'accueil affiche le dernier rapport des sauveteurs de la Platja Gran et de la Platja del Grau (drapeau, motif, état de la mer, transparence de l'eau et méduses), publié par la Generalitat de Catalogne. Il n'apparaît que si le rapport date d'aujourd'hui ou d'hier, et est mis à jour toutes les 30 minutes.",
+      "• Services des plages : sauveteurs, toilettes, douches, accès adaptés, parking et autres, selon les données ouvertes de la Generalitat pour la saison 2026.",
+      "• Qualité de l'eau de baignade : analysée en saison par l'Agence catalane de l'eau et le ministère espagnol de la Santé (Náyade). MeteoPals ne la recopie pas : il renvoie à leurs résultats officiels.",
+    ],
+  },
+  flagNote: "Quand il existe un rapport officiel des sauveteurs, l'accueil affiche le drapeau officiel à la place de celui-ci.",
+  sourcesTitle: "Sources",
+  sourcesIntro: "Toutes les sources utilisées par MeteoPals, avec leur lien :",
+  names: {
+    openmeteo: "Open-Meteo : prévisions, mer, vagues et historique (CC BY 4.0)",
+    aemet: "AEMET (météo espagnole) : vigilances météo",
+    meteoalarm: "Meteoalarm : vigilances de l'AEMET en format ouvert",
+    status: "Generalitat de Catalogne : état des plages (données ouvertes)",
+    services: "Generalitat de Catalogne : services des plages (données ouvertes)",
+    aca: "Agence catalane de l'eau : qualité de l'eau de baignade",
+    nayade: "Náyade, ministère espagnol de la Santé : qualité de l'eau de baignade",
+    council: "Mairie de Pals : plages",
+    tourism: "Office de tourisme de Pals : sports nautiques",
+  },
+};
+
+const de: T = {
+  official: {
+    h: "Offizielle Daten",
+    p: [
+      "Neben der Vorhersage zeigt MeteoPals Informationen offizieller Stellen:",
+      "• Warnungen der AEMET: Gibt es eine gelbe, orange oder rote Warnung für das Empordà (Küste oder Hinterland), erscheint sie oben auf der Startseite und auf der Kitesurf-Seite. Sie stammt von Meteoalarm, dem europäischen Dienst, auf dem die AEMET (der spanische Wetterdienst) ihre Warnungen veröffentlicht, und wird alle 15 Minuten aktualisiert. Die Details gibt die AEMET auf Spanisch an.",
+      "• Offizielle Flagge: In der Badesaison zeigt die Startseite den letzten Bericht der Rettungsschwimmer für die Platja Gran und die Platja del Grau (Flagge, Grund, Seegang, Sichttiefe des Wassers und Quallen), veröffentlicht von der Regierung Kataloniens. Er erscheint nur, wenn er von heute oder gestern ist, und wird alle 30 Minuten aktualisiert.",
+      "• Einrichtungen der Strände: Rettungsschwimmer, Toiletten, Duschen, barrierefreie Zugänge, Parkplätze und mehr, laut den offenen Daten der Regierung Kataloniens für die Saison 2026.",
+      "• Badewasserqualität: wird in der Saison von der Katalanischen Wasserbehörde und dem spanischen Gesundheitsministerium (Náyade) untersucht. MeteoPals übernimmt sie nicht, sondern verlinkt auf die offiziellen Ergebnisse.",
+    ],
+  },
+  flagNote: "Gibt es einen offiziellen Bericht der Rettungsschwimmer, zeigt die Startseite stattdessen die offizielle Flagge.",
+  sourcesTitle: "Quellen",
+  sourcesIntro: "Alle Quellen, die MeteoPals nutzt, mit Link:",
+  names: {
+    openmeteo: "Open-Meteo: Vorhersage, Meer, Wellen und Archiv (CC BY 4.0)",
+    aemet: "AEMET (spanischer Wetterdienst): Wetterwarnungen",
+    meteoalarm: "Meteoalarm: AEMET-Warnungen in offenem Format",
+    status: "Regierung Kataloniens: Zustand der Strände (offene Daten)",
+    services: "Regierung Kataloniens: Einrichtungen der Strände (offene Daten)",
+    aca: "Katalanische Wasserbehörde: Badewasserqualität",
+    nayade: "Náyade, spanisches Gesundheitsministerium: Badewasserqualität",
+    council: "Gemeinde Pals: Strände",
+    tourism: "Tourismusbüro Pals: Wassersport",
+  },
+};
+
+const nl: T = {
+  official: {
+    h: "Officiële gegevens",
+    p: [
+      "Naast de verwachting toont MeteoPals informatie van officiële instanties:",
+      "• Waarschuwingen van AEMET: bij code geel, oranje of rood voor de Empordà (kust of binnenland) staat de waarschuwing bovenaan de startpagina en op de kitesurfpagina. Ze komt van Meteoalarm, de Europese dienst waar AEMET (de Spaanse weerdienst) zijn waarschuwingen publiceert, en wordt elke 15 minuten ververst. AEMET geeft de details in het Spaans.",
+      "• Officiële vlag: in het badseizoen toont de startpagina het laatste rapport van de strandwacht voor Platja Gran en Platja del Grau (vlag, reden, zeegang, helderheid van het water en kwallen), gepubliceerd door de regering van Catalonië. Het verschijnt alleen als het rapport van vandaag of gisteren is, en wordt elke 30 minuten ververst.",
+      "• Voorzieningen van de stranden: strandwacht, toiletten, douches, toegankelijke ingangen, parkeren en meer, volgens de open data van de regering van Catalonië voor het seizoen 2026.",
+      "• Kwaliteit van het zwemwater: in het seizoen onderzocht door het Catalaanse Waterbureau en het Spaanse ministerie van Volksgezondheid (Náyade). MeteoPals neemt die niet over, maar linkt naar de officiële resultaten.",
+    ],
+  },
+  flagNote: "Als er een officieel rapport van de strandwacht is, toont de startpagina in plaats hiervan de officiële vlag.",
+  sourcesTitle: "Bronnen",
+  sourcesIntro: "Alle bronnen die MeteoPals gebruikt, met link:",
+  names: {
+    openmeteo: "Open-Meteo: verwachting, zee, golven en archief (CC BY 4.0)",
+    aemet: "AEMET (Spaanse weerdienst): weerwaarschuwingen",
+    meteoalarm: "Meteoalarm: AEMET-waarschuwingen in open formaat",
+    status: "Regering van Catalonië: toestand van de stranden (open data)",
+    services: "Regering van Catalonië: voorzieningen van de stranden (open data)",
+    aca: "Catalaans Waterbureau: kwaliteit van het zwemwater",
+    nayade: "Náyade, Spaans ministerie van Volksgezondheid: kwaliteit van het zwemwater",
+    council: "Gemeente Pals: stranden",
+    tourism: "Toeristenbureau Pals: watersport",
+  },
+};
+
+export const ABOUT_OFFICIAL: Record<Lang, T> = { es, ca, en, fr, de, nl };

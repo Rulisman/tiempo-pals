@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { ArrowLeft, CalendarDays, Droplets, Sun, Wind } from "lucide-react";
+import { ArrowLeft, CalendarDays, Droplets, ExternalLink, Sun, Wind } from "lucide-react";
+import { ABOUT_OFFICIAL, ABOUT_SOURCES } from "@/lib/about-sources";
 import { ABOUT_EXTRA, ABOUT_UPDATED } from "@/lib/about-extra";
 import { NAUTIC } from "@/lib/nautic";
 import { GUIDE, guidePage, isTravelLang } from "@/lib/travel";
@@ -25,7 +26,9 @@ export default async function About({ params }: Props) {
   const X = ABOUT_EXTRA[lang];
   /* Secciones de siempre, con el texto de unidades al día y las nuevas detrás del veredicto */
   const base = t.about.sections.map((s, i) => (i === 2 ? { ...s, p: [X.units] } : s));
-  const sections = [...base.slice(0, 2), ...X.sections.slice(0, 3), ...base.slice(2, 4), X.sections[3], ...base.slice(4)];
+  const OF = ABOUT_OFFICIAL[lang];
+  const flag = { ...X.sections[0], p: [...X.sections[0].p, OF.flagNote] };
+  const sections = [base[0], OF.official, base[1], flag, ...X.sections.slice(1, 3), ...base.slice(2, 4), X.sections[3], ...base.slice(4)];
   const date = new Intl.DateTimeFormat(t.locale, { day: "numeric", month: "long", year: "numeric" }).format(new Date(`${ABOUT_UPDATED}T12:00`));
   const what = [
     { href: `/${lang}`, I: Sun, title: t.nav.home, d: X.what.home },
@@ -75,6 +78,21 @@ export default async function About({ params }: Props) {
             ))}
           </section>
         ))}
+        <section className="rounded-3xl border border-white/10 bg-white/5 p-5" aria-labelledby="s-sources">
+          <h2 id="s-sources" className="text-xl font-bold">
+            {OF.sourcesTitle}
+          </h2>
+          <p className="mt-3 leading-relaxed text-sky-50">{OF.sourcesIntro}</p>
+          <ul className="mt-2 grid gap-0.5">
+            {ABOUT_SOURCES.map((x) => (
+              <li key={x.key}>
+                <a href={x.href} target="_blank" rel="noopener" className="inline-flex min-h-10 items-center gap-1.5 text-sky-200 underline-offset-2 hover:text-white hover:underline">
+                  {OF.names[x.key]} <ExternalLink width={14} height={14} aria-hidden className="shrink-0" />
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
         <p className="text-center text-xs text-sky-300">{X.updated(date)}</p>
       </div>
       <Footer lang={lang} path="/about" />
