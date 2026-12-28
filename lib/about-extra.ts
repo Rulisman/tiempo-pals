@@ -19,7 +19,7 @@ const es: Extra = {
     home: "Veredicto del día para ir a la playa, viento, olas, agua, previsión a 7 días e histórico de 5 años.",
     sea: "Temperatura del agua hoy, los próximos días y la media de cada mes.",
     kite: "Viento en nudos hora a hora, aviso de viento de tierra, zonas, temporada y normas.",
-    guide: "Qué tiempo hace en Pals de mayo a septiembre, mes a mes.",
+    guide: "Qué tiempo hace en Pals cada mes del año y cuál es la mejor época para ir.",
   },
   sections: [
     { h: "La bandera orientativa", p: ["De junio a septiembre, la portada muestra una bandera calculada con las olas y el viento previstos para hoy:", "• Roja: olas de 1,5 m o más, o rachas de 60 km/h o más.", "• Amarilla: olas de 0,8 m o más, viento de 25 km/h o más, o rachas de 45 km/h o más.", "• Verde: el resto de días.", "No es la bandera oficial. La que manda es la que ponen los socorristas en la playa."] },
@@ -37,7 +37,7 @@ const ca: Extra = {
     home: "Veredicte del dia per anar a la platja, vent, onades, aigua, previsió a 7 dies i històric de 5 anys.",
     sea: "Temperatura de l'aigua avui, els pròxims dies i la mitjana de cada mes.",
     kite: "Vent en nusos hora a hora, avís de vent de terra, zones, temporada i normes.",
-    guide: "Quin temps fa a Pals de maig a setembre, mes a mes.",
+    guide: "Quin temps fa a Pals cada mes de l'any i quina és la millor època per anar-hi.",
   },
   sections: [
     { h: "La bandera orientativa", p: ["De juny a setembre, la portada mostra una bandera calculada amb les onades i el vent previstos per avui:", "• Vermella: onades d'1,5 m o més, o ràfegues de 60 km/h o més.", "• Groga: onades de 0,8 m o més, vent de 25 km/h o més, o ràfegues de 45 km/h o més.", "• Verda: la resta de dies.", "No és la bandera oficial. La que mana és la que posen els socorristes a la platja."] },
@@ -55,7 +55,7 @@ const en: Extra = {
     home: "Today's beach verdict, wind, waves, water, 7-day forecast and 5 years of history.",
     sea: "Sea temperature today, over the next few days and the average for each month.",
     kite: "Hourly wind in knots, offshore-wind warning, zones, season and rules.",
-    guide: "What the weather is like in Pals from May to September, month by month.",
+    guide: "What the weather is like in Pals in every month of the year, and the best time to go.",
   },
   sections: [
     { h: "The indicative flag", p: ["From June to September, the home page shows a flag based on today's forecast waves and wind:", "• Red: waves of 1.5 m or more, or gusts of 60 km/h or more.", "• Yellow: waves of 0.8 m or more, wind of 25 km/h or more, or gusts of 45 km/h or more.", "• Green: all other days.", "It is not the official flag. The one that counts is the flag the lifeguards fly on the beach."] },
@@ -73,7 +73,7 @@ const fr: Extra = {
     home: "Le verdict plage du jour, le vent, les vagues, l'eau, les prévisions à 7 jours et 5 ans d'historique.",
     sea: "La température de l'eau aujourd'hui, les prochains jours et la moyenne de chaque mois.",
     kite: "Le vent en nœuds heure par heure, l'alerte vent de terre, les zones, la saison et les règles.",
-    guide: "La météo à Pals de mai à septembre, mois par mois.",
+    guide: "La météo à Pals mois par mois, toute l'année, et la meilleure période pour y aller.",
   },
   sections: [
     { h: "Le drapeau indicatif", p: ["De juin à septembre, la page d'accueil affiche un drapeau calculé à partir des vagues et du vent prévus pour aujourd'hui :", "• Rouge : vagues de 1,5 m ou plus, ou rafales de 60 km/h ou plus.", "• Jaune : vagues de 0,8 m ou plus, vent de 25 km/h ou plus, ou rafales de 45 km/h ou plus.", "• Vert : tous les autres jours.", "Ce n'est pas le drapeau officiel. Celui qui compte est celui que hissent les sauveteurs sur la plage."] },
@@ -91,7 +91,7 @@ const de: Extra = {
     home: "Das Strandurteil für heute, Wind, Wellen, Wasser, 7-Tage-Vorhersage und 5 Jahre Rückblick.",
     sea: "Die Wassertemperatur heute, in den nächsten Tagen und im Mittel jedes Monats.",
     kite: "Wind in Knoten Stunde für Stunde, Warnung bei ablandigem Wind, Zonen, Saison und Regeln.",
-    guide: "Wie das Wetter in Pals von Mai bis September ist, Monat für Monat.",
+    guide: "Wie das Wetter in Pals in jedem Monat des Jahres ist und wann die beste Reisezeit ist.",
   },
   sections: [
     { h: "Die Orientierungsflagge", p: ["Von Juni bis September zeigt die Startseite eine Flagge, berechnet aus den für heute vorhergesagten Wellen und dem Wind:", "• Rot: Wellen ab 1,5 m oder Böen ab 60 km/h.", "• Gelb: Wellen ab 0,8 m, Wind ab 25 km/h oder Böen ab 45 km/h.", "• Grün: alle anderen Tage.", "Das ist nicht die offizielle Flagge. Es gilt die Flagge, die die Rettungsschwimmer am Strand hissen."] },
@@ -109,7 +109,7 @@ const nl: Extra = {
     home: "Het strandoordeel van vandaag, wind, golven, water, verwachting voor 7 dagen en 5 jaar historie.",
     sea: "De watertemperatuur vandaag, de komende dagen en het gemiddelde per maand.",
     kite: "Wind in knopen per uur, waarschuwing bij aflandige wind, zones, seizoen en regels.",
-    guide: "Hoe het weer in Pals is van mei tot september, maand voor maand.",
+    guide: "Hoe het weer in Pals is in elke maand van het jaar, en wanneer je het best kunt gaan.",
   },
   sections: [
     { h: "De indicatieve vlag", p: ["Van juni tot september toont de startpagina een vlag, berekend uit de verwachte golven en wind van vandaag:", "• Rood: golven van 1,5 m of meer, of windstoten van 60 km/u of meer.", "• Geel: golven van 0,8 m of meer, wind van 25 km/u of meer, of windstoten van 45 km/u of meer.", "• Groen: alle andere dagen.", "Het is niet de officiële vlag. Wat telt is de vlag die de strandwacht op het strand hijst."] },

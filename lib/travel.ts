@@ -1,12 +1,12 @@
 import content from "./travel-content.json";
 import type { Lang } from "./i18n";
 
-/* Páginas de viaje (meses y «mejor época»). Solo existen en estos idiomas: en es y ca todavía no hay textos. */
-export const TRAVEL_LANGS = ["nl", "de", "fr", "en"] as const satisfies readonly Lang[];
+/* Páginas de viaje (los 12 meses y «mejor época»), en los seis idiomas */
+export const TRAVEL_LANGS = ["es", "ca", "en", "fr", "de", "nl"] as const satisfies readonly Lang[];
 export type TravelLang = (typeof TRAVEL_LANGS)[number];
 export const isTravelLang = (l: string): l is TravelLang => (TRAVEL_LANGS as readonly string[]).includes(l);
 
-export const MONTHS = ["may", "june", "july", "august", "september"] as const;
+export const MONTHS = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"] as const;
 export type Month = (typeof MONTHS)[number];
 export const GUIDE = "best-time-to-visit";
 export const SLUGS = [...MONTHS.map((m) => `weather-${m}` as const), GUIDE] as const;

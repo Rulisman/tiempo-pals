@@ -14,7 +14,6 @@ import HeroPhoto from "@/components/hero-photo";
 type Props = { params: Promise<{ lang: string; slug: string }> };
 export const dynamicParams = false;
 
-/* Solo nl, de, fr y en: en es y ca estas direcciones no existen (404) */
 export async function generateStaticParams() {
   return TRAVEL_LANGS.flatMap((lang) => SLUGS.map((slug) => ({ lang, slug })));
 }
@@ -69,8 +68,9 @@ export default async function TravelPage({ params }: Props) {
   const h2 = "flex items-center gap-2 text-2xl font-bold";
   const pill = "flex min-h-11 items-center gap-2 rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/20";
   const mi = month ? MONTHS.indexOf(month) : -1;
-  const prev = mi > 0 ? MONTHS[mi - 1] : null;
-  const next = mi >= 0 && mi < MONTHS.length - 1 ? MONTHS[mi + 1] : null;
+  /* El año da la vuelta: antes de enero va diciembre, y después de diciembre, enero */
+  const prev = mi >= 0 ? MONTHS[(mi + MONTHS.length - 1) % MONTHS.length] : null;
+  const next = mi >= 0 ? MONTHS[(mi + 1) % MONTHS.length] : null;
 
   return (
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>

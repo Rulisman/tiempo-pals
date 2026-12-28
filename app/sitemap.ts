@@ -8,7 +8,7 @@ export const dynamic = "force-static";
 
 /* Cada página en los seis idiomas, con sus equivalencias (hreflang) */
 export default function sitemap(): MetadataRoute.Sitemap {
-  /* Páginas de viaje: solo en los idiomas que las tienen */
+  /* Páginas de viaje: los 12 meses y la guía */
   const travel = SLUGS.flatMap((slug) => {
     const languages = Object.fromEntries(TRAVEL_LANGS.map((l) => [DICTS[l].locale, `${SITE_URL}/${l}/${slug}`]));
     return TRAVEL_LANGS.map((l) => ({
