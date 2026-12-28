@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Droplets, Globe, Info, Wind } from "lucide-react";
+import { Check, ChevronDown, Droplets, Globe, Home, Info, Menu, Wind, X } from "lucide-react";
 import { NAUTIC } from "@/lib/nautic";
 import { LANGS, LANG_COOKIE, type Lang } from "@/lib/i18n";
 import { DICTS } from "@/lib/dict";
@@ -31,19 +31,25 @@ export function Logo({ size = 34 }: { size?: number }) {
   );
 }
 
+const btn = `flex min-h-11 cursor-pointer items-center rounded-full bg-[#0a2a4f]/55 backdrop-blur-md transition hover:bg-[#0a2a4f]/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400`;
+const panel = "absolute right-0 top-full mt-2 w-60 overflow-hidden rounded-2xl border border-white/15 bg-[#0d335f] p-1 shadow-2xl";
+const item = "flex min-h-11 items-center rounded-xl px-3 text-[15px] hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
+
+const MENU: Record<Lang, string> = { es: "Menú", ca: "Menú", en: "Menu", fr: "Menu", de: "Menü", nl: "Menu" };
+
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
 
 /* path: "" en la portada, "/about" en la página de información */
 /* only: idiomas en los que existe la página; los demás llevan a su portada */
 export default function Header({ path = "", only }: { path?: string; only?: readonly Lang[] }) {
   const { lang, t, unit, setUnit } = usePrefs();
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState<null | "lang" | "menu">(null);
   const box = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!open) return;
     const close = (e: MouseEvent | KeyboardEvent) => {
-      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(false);
+      if (e instanceof KeyboardEvent ? e.key === "Escape" : !box.current?.contains(e.target as Node)) setOpen(null);
     };
     document.addEventListener("mousedown", close);
     document.addEventListener("keydown", close);
@@ -66,7 +72,7 @@ export default function Header({ path = "", only }: { path?: string; only?: read
         </span>
       </a>
       <div className="flex items-center gap-1.5">
-        <div role="group" aria-label={t.nav.units} className="hidden rounded-full bg-[#0a2a4f]/55 p-1 backdrop-blur-md min-[400px]:flex">
+        <div role="group" aria-label={t.nav.units} className="hidden rounded-full bg-[#0a2a4f]/55 p-1 backdrop-blur-md min-[460px]:flex">
           {WIND_UNITS.map((u) => (
             <button
               key={u}
@@ -81,20 +87,30 @@ export default function Header({ path = "", only }: { path?: string; only?: read
             </button>
           ))}
         </div>
-        <div ref={box} className="relative">
+        <div ref={box} className="relative flex items-center gap-1.5">
           <button
-            onClick={() => setOpen((x) => !x)}
-            aria-expanded={open}
+            onClick={() => setOpen((x) => (x === "lang" ? null : "lang"))}
+            aria-expanded={open === "lang"}
             aria-haspopup="true"
             aria-label={`${t.nav.language}: ${t.name}`}
-            className={`flex min-h-11 cursor-pointer items-center gap-1 rounded-full bg-[#0a2a4f]/55 px-3 text-sm font-bold uppercase backdrop-blur-md transition hover:bg-[#0a2a4f]/75 ${focus}`}
+            className={`${btn} gap-1 px-3 text-sm font-bold uppercase`}
           >
             <Globe width={16} height={16} aria-hidden />
             {lang}
-            <ChevronDown width={14} height={14} aria-hidden className={open ? "rotate-180 transition" : "transition"} />
+            <ChevronDown width={14} height={14} aria-hidden className={open === "lang" ? "rotate-180 transition" : "transition"} />
           </button>
-          {open && (
-            <div className="absolute right-0 top-full mt-2 w-56 overflow-hidden rounded-2xl border border-white/15 bg-[#0d335f] p-1 shadow-2xl">
+          <button
+            onClick={() => setOpen((x) => (x === "menu" ? null : "menu"))}
+            aria-expanded={open === "menu"}
+            aria-haspopup="true"
+            aria-label={MENU[lang]}
+            className={`${btn} w-11 justify-center`}
+          >
+            {open === "menu" ? <X width={20} height={20} aria-hidden /> : <Menu width={20} height={20} aria-hidden />}
+          </button>
+
+          {open === "lang" && (
+            <div className={panel}>
               <ul>
                 {LANGS.map((l) => (
                   <li key={l}>
@@ -104,15 +120,34 @@ export default function Header({ path = "", only }: { path?: string; only?: read
                       lang={l}
                       onClick={() => choose(l)}
                       aria-current={l === lang ? "page" : undefined}
-                      className={`flex min-h-11 items-center justify-between rounded-xl px-3 text-[15px] hover:bg-white/10 ${focus}`}
+                      className={item}
                     >
                       {DICTS[l].name}
-                      {l === lang && <Check width={16} height={16} aria-hidden className="text-amber-300" />}
+                      {l === lang && <Check width={16} height={16} aria-hidden className="ml-auto text-amber-300" />}
                     </a>
                   </li>
                 ))}
               </ul>
-              <div className="mt-1 border-t border-white/10 p-2 min-[400px]:hidden">
+            </div>
+          )}
+
+          {open === "menu" && (
+            <nav className={panel} aria-label={MENU[lang]}>
+              <ul>
+                {[
+                  { href: `/${lang}`, I: Home, label: t.nav.home, here: path === "" },
+                  { href: `/${lang}/sea-temperature`, I: Droplets, label: t.sea.nav, here: path === "/sea-temperature" },
+                  { href: `/${lang}/kitesurf-windsurf`, I: Wind, label: NAUTIC[lang].nav, here: path === "/kitesurf-windsurf" },
+                  { href: `/${lang}/about`, I: Info, label: t.nav.about, here: path === "/about" },
+                ].map(({ href, I, label, here }) => (
+                  <li key={href}>
+                    <a href={href} aria-current={here ? "page" : undefined} className={`${item} gap-2 ${here ? "bg-white/10 font-bold" : ""}`}>
+                      <I width={16} height={16} aria-hidden className="text-sky-300" /> {label}
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-1 border-t border-white/10 p-2 min-[460px]:hidden">
                 <div className="mb-1 text-xs text-sky-200">{t.nav.units}</div>
                 <div className="flex gap-1" role="group" aria-label={t.nav.units}>
                   {WIND_UNITS.map((u) => (
@@ -127,16 +162,7 @@ export default function Header({ path = "", only }: { path?: string; only?: read
                   ))}
                 </div>
               </div>
-              <a href={`/${lang}/sea-temperature`} className={`mt-1 flex min-h-11 items-center gap-2 rounded-xl border-t border-white/10 px-3 text-[15px] hover:bg-white/10 ${focus}`}>
-                <Droplets width={16} height={16} aria-hidden /> {t.sea.nav}
-              </a>
-              <a href={`/${lang}/kitesurf-windsurf`} className={`mt-1 flex min-h-11 items-center gap-2 rounded-xl border-t border-white/10 px-3 text-[15px] hover:bg-white/10 ${focus}`}>
-                <Wind width={16} height={16} aria-hidden /> {NAUTIC[lang].nav}
-              </a>
-              <a href={`/${lang}/about`} className={`mt-1 flex min-h-11 items-center gap-2 rounded-xl border-t border-white/10 px-3 text-[15px] hover:bg-white/10 ${focus}`}>
-                <Info width={16} height={16} aria-hidden /> {t.nav.about}
-              </a>
-            </div>
+            </nav>
           )}
         </div>
       </div>
