@@ -8,7 +8,7 @@ const en: Dict = {
     photoAlt: "Aerial view of Pals beach and the Medes Islands, with the mouth of the river Ter",
     title: "Pals Beach Weather: Wind, Sea Temperature and Waves",
     description:
-      "Live weather for Platja de Pals beach (Costa Brava, Spain): wind and tramontana, sea and air temperature, waves, 7-day forecast and history. Is today a beach day?",
+      "Live weather for Pals beach (Costa Brava): wind and tramontana, sea temperature, waves and 7-day forecast. Is today a beach day?",
     aboutTitle: "About MeteoPals: data, beach verdict and privacy",
     aboutDescription:
       "What MeteoPals is, where the Pals beach weather data comes from, how the “beach day” verdict is worked out and how we handle your privacy.",
