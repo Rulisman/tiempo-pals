@@ -4,6 +4,7 @@ const es = {
   ogLocale: "es_ES",
   name: "Español",
   meta: {
+    photoAlt: "La playa de Pals y las Illes Medes vistas desde el aire, con la desembocadura del Ter",
     title: "El tiempo en la playa de Pals: viento, temperatura del agua y olas",
     description:
       "Tiempo en la Platja de Pals (Costa Brava) al momento: viento y tramontana, temperatura del agua y del aire, olas, previsión a 7 días e histórico. ¿Hoy es día de playa?",

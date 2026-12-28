@@ -5,6 +5,7 @@ const fr: Dict = {
   ogLocale: "fr_FR",
   name: "Français",
   meta: {
+    photoAlt: "Vue aérienne de la plage de Pals et des îles Medes, avec l'embouchure du Ter",
     title: "Météo plage de Pals : vent, température de l'eau et vagues",
     description:
       "Météo en direct de la plage de Pals (Costa Brava, Espagne) : vent et tramontane, température de l'eau et de l'air, vagues, prévisions à 7 jours et historique. Journée plage aujourd'hui ?",

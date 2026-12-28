@@ -8,6 +8,8 @@ import { pageMeta } from "@/lib/seo";
 import { GUIDE, MONTHS, SLUGS, TRAVEL_LANGS, climate, guidePage, isTravelLang, monthOfSlug, monthPage, travel } from "@/lib/travel";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import HeroPhoto from "@/components/hero-photo";
+
 
 type Props = { params: Promise<{ lang: string; slug: string }> };
 export const dynamicParams = false;
@@ -73,8 +75,9 @@ export default async function TravelPage({ params }: Props) {
   return (
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <div className="bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        <div className="mx-auto max-w-3xl px-4 pb-6 pt-4">
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+        <HeroPhoto alt={t.meta.photoAlt} />
+        <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
           <Header path={`/${slug}`} only={TRAVEL_LANGS} />
           <nav aria-label="Breadcrumb" className="mt-6 text-sm text-sky-100">
             <a href={month ? `/${lang}/${GUIDE}` : `/${lang}`} className="inline-flex min-h-11 items-center gap-1 font-semibold hover:text-white">

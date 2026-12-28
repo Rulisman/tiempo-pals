@@ -26,6 +26,7 @@ import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
 import type { Dict } from "@/lib/dict";
 import { SITE_URL } from "@/lib/site";
+import HeroPhoto from "./hero-photo";
 
 /* Platja de Pals (Baix Empordà). El punto marino está un poco mar adentro para que haya datos de agua. */
 const CACHE_KEY = "pals-tiempo-v1";
@@ -263,34 +264,6 @@ function Compass({ deg, speed }: { deg: number; speed: number }) {
   );
 }
 
-function Scene() {
-  return (
-    <svg viewBox="0 0 400 220" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full" aria-hidden>
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1d5fa8" />
-          <stop offset="1" stopColor="#7cc0ea" />
-        </linearGradient>
-        <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor="#1b6fb3" />
-          <stop offset="1" stopColor="#0a2a4f" />
-        </linearGradient>
-      </defs>
-      <rect width="400" height="220" fill="url(#sky)" />
-      <circle cx="318" cy="62" r="26" fill="#fde68a" />
-      <circle cx="318" cy="62" r="40" fill="#fde68a" opacity=".18" />
-      {/* Illes Medes al fondo */}
-      <path d="M40 132 Q58 112 78 122 Q88 116 100 132 Z" fill="#3f6f8f" />
-      <path d="M108 132 Q116 124 126 132 Z" fill="#4d7d9b" />
-      <rect y="131" width="400" height="89" fill="url(#sea)" />
-      <path d="M0 150 Q25 145 50 150 T100 150 T150 150 T200 150 T250 150 T300 150 T350 150 T400 150" stroke="rgba(255,255,255,.35)" fill="none" strokeWidth="2" />
-      <path d="M0 172 Q25 166 50 172 T100 172 T150 172 T200 172 T250 172 T300 172 T350 172 T400 172" stroke="rgba(255,255,255,.22)" fill="none" strokeWidth="2" />
-      <path d="M0 205 Q120 186 230 198 T400 192 L400 220 L0 220 Z" fill="#e9cf9c" />
-      <path d="M0 212 Q140 198 260 206 T400 202 L400 220 L0 220 Z" fill="#d9b97f" />
-    </svg>
-  );
-}
-
 function Stat({ I, label, value, sub, href }: { I: LucideIcon; label: string; value: string; sub?: string; href?: string }) {
   const Box = href ? "a" : "div";
   return (
@@ -434,8 +407,8 @@ export default function Weather() {
   return (
     <div>
       {/* Cabecera con escena */}
-      <section className="relative overflow-hidden" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        <Scene />
+      <section className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+        <HeroPhoto alt={t.meta.photoAlt} />
         <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
           <Header />
           <div className="mt-6 flex items-start justify-between gap-3">

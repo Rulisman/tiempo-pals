@@ -5,6 +5,7 @@ const de: Dict = {
   ogLocale: "de_DE",
   name: "Deutsch",
   meta: {
+    photoAlt: "Luftaufnahme des Strandes von Pals und der Medes-Inseln mit der Mündung des Ter",
     title: "Wetter am Strand von Pals: Wind, Wassertemperatur und Wellen",
     description:
       "Aktuelles Wetter am Strand Platja de Pals (Costa Brava, Spanien): Wind und Tramontana, Wasser- und Lufttemperatur, Wellen, 7-Tage-Vorhersage und Rückblick. Ist heute Strandtag?",

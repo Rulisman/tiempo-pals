@@ -5,6 +5,7 @@ const en: Dict = {
   ogLocale: "en_GB",
   name: "English",
   meta: {
+    photoAlt: "Aerial view of Pals beach and the Medes Islands, with the mouth of the river Ter",
     title: "Pals Beach Weather: Wind, Sea Temperature and Waves",
     description:
       "Live weather for Platja de Pals beach (Costa Brava, Spain): wind and tramontana, sea and air temperature, waves, 7-day forecast and history. Is today a beach day?",

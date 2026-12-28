@@ -7,6 +7,8 @@ import { pageMeta } from "@/lib/seo";
 import { FEEL_COLORS, SEA, feelLevel, monthName, seaSpan } from "@/lib/sea";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
+import HeroPhoto from "@/components/hero-photo";
+
 import SeaLive from "@/components/sea-live";
 import TravelLinks from "@/components/travel-links";
 
@@ -72,8 +74,9 @@ export default async function SeaTemperature({ params }: Props) {
   return (
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <div className="bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
-        <div className="mx-auto max-w-3xl px-4 pb-6 pt-4">
+      <div className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+        <HeroPhoto alt={t.meta.photoAlt} />
+        <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
           <Header path={PATH} />
           <a href={`/${lang}`} className="mt-6 inline-flex min-h-11 items-center gap-1 text-sm font-semibold text-sky-100 hover:text-white">
             <ArrowLeft width={16} height={16} aria-hidden /> {t.nav.home}
