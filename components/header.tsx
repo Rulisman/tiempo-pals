@@ -33,7 +33,8 @@ export function Logo({ size = 34 }: { size?: number }) {
 const focus = "focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400";
 
 /* path: "" en la portada, "/about" en la página de información */
-export default function Header({ path = "" }: { path?: string }) {
+/* only: idiomas en los que existe la página; los demás llevan a su portada */
+export default function Header({ path = "", only }: { path?: string; only?: readonly Lang[] }) {
   const { lang, t, unit, setUnit } = usePrefs();
   const [open, setOpen] = useState(false);
   const box = useRef<HTMLDivElement>(null);
@@ -97,7 +98,7 @@ export default function Header({ path = "" }: { path?: string }) {
                 {LANGS.map((l) => (
                   <li key={l}>
                     <a
-                      href={`/${l}${path}`}
+                      href={only && !only.includes(l) ? `/${l}` : `/${l}${path}`}
                       hrefLang={l}
                       lang={l}
                       onClick={() => choose(l)}

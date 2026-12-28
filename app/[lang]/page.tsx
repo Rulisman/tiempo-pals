@@ -5,6 +5,7 @@ import { SITE_URL } from "@/lib/site";
 import { pageMeta } from "@/lib/seo";
 import Weather from "@/components/weather";
 import Guide from "@/components/guide";
+import TravelLinks from "@/components/travel-links";
 import Footer from "@/components/footer";
 
 type Props = { params: Promise<{ lang: string }> };
@@ -53,6 +54,9 @@ export default async function Home({ params }: Props) {
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
       <Weather />
+      <div className="mx-auto mt-6 max-w-3xl px-4">
+        <TravelLinks lang={lang} />
+      </div>
       <Guide lang={lang} />
       <Footer lang={lang} />
     </main>

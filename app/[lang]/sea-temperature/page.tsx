@@ -8,6 +8,7 @@ import { FEEL_COLORS, SEA, feelLevel, monthName, seaSpan } from "@/lib/sea";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import SeaLive from "@/components/sea-live";
+import TravelLinks from "@/components/travel-links";
 
 type Props = { params: Promise<{ lang: string }> };
 const PATH = "/sea-temperature";
@@ -184,6 +185,8 @@ export default async function SeaTemperature({ params }: Props) {
             ))}
           </div>
         </section>
+
+        <TravelLinks lang={lang} />
       </div>
       <Footer lang={lang} path={PATH} />
     </main>

@@ -1,0 +1,1343 @@
+{
+  "locales": {
+    "nl": {
+      "labels": {
+        "sea": "Kun je zwemmen?",
+        "wind": "Regen en wind",
+        "who": "Past deze maand bij jou?",
+        "pack": "Wat neem je mee?",
+        "faq": "Veelgestelde vragen",
+        "live": "Bekijk het weer van vandaag",
+        "tbl": [
+          "Maand",
+          "Max. overdag",
+          "Min. ’s nachts",
+          "Zee",
+          "Regen",
+          "Regendagen",
+          "Dagen met windstoten ≥ 55 km/u"
+        ],
+        "m": [
+          "Mei",
+          "Juni",
+          "Juli",
+          "Augustus",
+          "September"
+        ],
+        "plan": [
+          "Wat wil je doen?",
+          "Beste maanden",
+          "Waarom"
+        ],
+        "src": "Gemiddelden op basis van modelgegevens van Open-Meteo (CC BY 4.0): lucht, regen en wind 2021–2026, zee 2023–2026. Regendag: minstens 1 mm. Op het strand kan het iets afwijken."
+      },
+      "pages": {
+        "weather-may": {
+          "path": "/nl/weather-may",
+          "title": "Weer in Pals in mei: temperatuur, zee en regen",
+          "description": "Hoe is het weer in Pals (Costa Brava) in mei? Gemiddeld 22,5 °C overdag, zeewater van 17,6 °C, regen, wind en paktips.",
+          "h1": "Het weer in Pals in mei",
+          "intro": "Mei is lente in Pals: gemiddeld 22,5 °C overdag en 14,0 °C ’s nachts. Ideaal om te fietsen, te wandelen en dorpjes te bekijken, maar voor een strandvakantie met veel zwemmen is het nog vroeg.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kun je zwemmen?",
+              "text": "De zee is gemiddeld 17,6 °C en komt op slechts 6% van de dagen boven 20 °C. Een korte duik lukt, lang zwemmen is voor de meesten te koud. Zonnen kan wel: op één op de vijf dagen wordt het 25 °C of meer."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen en wind",
+              "text": "Reken op ongeveer 10 dagen met regen en 69 mm in de hele maand: mei is natter dan juni tot en met september. Op 12% van de dagen zijn er windstoten van 55 km/u of meer; dan zoek je beter een plek in het binnenland op."
+            },
+            {
+              "id": "who",
+              "heading": "Past deze maand bij jou?",
+              "text": "Mei past bij je als je rust, groen landschap en actieve dagen zoekt en het zwemmen in zee niet het belangrijkste is."
+            }
+          ],
+          "packing": {
+            "heading": "Wat neem je mee?",
+            "items": [
+              "Laagjes en een warme trui voor de avond",
+              "Regenjas of windjack",
+              "Zonnebrandcrème",
+              "Wetsuit als je langer het water in wilt"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Kun je in mei in zee zwemmen in Pals?",
+              "a": "Ja, maar het water is fris: gemiddeld 17,6 °C, met uitschieters van 15,0 tot 22,0 °C."
+            },
+            {
+              "q": "Regent het veel in Pals in mei?",
+              "a": "Gemiddeld valt er 69 mm, verdeeld over zo’n 10 dagen. Dat verschilt sterk per jaar."
+            },
+            {
+              "q": "Is het in mei warm genoeg voor het strand?",
+              "a": "Op zonnige, windstille dagen wel. Op ongeveer 20% van de dagen wordt het 25 °C of warmer."
+            }
+          ]
+        },
+        "weather-june": {
+          "path": "/nl/weather-june",
+          "title": "Weer in Pals in juni: temperatuur en zeewater",
+          "description": "Pals in juni: gemiddeld 28,4 °C, zeewater van 21,2 °C en maar zo’n 4 regendagen. Bekijk wind, regen, paktips en of je al kunt zwemmen.",
+          "h1": "Het weer in Pals in juni",
+          "intro": "In juni begint het strandseizoen echt. Overdag wordt het gemiddeld 28,4 °C, er valt weinig regen en de dagen zijn op hun langst.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kun je zwemmen?",
+              "text": "Het zeewater warmt in juni snel op: van 18,6 °C op de koudste dagen tot 24,8 °C op de warmste, met een gemiddelde van 21,2 °C. Kom je vooral om te zwemmen, dan heb je eind juni meer kans op warm water dan begin juni."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen en wind",
+              "text": "Er zijn ongeveer 4 regendagen, samen goed voor 29 mm. Harde windstoten van 55 km/u of meer komen op 7% van de dagen voor. In de middag steekt vaak een zeebries op: prettig tegen de warmte, maar zet je parasol goed vast."
+            },
+            {
+              "id": "who",
+              "heading": "Past deze maand bij jou?",
+              "text": "Juni is een sterke keuze als je strandweer wilt voordat juli en augustus de grootste hitte brengen."
+            }
+          ],
+          "packing": {
+            "heading": "Wat neem je mee?",
+            "items": [
+              "Zwemkleding en strandtent of parasol",
+              "Hoge factor zonnebrand en een hoed",
+              "Dun vest voor de avond",
+              "Stevige haringen of zandankers voor de wind"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Hoe warm is de zee in Pals in juni?",
+              "a": "Gemiddeld 21,2 °C. Op 78% van de dagen is het water 20 °C of warmer."
+            },
+            {
+              "q": "Is begin juni al warm genoeg?",
+              "a": "Voor het strand meestal wel. Het water is dan nog frisser dan aan het eind van de maand."
+            },
+            {
+              "q": "Hoe heet wordt het in juni?",
+              "a": "Op ongeveer een derde van de dagen wordt het 30 °C of meer. De hoogste waarde sinds 2021 was 36,6 °C."
+            }
+          ]
+        },
+        "weather-july": {
+          "path": "/nl/weather-july",
+          "title": "Weer in Pals in juli: warmte, zee en wind",
+          "description": "Pals in juli: gemiddeld 30,6 °C, zeewater van 24,2 °C en nauwelijks regen. Lees hoe heet het wordt, hoeveel wind er staat en wat je meeneemt.",
+          "h1": "Het weer in Pals in juli",
+          "intro": "Juli is de droogste zomermaand in onze gegevens en samen met augustus de warmste: gemiddeld 30,6 °C overdag. Bijna elke dag haalt de 25 °C.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kun je zwemmen?",
+              "text": "De zee is gemiddeld 24,2 °C en was in onze gegevens elke dag 20 °C of warmer. Je kunt dus lang in het water blijven, ook met kinderen, zolang de vlag groen is."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen en wind",
+              "text": "Er valt gemiddeld maar 19 mm regen. Toch is windstil niet vanzelfsprekend: op 11% van de dagen zijn er windstoten van 55 km/u of meer. Ga bij tramontana liever vroeg of kies een andere activiteit."
+            },
+            {
+              "id": "who",
+              "heading": "Past deze maand bij jou?",
+              "text": "Juli is voor wie zeker wil zijn van warm weer en warm water. Kun je slecht tegen warme nachten, regel dan een slaapplek met schaduw of airco: op 81% van de nachten koelt het niet af onder 20 °C."
+            }
+          ],
+          "packing": {
+            "heading": "Wat neem je mee?",
+            "items": [
+              "Zonnebrand factor 50, hoed en zonnebril",
+              "Ventilator en verduistering voor tent of caravan",
+              "Ruime waterfles",
+              "Waterschoenen en parasol met zandanker"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Hoe heet wordt het in Pals in juli?",
+              "a": "Gemiddeld 30,6 °C. Op 61% van de dagen is het 30 °C of warmer; de piek sinds 2021 was 40,1 °C."
+            },
+            {
+              "q": "Is de zee warm in juli?",
+              "a": "Ja, gemiddeld 24,2 °C, tussen 21,0 en 26,0 °C."
+            },
+            {
+              "q": "Koelt het ’s nachts af?",
+              "a": "Weinig. De gemiddelde minimumtemperatuur is 21,9 °C."
+            }
+          ]
+        },
+        "weather-august": {
+          "path": "/nl/weather-august",
+          "title": "Weer in Pals in augustus: zee op haar warmst",
+          "description": "Pals in augustus: gemiddeld 30,5 °C en zeewater van 25,3 °C, het warmste van het jaar. Met kans op regen, wind en paktips.",
+          "h1": "Het weer in Pals in augustus",
+          "intro": "In augustus is de zee op haar warmst. Overdag wordt het gemiddeld 30,5 °C en ook de avonden blijven zwoel.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kun je zwemmen?",
+              "text": "Het water is gemiddeld 25,3 °C en kan oplopen tot 27,2 °C. Er is geen maand waarin je langer comfortabel kunt zwemmen."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen en wind",
+              "text": "Gemiddeld valt er 24 mm regen op ongeveer 4 dagen, maar de verschillen tussen de jaren zijn groot. Windstoten van 55 km/u of meer komen op 8% van de dagen voor."
+            },
+            {
+              "id": "who",
+              "heading": "Past deze maand bij jou?",
+              "text": "Augustus is ideaal als warm water voor jou het belangrijkst is. Ga vroeg naar het strand en vermijd de zon tussen 12 en 16 uur."
+            }
+          ],
+          "packing": {
+            "heading": "Wat neem je mee?",
+            "items": [
+              "Zonnebrand factor 50 en schaduw",
+              "Lichte kleding voor warme nachten",
+              "Lichte regenjas voor een bui",
+              "Snorkel en waterschoenen"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Hoe warm is de zee in Pals in augustus?",
+              "a": "Gemiddeld 25,3 °C, tussen 22,2 en 27,2 °C."
+            },
+            {
+              "q": "Regent het in augustus?",
+              "a": "Meestal weinig: gemiddeld 24 mm op zo’n 4 dagen."
+            },
+            {
+              "q": "Is augustus warmer dan juli?",
+              "a": "Overdag maakt het nauwelijks verschil. De zee is in augustus wel ruim een graad warmer."
+            }
+          ]
+        },
+        "weather-september": {
+          "path": "/nl/weather-september",
+          "title": "Weer in Pals in september: nog warm zeewater",
+          "description": "Pals in september: gemiddeld 26,2 °C en zeewater van 23,2 °C. Lees hoeveel regen je kunt verwachten en waarom dit een fijne maand is.",
+          "h1": "Het weer in Pals in september",
+          "intro": "September voelt als een zachtere zomer: gemiddeld 26,2 °C overdag, minder hitte en een zee die de warmte van augustus vasthoudt.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kun je zwemmen?",
+              "text": "Met gemiddeld 23,2 °C is het water warmer dan in juni. Op 99% van de dagen is het 20 °C of meer. Hoe eerder in de maand, hoe warmer het water meestal is."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen en wind",
+              "text": "Daar staat meer regen tegenover: gemiddeld 64 mm op ongeveer 8 dagen. Houd je planning flexibel. Harde windstoten zijn juist zeldzamer dan in de andere maanden van mei tot en met september: 6% van de dagen."
+            },
+            {
+              "id": "who",
+              "heading": "Past deze maand bij jou?",
+              "text": "September is onze tip voor wie buiten de schoolvakanties kan reizen en zwemmen wil combineren met fietsen of wandelen."
+            }
+          ],
+          "packing": {
+            "heading": "Wat neem je mee?",
+            "items": [
+              "Zwemkleding",
+              "Trui of vest voor de avond",
+              "Regenjas",
+              "Fiets- of wandelschoenen"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Kun je in september nog zwemmen in Pals?",
+              "a": "Ja. De zee is gemiddeld 23,2 °C, warmer dan in juni."
+            },
+            {
+              "q": "Regent het veel in september?",
+              "a": "Meer dan in de zomer: ongeveer 8 regendagen en 64 mm."
+            },
+            {
+              "q": "Hoe warm is het nog?",
+              "a": "Op 62% van de dagen wordt het 25 °C of warmer."
+            }
+          ]
+        },
+        "best-time-to-visit": {
+          "path": "/nl/best-time-to-visit",
+          "title": "Beste reistijd voor Pals: maand per maand",
+          "description": "Wanneer ga je naar Pals aan de Costa Brava? Vergelijk temperatuur, zeewater, regen en wind van mei tot en met september.",
+          "h1": "Wat is de beste reistijd voor Pals?",
+          "intro": "Voor zon én warm zeewater zijn juni tot en met september de beste maanden. Welke het best past, hangt af van wat je wilt doen.",
+          "plans": [
+            {
+              "plan": "Zoveel mogelijk zwemmen",
+              "months": "Juli en augustus",
+              "why": "De zee is gemiddeld 24,2 en 25,3 °C."
+            },
+            {
+              "plan": "Strand zonder de ergste hitte",
+              "months": "Eind juni en begin september",
+              "why": "Warm genoeg om te zwemmen, met gemiddeld lagere temperaturen dan in juli en augustus."
+            },
+            {
+              "plan": "Fietsen en wandelen",
+              "months": "Mei en september",
+              "why": "Gemiddeld 22,5 en 26,2 °C overdag. Neem wel een regenjas mee."
+            },
+            {
+              "plan": "Zo weinig mogelijk regen",
+              "months": "Juli",
+              "why": "Gemiddeld 19 mm in de hele maand."
+            }
+          ],
+          "closing": "Boek je pas op het laatste moment? Bekijk dan de actuele verwachting voor de komende dagen.",
+          "faq": [
+            {
+              "q": "Wat is de warmste maand in Pals?",
+              "a": "Juli en augustus zijn vrijwel gelijk, met gemiddeld 30,6 en 30,5 °C overdag."
+            },
+            {
+              "q": "Wanneer is de zee het warmst?",
+              "a": "In augustus, met gemiddeld 25,3 °C."
+            },
+            {
+              "q": "Welke maand is het minst winderig?",
+              "a": "Van mei tot en met september heeft september de minste dagen met windstoten van 55 km/u of meer: 6%."
+            }
+          ]
+        }
+      }
+    },
+    "de": {
+      "labels": {
+        "sea": "Kann man baden?",
+        "wind": "Regen und Wind",
+        "who": "Passt dieser Monat zu Ihnen?",
+        "pack": "Was gehört ins Gepäck?",
+        "faq": "Häufige Fragen",
+        "live": "Zum Wetter heute",
+        "tbl": [
+          "Monat",
+          "Höchstwert am Tag",
+          "Tiefstwert nachts",
+          "Meer",
+          "Regen",
+          "Regentage",
+          "Tage mit Böen ab 55 km/h"
+        ],
+        "m": [
+          "Mai",
+          "Juni",
+          "Juli",
+          "August",
+          "September"
+        ],
+        "plan": [
+          "Was haben Sie vor?",
+          "Beste Monate",
+          "Warum"
+        ],
+        "src": "Mittelwerte aus Modelldaten von Open-Meteo (CC BY 4.0): Luft, Regen und Wind 2021–2026, Meer 2023–2026. Regentag: mindestens 1 mm. Direkt am Strand kann es leicht abweichen."
+      },
+      "pages": {
+        "weather-may": {
+          "path": "/de/weather-may",
+          "title": "Wetter in Pals im Mai: Temperatur, Meer, Regen",
+          "description": "Wie ist das Wetter in Pals (Costa Brava) im Mai? Im Mittel 22,5 °C am Tag, 17,6 °C Wassertemperatur, Regen, Wind und Packtipps.",
+          "h1": "Das Wetter in Pals im Mai",
+          "intro": "Im Mai ist in Pals Frühling: im Mittel 22,5 °C am Tag und 14,0 °C in der Nacht. Perfekt zum Radfahren, Wandern und für Ausflüge in die Dörfer. Für einen reinen Badeurlaub ist es noch früh.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kann man baden?",
+              "text": "Das Meer hat im Mittel 17,6 °C und erreicht nur an 6 % der Tage 20 °C. Kurz abkühlen geht, längeres Schwimmen ist den meisten zu kalt. Sonnenbaden klappt eher: An jedem fünften Tag werden es 25 °C oder mehr."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen und Wind",
+              "text": "Rechnen Sie mit rund 10 Regentagen und 69 mm im ganzen Monat, so viel wie in keinem anderen Monat von Mai bis September. An 12 % der Tage gibt es Böen ab 55 km/h. Dann ist ein Ausflug ins Hinterland die bessere Wahl."
+            },
+            {
+              "id": "who",
+              "heading": "Passt dieser Monat zu Ihnen?",
+              "text": "Der Mai passt zu Ihnen, wenn Sie Ruhe, grüne Landschaft und aktive Tage suchen und das Baden im Meer nicht im Mittelpunkt steht."
+            }
+          ],
+          "packing": {
+            "heading": "Was gehört ins Gepäck?",
+            "items": [
+              "Kleidung im Zwiebellook und ein warmer Pullover",
+              "Regen- oder Windjacke",
+              "Sonnencreme",
+              "Neoprenanzug für längeres Schwimmen"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Kann man im Mai in Pals im Meer baden?",
+              "a": "Ja, aber das Wasser ist frisch: im Mittel 17,6 °C, je nach Tag 15,0 bis 22,0 °C."
+            },
+            {
+              "q": "Regnet es im Mai viel?",
+              "a": "Im Mittel fallen 69 mm an rund 10 Tagen. Das schwankt von Jahr zu Jahr stark."
+            },
+            {
+              "q": "Ist es warm genug für den Strand?",
+              "a": "An sonnigen, windstillen Tagen ja. An etwa 20 % der Tage wird es 25 °C oder wärmer."
+            }
+          ]
+        },
+        "weather-june": {
+          "path": "/de/weather-june",
+          "title": "Wetter in Pals im Juni: Temperatur und Wasser",
+          "description": "Pals im Juni: im Mittel 28,4 °C, 21,2 °C warmes Meer und nur rund 4 Regentage. Mit Wind, Packtipps und Antworten zum Baden.",
+          "h1": "Das Wetter in Pals im Juni",
+          "intro": "Im Juni beginnt die Strandsaison richtig. Am Tag werden es im Mittel 28,4 °C, es regnet wenig und die Tage sind so lang wie sonst nie.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kann man baden?",
+              "text": "Das Meer erwärmt sich im Juni schnell: von 18,6 °C an den kältesten bis 24,8 °C an den wärmsten Tagen, im Mittel 21,2 °C. Wer vor allem baden möchte, hat Ende Juni bessere Chancen auf warmes Wasser als am Monatsanfang."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen und Wind",
+              "text": "Es gibt rund 4 Regentage mit zusammen 29 mm. Starke Böen ab 55 km/h kommen an 7 % der Tage vor. Nachmittags weht oft eine Seebrise: angenehm bei Wärme, aber sichern Sie den Sonnenschirm gut."
+            },
+            {
+              "id": "who",
+              "heading": "Passt dieser Monat zu Ihnen?",
+              "text": "Der Juni ist eine sehr gute Wahl, wenn Sie Strandwetter möchten, bevor Juli und August die größte Hitze bringen."
+            }
+          ],
+          "packing": {
+            "heading": "Was gehört ins Gepäck?",
+            "items": [
+              "Badesachen und Strandmuschel oder Sonnenschirm",
+              "Sonnencreme mit hohem Lichtschutzfaktor und Hut",
+              "Leichte Jacke für den Abend",
+              "Sandanker gegen den Wind"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Wie warm ist das Meer in Pals im Juni?",
+              "a": "Im Mittel 21,2 °C. An 78 % der Tage hat das Wasser 20 °C oder mehr."
+            },
+            {
+              "q": "Ist es Anfang Juni schon warm genug?",
+              "a": "Für den Strand meistens ja. Das Wasser ist dann noch frischer als am Monatsende."
+            },
+            {
+              "q": "Wie heiß wird es im Juni?",
+              "a": "An etwa einem Drittel der Tage werden 30 °C oder mehr erreicht. Der Höchstwert seit 2021 lag bei 36,6 °C."
+            }
+          ]
+        },
+        "weather-july": {
+          "path": "/de/weather-july",
+          "title": "Wetter in Pals im Juli: Hitze, Meer und Wind",
+          "description": "Pals im Juli: im Mittel 30,6 °C, 24,2 °C warmes Meer und kaum Regen. So heiß wird es, so viel Wind weht und das gehört ins Gepäck.",
+          "h1": "Das Wetter in Pals im Juli",
+          "intro": "Der Juli ist in unseren Daten der trockenste Sommermonat und zusammen mit dem August der wärmste: im Mittel 30,6 °C am Tag. Fast jeder Tag erreicht 25 °C.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kann man baden?",
+              "text": "Das Meer hat im Mittel 24,2 °C und war in unseren Daten an jedem Tag mindestens 20 °C warm. Auch Kinder können also lange im Wasser bleiben, solange die grüne Flagge weht."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen und Wind",
+              "text": "Im Mittel fallen nur 19 mm Regen. Windstill ist es trotzdem nicht immer: An 11 % der Tage gibt es Böen ab 55 km/h. Bei Tramontana gehen Sie besser früh an den Strand oder planen etwas anderes."
+            },
+            {
+              "id": "who",
+              "heading": "Passt dieser Monat zu Ihnen?",
+              "text": "Der Juli ist richtig, wenn Sie sicher warmes Wetter und warmes Wasser möchten. Wer warme Nächte schlecht verträgt, sollte auf Schatten oder Klimaanlage achten: In 81 % der Nächte sinkt die Temperatur nicht unter 20 °C."
+            }
+          ],
+          "packing": {
+            "heading": "Was gehört ins Gepäck?",
+            "items": [
+              "Sonnencreme LSF 50, Hut und Sonnenbrille",
+              "Ventilator und Verdunkelung für Zelt oder Wohnwagen",
+              "Große Trinkflasche",
+              "Badeschuhe und Sonnenschirm mit Sandanker"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Wie heiß wird es in Pals im Juli?",
+              "a": "Im Mittel 30,6 °C. An 61 % der Tage sind es 30 °C oder mehr, der Höchstwert seit 2021 lag bei 40,1 °C."
+            },
+            {
+              "q": "Ist das Meer im Juli warm?",
+              "a": "Ja, im Mittel 24,2 °C, je nach Tag 21,0 bis 26,0 °C."
+            },
+            {
+              "q": "Kühlt es nachts ab?",
+              "a": "Wenig. Die mittlere Tiefsttemperatur liegt bei 21,9 °C."
+            }
+          ]
+        },
+        "weather-august": {
+          "path": "/de/weather-august",
+          "title": "Wetter in Pals im August: das wärmste Meer",
+          "description": "Pals im August: im Mittel 30,5 °C und 25,3 °C Wassertemperatur, der höchste Wert des Jahres. Mit Regen, Wind und Packtipps.",
+          "h1": "Das Wetter in Pals im August",
+          "intro": "Im August ist das Meer am wärmsten. Am Tag werden es im Mittel 30,5 °C, und auch die Abende bleiben mild.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kann man baden?",
+              "text": "Das Wasser hat im Mittel 25,3 °C und erreicht bis zu 27,2 °C. In keinem anderen Monat kann man so lange angenehm baden."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen und Wind",
+              "text": "Im Mittel fallen 24 mm Regen an rund 4 Tagen, doch die Unterschiede zwischen den Jahren sind groß. Böen ab 55 km/h treten an 8 % der Tage auf."
+            },
+            {
+              "id": "who",
+              "heading": "Passt dieser Monat zu Ihnen?",
+              "text": "Der August ist ideal, wenn Ihnen warmes Wasser am wichtigsten ist. Gehen Sie früh an den Strand und meiden Sie die Sonne zwischen 12 und 16 Uhr."
+            }
+          ],
+          "packing": {
+            "heading": "Was gehört ins Gepäck?",
+            "items": [
+              "Sonnencreme LSF 50 und Schattenspender",
+              "Leichte Kleidung für warme Nächte",
+              "Dünne Regenjacke für Schauer",
+              "Schnorchel und Badeschuhe"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Wie warm ist das Meer in Pals im August?",
+              "a": "Im Mittel 25,3 °C, je nach Tag 22,2 bis 27,2 °C."
+            },
+            {
+              "q": "Regnet es im August?",
+              "a": "Meist wenig: im Mittel 24 mm an rund 4 Tagen."
+            },
+            {
+              "q": "Ist der August wärmer als der Juli?",
+              "a": "Am Tag gibt es kaum einen Unterschied. Das Meer ist im August aber gut ein Grad wärmer."
+            }
+          ]
+        },
+        "weather-september": {
+          "path": "/de/weather-september",
+          "title": "Wetter in Pals im September: noch warmes Meer",
+          "description": "Pals im September: im Mittel 26,2 °C und 23,2 °C Wassertemperatur. So viel Regen fällt, und darum lohnt sich dieser Monat.",
+          "h1": "Das Wetter in Pals im September",
+          "intro": "Der September fühlt sich an wie ein milder Sommer: im Mittel 26,2 °C am Tag, weniger Hitze und ein Meer, das die Wärme des Augusts speichert.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Kann man baden?",
+              "text": "Mit im Mittel 23,2 °C ist das Wasser wärmer als im Juni. An 99 % der Tage hat es 20 °C oder mehr. Je früher im Monat, desto wärmer ist es in der Regel."
+            },
+            {
+              "id": "wind",
+              "heading": "Regen und Wind",
+              "text": "Dafür regnet es mehr: im Mittel 64 mm an rund 8 Tagen. Planen Sie flexibel. Starke Böen sind dagegen seltener als in den anderen Monaten von Mai bis September: 6 % der Tage."
+            },
+            {
+              "id": "who",
+              "heading": "Passt dieser Monat zu Ihnen?",
+              "text": "Der September ist unser Tipp für alle, die außerhalb der Schulferien reisen können und Baden mit Radfahren oder Wandern verbinden möchten."
+            }
+          ],
+          "packing": {
+            "heading": "Was gehört ins Gepäck?",
+            "items": [
+              "Badesachen",
+              "Pullover oder Jacke für den Abend",
+              "Regenjacke",
+              "Rad- oder Wanderschuhe"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Kann man im September in Pals noch baden?",
+              "a": "Ja. Das Meer hat im Mittel 23,2 °C und ist wärmer als im Juni."
+            },
+            {
+              "q": "Regnet es im September viel?",
+              "a": "Mehr als im Hochsommer: rund 8 Regentage und 64 mm."
+            },
+            {
+              "q": "Wie warm ist es noch?",
+              "a": "An 62 % der Tage werden es 25 °C oder mehr."
+            }
+          ]
+        },
+        "best-time-to-visit": {
+          "path": "/de/best-time-to-visit",
+          "title": "Beste Reisezeit für Pals: Monat für Monat",
+          "description": "Wann nach Pals an der Costa Brava? Temperatur, Wassertemperatur, Regen und Wind von Mai bis September im Vergleich.",
+          "h1": "Wann ist die beste Reisezeit für Pals?",
+          "intro": "Für Sonne und warmes Meer sind Juni bis September die besten Monate. Welcher am besten passt, hängt von Ihren Plänen ab.",
+          "plans": [
+            {
+              "plan": "Möglichst viel baden",
+              "months": "Juli und August",
+              "why": "Das Meer hat im Mittel 24,2 und 25,3 °C."
+            },
+            {
+              "plan": "Strand ohne die größte Hitze",
+              "months": "Ende Juni und Anfang September",
+              "why": "Warm genug zum Baden, bei im Mittel niedrigeren Temperaturen als im Juli und August."
+            },
+            {
+              "plan": "Radfahren und Wandern",
+              "months": "Mai und September",
+              "why": "Im Mittel 22,5 und 26,2 °C am Tag. Eine Regenjacke gehört ins Gepäck."
+            },
+            {
+              "plan": "Möglichst wenig Regen",
+              "months": "Juli",
+              "why": "Im Mittel 19 mm im ganzen Monat."
+            }
+          ],
+          "closing": "Sie buchen spontan? Dann schauen Sie sich die aktuelle Vorhersage für die nächsten Tage an.",
+          "faq": [
+            {
+              "q": "Was ist der wärmste Monat in Pals?",
+              "a": "Juli und August liegen mit im Mittel 30,6 und 30,5 °C am Tag fast gleichauf."
+            },
+            {
+              "q": "Wann ist das Meer am wärmsten?",
+              "a": "Im August, mit im Mittel 25,3 °C."
+            },
+            {
+              "q": "Welcher Monat hat am wenigsten Wind?",
+              "a": "Von Mai bis September hat der September die wenigsten Tage mit Böen ab 55 km/h: 6 %."
+            }
+          ]
+        }
+      }
+    },
+    "fr": {
+      "labels": {
+        "sea": "Peut-on se baigner ?",
+        "wind": "Pluie et vent",
+        "who": "Ce mois est-il fait pour vous ?",
+        "pack": "Que mettre dans la valise ?",
+        "faq": "Questions fréquentes",
+        "live": "Voir la météo du jour",
+        "tbl": [
+          "Mois",
+          "Max. en journée",
+          "Min. la nuit",
+          "Mer",
+          "Pluie",
+          "Jours de pluie",
+          "Jours avec rafales ≥ 55 km/h"
+        ],
+        "m": [
+          "Mai",
+          "Juin",
+          "Juillet",
+          "Août",
+          "Septembre"
+        ],
+        "plan": [
+          "Votre envie",
+          "Meilleurs mois",
+          "Pourquoi"
+        ],
+        "src": "Moyennes issues des données de modèle d’Open-Meteo (CC BY 4.0) : air, pluie et vent 2021–2026, mer 2023–2026. Jour de pluie : au moins 1 mm. Les valeurs sur la plage peuvent légèrement différer."
+      },
+      "pages": {
+        "weather-may": {
+          "path": "/fr/weather-may",
+          "title": "Météo à Pals en mai : température, mer, pluie",
+          "description": "Quel temps fait-il à Pals (Costa Brava) en mai ? 22,5 °C en moyenne l’après-midi, mer à 17,6 °C, pluie, vent et conseils valise.",
+          "h1": "La météo à Pals en mai",
+          "intro": "En mai, c’est le printemps à Pals : 22,5 °C en moyenne au plus chaud de la journée et 14,0 °C la nuit. Idéal pour le vélo, la randonnée et les villages, encore un peu tôt pour un séjour centré sur la baignade.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Peut-on se baigner ?",
+              "text": "La mer est à 17,6 °C en moyenne et n’atteint 20 °C que 6 % des jours. Un bain rapide est possible, mais nager longtemps est trop froid pour la plupart des gens. Pour bronzer, c’est mieux : un jour sur cinq atteint 25 °C ou plus."
+            },
+            {
+              "id": "wind",
+              "heading": "Pluie et vent",
+              "text": "Comptez environ 10 jours de pluie et 69 mm sur le mois, le total le plus élevé de mai à septembre. Des rafales de 55 km/h ou plus soufflent 12 % des jours : mieux vaut alors visiter l’arrière-pays."
+            },
+            {
+              "id": "who",
+              "heading": "Ce mois est-il fait pour vous ?",
+              "text": "Mai vous conviendra si vous cherchez le calme, une nature verte et des journées actives, sans faire de la baignade votre priorité."
+            }
+          ],
+          "packing": {
+            "heading": "Que mettre dans la valise ?",
+            "items": [
+              "Plusieurs couches et un pull chaud pour le soir",
+              "Un imperméable ou un coupe-vent",
+              "De la crème solaire",
+              "Une combinaison pour nager plus longtemps"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Peut-on se baigner à Pals en mai ?",
+              "a": "Oui, mais l’eau est fraîche : 17,6 °C en moyenne, de 15,0 à 22,0 °C selon les jours."
+            },
+            {
+              "q": "Pleut-il beaucoup en mai ?",
+              "a": "Il tombe en moyenne 69 mm sur environ 10 jours, avec de fortes différences d’une année à l’autre."
+            },
+            {
+              "q": "Fait-il assez chaud pour la plage ?",
+              "a": "Oui par temps ensoleillé et sans vent. Il fait 25 °C ou plus environ 20 % des jours."
+            }
+          ]
+        },
+        "weather-june": {
+          "path": "/fr/weather-june",
+          "title": "Météo à Pals en juin : température et baignade",
+          "description": "Pals en juin : 28,4 °C en moyenne, mer à 21,2 °C et seulement 4 jours de pluie environ. Vent, valise et conseils pour la baignade.",
+          "h1": "La météo à Pals en juin",
+          "intro": "En juin, la saison de plage commence vraiment. Il fait 28,4 °C en moyenne au plus chaud de la journée, il pleut peu et les journées sont les plus longues de l’année.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Peut-on se baigner ?",
+              "text": "La mer se réchauffe vite en juin : de 18,6 °C les jours les plus froids à 24,8 °C les plus chauds, avec une moyenne de 21,2 °C. Si vous venez surtout pour nager, la fin du mois offre plus de chances d’avoir une eau agréable."
+            },
+            {
+              "id": "wind",
+              "heading": "Pluie et vent",
+              "text": "On compte environ 4 jours de pluie, pour un total de 29 mm. Les fortes rafales, de 55 km/h ou plus, concernent 7 % des jours. L’après-midi, une brise de mer se lève souvent : agréable, mais fixez bien le parasol."
+            },
+            {
+              "id": "who",
+              "heading": "Ce mois est-il fait pour vous ?",
+              "text": "Juin est un excellent choix pour profiter de la plage avant les plus fortes chaleurs de juillet et août."
+            }
+          ],
+          "packing": {
+            "heading": "Que mettre dans la valise ?",
+            "items": [
+              "Maillots et parasol ou tente de plage",
+              "Crème solaire haute protection et chapeau",
+              "Une veste légère pour le soir",
+              "Une ancre de sable contre le vent"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Quelle est la température de la mer à Pals en juin ?",
+              "a": "21,2 °C en moyenne. L’eau atteint 20 °C ou plus 78 % des jours."
+            },
+            {
+              "q": "Fait-il assez chaud début juin ?",
+              "a": "Pour la plage, le plus souvent oui. L’eau est alors plus fraîche qu’en fin de mois."
+            },
+            {
+              "q": "Jusqu’où montent les températures ?",
+              "a": "Environ un jour sur trois atteint 30 °C ou plus. Le maximum depuis 2021 est de 36,6 °C."
+            }
+          ]
+        },
+        "weather-july": {
+          "path": "/fr/weather-july",
+          "title": "Météo à Pals en juillet : chaleur, mer et vent",
+          "description": "Pals en juillet : 30,6 °C en moyenne, mer à 24,2 °C et très peu de pluie. Chaleur, vent et affaires à emporter pour votre séjour.",
+          "h1": "La météo à Pals en juillet",
+          "intro": "Juillet est le mois d’été le plus sec de nos données et, avec août, le plus chaud : 30,6 °C en moyenne au plus chaud de la journée. Presque tous les jours atteignent 25 °C.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Peut-on se baigner ?",
+              "text": "La mer est à 24,2 °C en moyenne et n’est jamais descendue sous 20 °C dans nos données. On peut rester longtemps dans l’eau, même avec des enfants, tant que le drapeau est vert."
+            },
+            {
+              "id": "wind",
+              "heading": "Pluie et vent",
+              "text": "Il ne tombe que 19 mm de pluie en moyenne. Le vent, lui, reste possible : des rafales de 55 km/h ou plus soufflent 11 % des jours. En cas de tramontane, allez-y tôt ou changez de programme."
+            },
+            {
+              "id": "who",
+              "heading": "Ce mois est-il fait pour vous ?",
+              "text": "Juillet est fait pour ceux qui veulent être sûrs d’avoir chaud, dans l’eau comme dehors. Si vous dormez mal par temps chaud, cherchez de l’ombre ou la climatisation : 81 % des nuits ne descendent pas sous 20 °C."
+            }
+          ],
+          "packing": {
+            "heading": "Que mettre dans la valise ?",
+            "items": [
+              "Crème solaire indice 50, chapeau et lunettes",
+              "Ventilateur et occultation pour la tente ou la caravane",
+              "Une grande gourde",
+              "Chaussures d’eau et parasol avec ancre de sable"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Fait-il très chaud à Pals en juillet ?",
+              "a": "30,6 °C en moyenne. Il fait 30 °C ou plus 61 % des jours, avec un maximum de 40,1 °C depuis 2021."
+            },
+            {
+              "q": "La mer est-elle chaude en juillet ?",
+              "a": "Oui, 24,2 °C en moyenne, entre 21,0 et 26,0 °C."
+            },
+            {
+              "q": "Les nuits sont-elles fraîches ?",
+              "a": "Peu. La température minimale moyenne est de 21,9 °C."
+            }
+          ]
+        },
+        "weather-august": {
+          "path": "/fr/weather-august",
+          "title": "Météo à Pals en août : la mer la plus chaude",
+          "description": "Pals en août : 30,5 °C en moyenne et une mer à 25,3 °C, le maximum de l’année. Pluie, vent et conseils pour préparer votre valise.",
+          "h1": "La météo à Pals en août",
+          "intro": "C’est en août que la mer est la plus chaude. Il fait 30,5 °C en moyenne au plus chaud de la journée et les soirées restent douces.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Peut-on se baigner ?",
+              "text": "L’eau est à 25,3 °C en moyenne et peut monter jusqu’à 27,2 °C. Aucun autre mois ne permet de se baigner aussi longtemps avec autant de confort."
+            },
+            {
+              "id": "wind",
+              "heading": "Pluie et vent",
+              "text": "Il tombe en moyenne 24 mm de pluie sur environ 4 jours, avec de grands écarts selon les années. Des rafales de 55 km/h ou plus se produisent 8 % des jours."
+            },
+            {
+              "id": "who",
+              "heading": "Ce mois est-il fait pour vous ?",
+              "text": "Août est idéal si une eau chaude est votre priorité. Allez à la plage tôt et évitez le soleil entre 12 h et 16 h."
+            }
+          ],
+          "packing": {
+            "heading": "Que mettre dans la valise ?",
+            "items": [
+              "Crème solaire indice 50 et de quoi faire de l’ombre",
+              "Vêtements légers pour les nuits chaudes",
+              "Un imperméable fin en cas d’averse",
+              "Masque, tuba et chaussures d’eau"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Quelle est la température de la mer à Pals en août ?",
+              "a": "25,3 °C en moyenne, entre 22,2 et 27,2 °C."
+            },
+            {
+              "q": "Pleut-il en août ?",
+              "a": "Peu en général : 24 mm en moyenne sur environ 4 jours."
+            },
+            {
+              "q": "Août est-il plus chaud que juillet ?",
+              "a": "Dans l’air, presque aucune différence. La mer, elle, gagne un peu plus d’un degré."
+            }
+          ]
+        },
+        "weather-september": {
+          "path": "/fr/weather-september",
+          "title": "Météo à Pals en septembre : mer encore chaude",
+          "description": "Pals en septembre : 26,2 °C en moyenne et une mer à 23,2 °C. Quelle pluie prévoir et pourquoi ce mois est si agréable.",
+          "h1": "La météo à Pals en septembre",
+          "intro": "Septembre ressemble à un été plus doux : 26,2 °C en moyenne au plus chaud de la journée, moins de fortes chaleurs et une mer qui garde la chaleur d’août.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Peut-on se baigner ?",
+              "text": "Avec 23,2 °C en moyenne, l’eau est plus chaude qu’en juin. Elle atteint 20 °C ou plus 99 % des jours. Le début du mois est en général le plus favorable à la baignade."
+            },
+            {
+              "id": "wind",
+              "heading": "Pluie et vent",
+              "text": "En contrepartie, il pleut davantage : 64 mm en moyenne sur environ 8 jours. Gardez un programme souple. Les fortes rafales sont en revanche plus rares que les autres mois de mai à septembre : 6 % des jours."
+            },
+            {
+              "id": "who",
+              "heading": "Ce mois est-il fait pour vous ?",
+              "text": "Septembre est notre conseil pour ceux qui peuvent partir hors vacances scolaires et veulent alterner baignade, vélo et randonnée."
+            }
+          ],
+          "packing": {
+            "heading": "Que mettre dans la valise ?",
+            "items": [
+              "Maillots de bain",
+              "Un pull ou une veste pour le soir",
+              "Un imperméable",
+              "Chaussures de vélo ou de marche"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Peut-on encore se baigner à Pals en septembre ?",
+              "a": "Oui. La mer est à 23,2 °C en moyenne, plus chaude qu’en juin."
+            },
+            {
+              "q": "Pleut-il beaucoup en septembre ?",
+              "a": "Plus qu’en plein été : environ 8 jours de pluie et 64 mm."
+            },
+            {
+              "q": "Fait-il encore chaud ?",
+              "a": "Il fait 25 °C ou plus 62 % des jours."
+            }
+          ]
+        },
+        "best-time-to-visit": {
+          "path": "/fr/best-time-to-visit",
+          "title": "Quand partir à Pals : la météo mois par mois",
+          "description": "Quand aller à Pals, sur la Costa Brava ? Comparez température, mer, pluie et vent de mai à septembre pour choisir vos dates.",
+          "h1": "Quand partir à Pals ?",
+          "intro": "Pour le soleil et une mer agréable, visez la période de juin à septembre. Le meilleur mois dépend de vos envies.",
+          "plans": [
+            {
+              "plan": "Se baigner le plus possible",
+              "months": "Juillet et août",
+              "why": "La mer est à 24,2 et 25,3 °C en moyenne."
+            },
+            {
+              "plan": "La plage sans les plus fortes chaleurs",
+              "months": "Fin juin et début septembre",
+              "why": "L’eau est agréable et il fait en moyenne moins chaud qu’en juillet et août."
+            },
+            {
+              "plan": "Vélo et randonnée",
+              "months": "Mai et septembre",
+              "why": "22,5 et 26,2 °C en moyenne en journée. Prévoyez un imperméable."
+            },
+            {
+              "plan": "Le moins de pluie possible",
+              "months": "Juillet",
+              "why": "19 mm en moyenne sur tout le mois."
+            }
+          ],
+          "closing": "Vous partez à la dernière minute ? Consultez les prévisions des prochains jours.",
+          "faq": [
+            {
+              "q": "Quel est le mois le plus chaud à Pals ?",
+              "a": "Juillet et août sont presque à égalité, avec 30,6 et 30,5 °C en moyenne en journée."
+            },
+            {
+              "q": "Quand la mer est-elle la plus chaude ?",
+              "a": "En août, avec 25,3 °C en moyenne."
+            },
+            {
+              "q": "Quel mois est le moins venteux ?",
+              "a": "De mai à septembre, c’est septembre qui compte le moins de jours avec des rafales de 55 km/h ou plus : 6 %."
+            }
+          ]
+        }
+      }
+    },
+    "en": {
+      "labels": {
+        "sea": "Can you swim?",
+        "wind": "Rain and wind",
+        "who": "Is this month right for you?",
+        "pack": "What to pack",
+        "faq": "Frequently asked questions",
+        "live": "See today’s weather",
+        "tbl": [
+          "Month",
+          "Daytime high",
+          "Night-time low",
+          "Sea",
+          "Rain",
+          "Rainy days",
+          "Days with gusts ≥ 55 km/h"
+        ],
+        "m": [
+          "May",
+          "June",
+          "July",
+          "August",
+          "September"
+        ],
+        "plan": [
+          "What do you want to do?",
+          "Best months",
+          "Why"
+        ],
+        "src": "Averages from Open-Meteo model data (CC BY 4.0): air, rain and wind 2021–2026, sea 2023–2026. Rainy day: at least 1 mm. Conditions on the beach may differ slightly."
+      },
+      "pages": {
+        "weather-may": {
+          "path": "/en/weather-may",
+          "title": "Pals Weather in May: Temperature, Sea and Rain",
+          "description": "What is the weather like in Pals (Costa Brava) in May? Average highs of 22.5 °C, sea at 17.6 °C, plus rain, wind and what to pack.",
+          "h1": "Pals weather in May",
+          "intro": "May is spring in Pals, with average highs of 22.5 °C and nights around 14.0 °C. It is great for cycling, walking and exploring villages, but early for a holiday built around swimming.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Can you swim?",
+              "text": "The sea averages 17.6 °C and reaches 20 °C on only 6% of days. A quick dip is possible; a long swim is too cold for most people. Sunbathing is more realistic, as one day in five reaches 25 °C or more."
+            },
+            {
+              "id": "wind",
+              "heading": "Rain and wind",
+              "text": "Expect about 10 rainy days and 69 mm over the month, the wettest from May to September. Gusts reach 55 km/h or more on 12% of days, when a trip inland is the better plan."
+            },
+            {
+              "id": "who",
+              "heading": "Is this month right for you?",
+              "text": "Choose May if you want quiet, green countryside and active days, and swimming in the sea is not the priority."
+            }
+          ],
+          "packing": {
+            "heading": "What to pack",
+            "items": [
+              "Layers and a warm jumper for evenings",
+              "A rain or wind jacket",
+              "Sunscreen",
+              "A wetsuit for longer swims"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Can you swim in the sea in Pals in May?",
+              "a": "Yes, but it is cool: 17.6 °C on average, ranging from 15.0 to 22.0 °C."
+            },
+            {
+              "q": "Does it rain a lot in Pals in May?",
+              "a": "It averages 69 mm over about 10 days, and varies a lot from year to year."
+            },
+            {
+              "q": "Is it warm enough for the beach?",
+              "a": "On sunny, calm days, yes. About 20% of days reach 25 °C or more."
+            }
+          ]
+        },
+        "weather-june": {
+          "path": "/en/weather-june",
+          "title": "Pals Weather in June: Temperature and Sea",
+          "description": "Pals in June: average highs of 28.4 °C, a 21.2 °C sea and only about 4 rainy days. See wind, packing tips and whether you can swim.",
+          "h1": "Pals weather in June",
+          "intro": "June is when the beach season really starts. Highs average 28.4 °C, there is little rain and the days are the longest of the year.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Can you swim?",
+              "text": "The sea warms quickly in June, from 18.6 °C on the coldest days to 24.8 °C on the warmest, averaging 21.2 °C. If swimming matters most, late June gives you a better chance of warm water than the start of the month."
+            },
+            {
+              "id": "wind",
+              "heading": "Rain and wind",
+              "text": "There are about 4 rainy days, adding up to 29 mm. Strong gusts of 55 km/h or more occur on 7% of days. A sea breeze often picks up in the afternoon, so anchor your parasol well."
+            },
+            {
+              "id": "who",
+              "heading": "Is this month right for you?",
+              "text": "June is a strong choice if you want beach weather before the peak heat of July and August."
+            }
+          ],
+          "packing": {
+            "heading": "What to pack",
+            "items": [
+              "Swimwear and a beach tent or parasol",
+              "High-factor sunscreen and a hat",
+              "A light layer for evenings",
+              "A sand anchor for windy afternoons"
+            ]
+          },
+          "faq": [
+            {
+              "q": "How warm is the sea in Pals in June?",
+              "a": "It averages 21.2 °C, and is 20 °C or warmer on 78% of days."
+            },
+            {
+              "q": "Is early June warm enough?",
+              "a": "Usually, for the beach. The water is cooler than at the end of the month."
+            },
+            {
+              "q": "How hot does it get in June?",
+              "a": "About a third of days reach 30 °C or more. The highest value since 2021 was 36.6 °C."
+            }
+          ]
+        },
+        "weather-july": {
+          "path": "/en/weather-july",
+          "title": "Pals Weather in July: Heat, Sea and Wind",
+          "description": "Pals in July: average highs of 30.6 °C, a 24.2 °C sea and hardly any rain. How hot it gets, how windy it is and what to pack.",
+          "h1": "Pals weather in July",
+          "intro": "July is the driest summer month in our data and, with August, the hottest: highs average 30.6 °C. Almost every day reaches 25 °C.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Can you swim?",
+              "text": "The sea averages 24.2 °C and was 20 °C or warmer every day in our data. You can stay in for a long time, children included, as long as the flag is green."
+            },
+            {
+              "id": "wind",
+              "heading": "Rain and wind",
+              "text": "Only 19 mm of rain falls on average. Calm is not guaranteed, though: gusts reach 55 km/h or more on 11% of days. When the tramontana blows, go early or plan something else."
+            },
+            {
+              "id": "who",
+              "heading": "Is this month right for you?",
+              "text": "July suits anyone who wants reliably warm weather and water. If you sleep badly in the heat, look for shade or air conditioning: 81% of nights stay at 20 °C or above."
+            }
+          ],
+          "packing": {
+            "heading": "What to pack",
+            "items": [
+              "SPF 50 sunscreen, hat and sunglasses",
+              "A fan and blackout for a tent or caravan",
+              "A large water bottle",
+              "Water shoes and a parasol with a sand anchor"
+            ]
+          },
+          "faq": [
+            {
+              "q": "How hot is Pals in July?",
+              "a": "Highs average 30.6 °C. 61% of days reach 30 °C or more, with a peak of 40.1 °C since 2021."
+            },
+            {
+              "q": "Is the sea warm in July?",
+              "a": "Yes, 24.2 °C on average, between 21.0 and 26.0 °C."
+            },
+            {
+              "q": "Does it cool down at night?",
+              "a": "Not much. The average low is 21.9 °C."
+            }
+          ]
+        },
+        "weather-august": {
+          "path": "/en/weather-august",
+          "title": "Pals Weather in August: the Warmest Sea",
+          "description": "Pals in August: average highs of 30.5 °C and a 25.3 °C sea, the warmest of the year. Plus rain, wind and what to pack.",
+          "h1": "Pals weather in August",
+          "intro": "The sea is at its warmest in August. Highs average 30.5 °C and evenings stay mild.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Can you swim?",
+              "text": "The water averages 25.3 °C and can reach 27.2 °C. No other month lets you swim in comfort for so long."
+            },
+            {
+              "id": "wind",
+              "heading": "Rain and wind",
+              "text": "Rain averages 24 mm over about 4 days, but years differ widely. Gusts of 55 km/h or more occur on 8% of days."
+            },
+            {
+              "id": "who",
+              "heading": "Is this month right for you?",
+              "text": "August is ideal if warm water matters most to you. Go to the beach early and avoid the sun between 12 and 4 pm."
+            }
+          ],
+          "packing": {
+            "heading": "What to pack",
+            "items": [
+              "SPF 50 sunscreen and shade",
+              "Light clothes for warm nights",
+              "A thin rain jacket for showers",
+              "Snorkel and water shoes"
+            ]
+          },
+          "faq": [
+            {
+              "q": "How warm is the sea in Pals in August?",
+              "a": "25.3 °C on average, between 22.2 and 27.2 °C."
+            },
+            {
+              "q": "Does it rain in August?",
+              "a": "Usually little: 24 mm on average over about 4 days."
+            },
+            {
+              "q": "Is August hotter than July?",
+              "a": "There is hardly any difference in the air. The sea is just over a degree warmer in August."
+            }
+          ]
+        },
+        "weather-september": {
+          "path": "/en/weather-september",
+          "title": "Pals Weather in September: Still Warm for Swims",
+          "description": "Pals in September: average highs of 26.2 °C and a 23.2 °C sea. How much rain to expect and why it is such a pleasant month.",
+          "h1": "Pals weather in September",
+          "intro": "September feels like a gentler summer: highs average 26.2 °C, there is less intense heat and the sea holds on to August’s warmth.",
+          "sections": [
+            {
+              "id": "sea",
+              "heading": "Can you swim?",
+              "text": "At 23.2 °C on average, the water is warmer than in June. It is 20 °C or more on 99% of days. The earlier in the month, the warmer it usually is."
+            },
+            {
+              "id": "wind",
+              "heading": "Rain and wind",
+              "text": "The trade-off is more rain: 64 mm on average over about 8 days, so keep plans flexible. Strong gusts are rarer than in the other months from May to September, at 6% of days."
+            },
+            {
+              "id": "who",
+              "heading": "Is this month right for you?",
+              "text": "September is our tip if you can travel outside school holidays and want to mix swimming with cycling or walking."
+            }
+          ],
+          "packing": {
+            "heading": "What to pack",
+            "items": [
+              "Swimwear",
+              "A jumper or jacket for evenings",
+              "A rain jacket",
+              "Cycling or walking shoes"
+            ]
+          },
+          "faq": [
+            {
+              "q": "Can you still swim in Pals in September?",
+              "a": "Yes. The sea averages 23.2 °C, warmer than in June."
+            },
+            {
+              "q": "Does it rain a lot in September?",
+              "a": "More than in high summer: about 8 rainy days and 64 mm."
+            },
+            {
+              "q": "Is it still warm?",
+              "a": "62% of days reach 25 °C or more."
+            }
+          ]
+        },
+        "best-time-to-visit": {
+          "path": "/en/best-time-to-visit",
+          "title": "Best Time to Visit Pals: Month by Month",
+          "description": "When should you visit Pals on the Costa Brava? Compare temperature, sea, rain and wind from May to September.",
+          "h1": "When is the best time to visit Pals?",
+          "intro": "For sunshine and a warm sea, go between June and September. The best month depends on what you want to do.",
+          "plans": [
+            {
+              "plan": "Swim as much as possible",
+              "months": "July and August",
+              "why": "The sea averages 24.2 and 25.3 °C."
+            },
+            {
+              "plan": "Beach days without the peak heat",
+              "months": "Late June and early September",
+              "why": "Warm enough to swim, with lower average temperatures than July and August."
+            },
+            {
+              "plan": "Cycling and walking",
+              "months": "May and September",
+              "why": "Highs average 22.5 and 26.2 °C. Pack a rain jacket."
+            },
+            {
+              "plan": "As little rain as possible",
+              "months": "July",
+              "why": "Just 19 mm on average over the month."
+            }
+          ],
+          "closing": "Booking at the last minute? Check the live forecast for the next few days.",
+          "faq": [
+            {
+              "q": "What is the hottest month in Pals?",
+              "a": "July and August are almost level, with average highs of 30.6 and 30.5 °C."
+            },
+            {
+              "q": "When is the sea warmest?",
+              "a": "In August, at 25.3 °C on average."
+            },
+            {
+              "q": "Which month is least windy?",
+              "a": "From May to September, September has the fewest days with gusts of 55 km/h or more: 6%."
+            }
+          ]
+        }
+      }
+    }
+  },
+  "climate": {
+    "may": {
+      "mx": 22.5,
+      "mn": 14.0,
+      "lo": 19,
+      "hi": 27,
+      "abs": 33.7,
+      "mm": 69,
+      "rd": 10,
+      "t30": 2,
+      "t25": 20,
+      "n20": 0,
+      "g55": 12,
+      "sea": 17.6,
+      "sl": 15.0,
+      "sh": 22.0,
+      "s20": 6
+    },
+    "june": {
+      "mx": 28.4,
+      "mn": 19.6,
+      "lo": 24,
+      "hi": 33,
+      "abs": 36.6,
+      "mm": 29,
+      "rd": 4,
+      "t30": 33,
+      "t25": 84,
+      "n20": 42,
+      "g55": 7,
+      "sea": 21.2,
+      "sl": 18.6,
+      "sh": 24.8,
+      "s20": 78
+    },
+    "july": {
+      "mx": 30.6,
+      "mn": 21.9,
+      "lo": 27,
+      "hi": 34,
+      "abs": 40.1,
+      "mm": 19,
+      "rd": 4,
+      "t30": 61,
+      "t25": 99,
+      "n20": 81,
+      "g55": 11,
+      "sea": 24.2,
+      "sl": 21.0,
+      "sh": 26.0,
+      "s20": 100
+    },
+    "august": {
+      "mx": 30.5,
+      "mn": 21.9,
+      "lo": 27,
+      "hi": 35,
+      "abs": 37.3,
+      "mm": 24,
+      "rd": 4,
+      "t30": 56,
+      "t25": 96,
+      "n20": 77,
+      "g55": 8,
+      "sea": 25.3,
+      "sl": 22.2,
+      "sh": 27.2,
+      "s20": 100
+    },
+    "september": {
+      "mx": 26.2,
+      "mn": 18.1,
+      "lo": 22,
+      "hi": 30,
+      "abs": 34.6,
+      "mm": 64,
+      "rd": 8,
+      "t30": 11,
+      "t25": 62,
+      "n20": 28,
+      "g55": 6,
+      "sea": 23.2,
+      "sl": 19.8,
+      "sh": 26.6,
+      "s20": 99
+    }
+  }
+}

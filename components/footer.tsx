@@ -3,7 +3,7 @@ import { DICTS } from "@/lib/dict";
 import { Logo } from "./header";
 
 /* Pie común. Los enlaces a los otros idiomas ayudan a Google a encontrar cada versión. */
-export default function Footer({ lang, path = "" }: { lang: Lang; path?: string }) {
+export default function Footer({ lang, path = "", only }: { lang: Lang; path?: string; only?: readonly Lang[] }) {
   const t = DICTS[lang];
   const link = "underline underline-offset-2 hover:text-white";
   return (
@@ -25,7 +25,7 @@ export default function Footer({ lang, path = "" }: { lang: Lang; path?: string 
         <ul className="flex flex-wrap gap-x-4 gap-y-1">
           {LANGS.map((l) => (
             <li key={l}>
-              <a href={`/${l}${path}`} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined} className={l === lang ? "font-bold text-white" : link}>
+              <a href={only && !only.includes(l) ? `/${l}` : `/${l}${path}`} hrefLang={l} lang={l} aria-current={l === lang ? "page" : undefined} className={l === lang ? "font-bold text-white" : link}>
                 {DICTS[l].name}
               </a>
             </li>

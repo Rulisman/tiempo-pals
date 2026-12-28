@@ -2,13 +2,25 @@ import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/site";
 import { LANGS } from "@/lib/i18n";
 import { DICTS } from "@/lib/dict";
+import { SLUGS, TRAVEL_LANGS } from "@/lib/travel";
 
 export const dynamic = "force-static";
 
 /* Cada página en los seis idiomas, con sus equivalencias (hreflang) */
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
-  return (["", "/sea-temperature", "/about"] as const).flatMap((path) => {
+  /* Páginas de viaje: solo en los idiomas que las tienen */
+  const travel = SLUGS.flatMap((slug) => {
+    const languages = Object.fromEntries(TRAVEL_LANGS.map((l) => [DICTS[l].locale, `${SITE_URL}/${l}/${slug}`]));
+    return TRAVEL_LANGS.map((l) => ({
+      url: `${SITE_URL}/${l}/${slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+      alternates: { languages },
+    }));
+  });
+  const main = (["", "/sea-temperature", "/about"] as const).flatMap((path) => {
     const languages = Object.fromEntries(LANGS.map((l) => [DICTS[l].locale, `${SITE_URL}/${l}${path}`]));
     return LANGS.map((l) => ({
       url: `${SITE_URL}/${l}${path}`,
@@ -18,4 +30,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
+  return [...main, ...travel];
 }
