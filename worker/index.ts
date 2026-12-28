@@ -70,7 +70,7 @@ function target(url: URL, key: string | undefined): { upstream: string; ttl: num
 const WARN_ZONES = ["ES890", "ES184"];
 const METEOALARM = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-spain";
 
-type Warning = { level: number; kind: string; onset: string; expires: string; es: string; en: string; web: string };
+type Warning = { level: number; kind: string; zone: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string };
 
 /* El feed de España pesa ~1,5 MB: solo se interpretan los avisos que mencionan las zonas de Pals */
 function warningsFrom(text: string, now: number): Warning[] {
@@ -96,15 +96,17 @@ function warningsFrom(text: string, now: number): Warning[] {
           const infos: any[] = a.info ?? [];
           const es = infos.find((x) => String(x.language).startsWith("es")) ?? infos[0];
           const en = infos.find((x) => String(x.language).startsWith("en")) ?? es;
-          const inZone = (es?.area ?? []).some((ar: any) => (ar.geocode ?? []).some((g: any) => WARN_ZONES.includes(g.value)));
+          const codes: string[] = (es?.area ?? []).flatMap((ar: any) => (ar.geocode ?? []).map((g: any) => String(g.value)));
+          const inZone = codes.some((c) => WARN_ZONES.includes(c));
           const par = Object.fromEntries((es?.parameter ?? []).map((x: any) => [x.valueName, String(x.value)]));
           const level = Number(String(par.awareness_level ?? "").split(";")[0]);
           const expires = Date.parse(es?.expires ?? "");
           if (inZone && level >= 2 && expires > now) {
             const kind = String(par.awareness_type ?? "").split(";")[1]?.trim() ?? "";
-            const w = { level, kind, onset: es.onset, expires: es.expires, es: es.description ?? "", en: en?.description ?? "", web: es.web ?? "https://www.aemet.es/es/eltiempo/prediccion/avisos" };
+            const zone: "coast" | "land" = codes.includes("ES890") ? "coast" : "land";
+            const w = { level, kind, zone, onset: es.onset, expires: es.expires, es: es.description ?? "", en: en?.description ?? "", web: es.web ?? "https://www.aemet.es/es/eltiempo/prediccion/avisos" };
             /* Varias actualizaciones del mismo aviso: se queda la de nivel más alto */
-            const k = `${kind}|${w.onset}`;
+            const k = `${kind}|${zone}|${w.onset}`;
             if (!out.has(k) || out.get(k)!.level < level) out.set(k, w);
           }
         }

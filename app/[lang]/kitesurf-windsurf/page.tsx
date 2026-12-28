@@ -80,7 +80,7 @@ export default async function Nautic({ params }: Props) {
           </a>
           <h1 className="mt-1 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{N.h1}</h1>
           <p className="mt-3 leading-relaxed text-sky-50">{N.intro}</p>
-          <OfficialAlerts />
+          <OfficialAlerts context="kite" />
           <div className="mt-5">
             <NauticLive />
           </div>

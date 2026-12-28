@@ -5,44 +5,112 @@ import { AlertTriangle, Droplets, ExternalLink, LifeBuoy } from "lucide-react";
 import { usePrefs } from "./prefs";
 import { BEACH_SERVICES, LINKS, OFFICIAL, OFFICIAL_FLAG_COLORS, SEASON_2026, SERVICES_DATE, WARN_COLORS } from "@/lib/official";
 
-type Warning = { level: number; kind: string; onset: string; expires: string; es: string; en: string; web: string };
+export type Warning = { level: number; kind: string; zone?: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string };
 export type OfficialBeach = { name: string; date: string; flag: string; reason: string; jellyfish: string; sea: string; water: string };
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
-/* Avisos de AEMET para el Empordà (costa y tierra) */
-export function OfficialAlerts() {
-  const { lang, t } = usePrefs();
-  const O = OFFICIAL[lang].warn;
+/* Hora local de Pals de una fecha ISO, como "2026-12-28T10:00", para compararla con las horas de Open-Meteo */
+const MADRID = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Madrid", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", hourCycle: "h23" });
+export function madridHour(iso: string) {
+  const p = Object.fromEntries(MADRID.formatToParts(new Date(iso)).map((x) => [x.type, x.value]));
+  return `${p.year}-${p.month}-${p.day}T${p.hour}:00`;
+}
+
+/* Una sola petición por página aunque varios componentes pidan lo mismo */
+const once = new Map<string, Promise<any>>();
+const getJSON = (u: string) => {
+  if (!once.has(u)) once.set(u, fetch(u).then((r) => (r.ok ? r.json() : null)).catch(() => null));
+  return once.get(u)!;
+};
+
+export function useWarnings() {
   const [ws, setWs] = useState<Warning[]>([]);
   useEffect(() => {
-    fetch("/api/tiempo/avisos")
-      .then((r) => (r.ok ? r.json() : null))
-      .then((d) => d && setWs(d.warnings ?? []))
-      .catch(() => {});
+    getJSON("/api/tiempo/avisos").then((d) => d && setWs(d.warnings ?? []));
   }, []);
+  return ws;
+}
+
+/* ¿El aviso coincide con las horas de playa (10–19 h) de ese día? */
+export const warningOnDay = (w: Warning, date: string) => madridHour(w.onset) < `${date}T19:00` && madridHour(w.expires) > `${date}T10:00`;
+
+type Local = { wind: number; gust: number; wave: number | null };
+function useLocal(ws: Warning[]) {
+  const [f, setF] = useState<any>(null);
+  const [m, setM] = useState<any>(null);
+  useEffect(() => {
+    if (!ws.length) return;
+    getJSON("/api/tiempo/forecast").then(setF);
+    getJSON("/api/tiempo/marine").then(setM);
+  }, [ws.length]);
+  return (w: Warning): Local | null => {
+    if (!f?.hourly) return null;
+    const from = madridHour(w.onset);
+    const to = madridHour(w.expires);
+    let wind = 0, gust = 0, n = 0;
+    f.hourly.time.forEach((t: string, i: number) => {
+      if (t >= from && t <= to) {
+        n++;
+        wind = Math.max(wind, f.hourly.wind_speed_10m[i] ?? 0);
+        gust = Math.max(gust, f.hourly.wind_gusts_10m[i] ?? 0);
+      }
+    });
+    if (!n) return null;
+    let wave: number | null = null;
+    m?.hourly?.time.forEach((t: string, i: number) => {
+      const h = m.hourly.wave_height[i];
+      if (t >= from && t <= to && h != null) wave = Math.max(wave ?? 0, h);
+    });
+    return { wind, gust, wave };
+  };
+}
+
+/* Avisos de AEMET para el Empordà, con la zona que cubren y lo previsto en la playa de Pals en esas horas */
+export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: Warning[]; context?: "beach" | "kite" }) {
+  const { lang, t, wind } = usePrefs();
+  const O = OFFICIAL[lang].warn;
+  const own = useWarnings();
+  const ws = warnings ?? own;
+  const local = useLocal(ws);
   if (!ws.length) return null;
   const fmt = new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+  const dec = (x: number) => x.toLocaleString(t.locale, { maximumFractionDigits: 1 });
+  /* En la página de kite todo va en nudos */
+  const spd = (kmh: number) => (context === "kite" ? `${Math.round(kmh / 1.852)} kn` : wind(kmh));
   return (
     <div className="mt-4 grid gap-2" role="alert">
-      {ws.map((w) => (
-        <div key={`${w.kind}${w.onset}`} className="rounded-3xl border-l-8 bg-[#0a2a4f]/75 p-4 backdrop-blur-md" style={{ borderColor: WARN_COLORS[w.level] ?? WARN_COLORS[2] }}>
-          <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-100">
-            <AlertTriangle width={16} height={16} aria-hidden style={{ color: WARN_COLORS[w.level] }} /> {O.title}
+      {ws.map((w) => {
+        const L = local(w);
+        const coast = w.zone !== "land";
+        /* «Tranquilo en Pals»: sin rachas fuertes en la playa durante el aviso */
+        const calm = L != null && L.gust < 40;
+        return (
+          <div key={`${w.kind}${w.zone}${w.onset}`} className="rounded-3xl border-l-8 bg-[#0a2a4f]/75 p-4 backdrop-blur-md" style={{ borderColor: WARN_COLORS[w.level] ?? WARN_COLORS[2] }}>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-100">
+              <AlertTriangle width={16} height={16} aria-hidden style={{ color: WARN_COLORS[w.level] }} /> {O.title}
+            </div>
+            <div className="mt-1 text-lg font-bold">
+              {O.levels[w.level] ?? O.levels[2]} · {O.kinds[w.kind] ?? w.kind} · {O.zone}
+            </div>
+            <div className="text-sm text-sky-100">{O.when(fmt.format(new Date(w.onset)), fmt.format(new Date(w.expires)))}</div>
+            <p className="mt-1.5 text-[15px] leading-snug">
+              {O.detail && <span className="text-sky-200">{O.detail} </span>}
+              {w.es}
+            </p>
+            <p className="mt-1.5 text-sm leading-snug text-sky-100">{coast ? O.zoneCoast : O.zoneLand}</p>
+            {L && (
+              <p className="mt-2 rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
+                {O.local(spd(L.wind), spd(L.gust), L.wave != null ? dec(L.wave) : null)}
+                {coast && calm && <span className="mt-1 block font-normal text-sky-100">{context === "kite" ? O.calmKite : O.calmBeach}</span>}
+              </p>
+            )}
+            <a href={w.web || LINKS.aemet} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-xs text-sky-200 underline-offset-2 hover:text-white hover:underline">
+              {O.source} <ExternalLink width={12} height={12} aria-hidden />
+            </a>
           </div>
-          <div className="mt-1 text-lg font-bold">
-            {O.levels[w.level] ?? O.levels[2]} · {O.kinds[w.kind] ?? w.kind} · {O.zone}
-          </div>
-          <div className="text-sm text-sky-100">{O.when(fmt.format(new Date(w.onset)), fmt.format(new Date(w.expires)))}</div>
-          <p className="mt-1.5 text-[15px] leading-snug">
-            {O.detail && <span className="text-sky-200">{O.detail} </span>}
-            {w.es}
-          </p>
-          <a href={w.web || LINKS.aemet} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-xs text-sky-200 underline-offset-2 hover:text-white hover:underline">
-            {O.source} <ExternalLink width={12} height={12} aria-hidden />
-          </a>
-        </div>
-      ))}
+        );
+      })}
     </div>
   );
 }

@@ -23,11 +23,12 @@ import {
 } from "lucide-react";
 import { NAUTIC } from "@/lib/nautic";
 import { OFFICIAL } from "@/lib/official";
-import { BeachInfo, OfficialAlerts, OfficialFlags, useOfficialBeaches } from "./official";
+import { BeachInfo, OfficialAlerts, OfficialFlags, useOfficialBeaches, useWarnings, warningOnDay, type Warning } from "./official";
 import Historico from "@/components/historico";
 import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
-import type { Dict } from "@/lib/dict";
+import { DICTS, type Dict } from "@/lib/dict";
+import type { Lang } from "@/lib/i18n";
 import { SITE_URL } from "@/lib/site";
 import HeroPhoto from "./hero-photo";
 
@@ -221,6 +222,16 @@ function verdict(s: Day, { t, wind, num }: Fmt): Verdict {
   if (meh.length === 1) return { level: 2, title: V.titles[2], why: [...meh, ...good] };
   return { level: 3, title: V.titles[3], why: good };
 }
+/* Avisos oficiales: naranja o rojo bajan el veredicto a «Mejor otro día»; amarillo añade una línea de precaución */
+function withWarnings(v: Verdict, date: string, ws: Warning[], lang: Lang): Verdict {
+  const W = OFFICIAL[lang].warn;
+  const on = ws.filter((w) => warningOnDay(w, date));
+  if (!on.length) return v;
+  const lines = on.map((w) => W.verdict(W.levels[w.level] ?? W.levels[2], W.kinds[w.kind] ?? w.kind));
+  if (on.some((w) => w.level >= 3)) return { level: 0, title: DICTS[lang].verdict.titles[0], why: [...lines, ...v.why] };
+  return { ...v, why: [...v.why.slice(0, 2), ...lines] };
+}
+
 const LEVEL = [
   { bg: "#fb7185", ink: "#3b0a14" },
   { bg: "#fbbf24", ink: "#3a2600" },
@@ -377,9 +388,11 @@ export default function Weather() {
       return { time, code: H.weather_code[i], temp: H.temperature_2m[i], wind: H.wind_speed_10m[i], gust: H.wind_gusts_10m[i], dir: H.wind_direction_10m[i], wave: waves.get(time) ?? null };
     });
   })();
-  const today = days[0] ? verdict(days[0], fx) : null;
+  const warnings = useWarnings();
+  const vd = (d: Day) => withWarnings(verdict(d, fx), d.date, warnings, P.lang);
+  const today = days[0] ? vd(days[0]) : null;
   const day = all[Math.min(Math.max(offset + sel, 0), Math.max(all.length - 1, 0))];
-  const dayV = day ? verdict(day, fx) : null;
+  const dayV = day ? vd(day) : null;
 
   const hours = useMemo(() => {
     if (!data || !day) return [];
@@ -461,7 +474,7 @@ export default function Weather() {
             </div>
           </div>
 
-          <OfficialAlerts />
+          <OfficialAlerts warnings={warnings} />
 
           {today && (
             <div
@@ -574,7 +587,7 @@ export default function Weather() {
           <p className="text-sm text-sky-200">{t.ui.forecastHint}</p>
           <div className="mt-3 grid gap-2">
             {days.map((d, i) => {
-              const v = verdict(d, fx);
+              const v = vd(d);
               const S = sky(t, d.code);
               const active = i === sel;
               return (
