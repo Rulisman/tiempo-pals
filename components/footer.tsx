@@ -1,4 +1,5 @@
 import { LANGS, type Lang } from "@/lib/i18n";
+import { NAUTIC } from "@/lib/nautic";
 import { DICTS } from "@/lib/dict";
 import { Logo } from "./header";
 
@@ -36,9 +37,12 @@ export default function Footer({ lang, path = "", only }: { lang: Lang; path?: s
         <a href={`/${lang}`} className="flex items-center gap-2 text-sm font-bold text-white">
           <Logo size={24} /> MeteoPals
         </a>
-        <span className="flex gap-4">
+        <span className="flex flex-wrap justify-end gap-x-4 gap-y-1">
           <a href={`/${lang}/sea-temperature`} className={link}>
             {t.sea.nav}
+          </a>
+          <a href={`/${lang}/kitesurf-windsurf`} className={link}>
+            {NAUTIC[lang].nav}
           </a>
           <a href={`/${lang}/about`} className={link}>
             {t.nav.about}

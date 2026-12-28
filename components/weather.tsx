@@ -21,6 +21,7 @@ import {
   Wind,
   type LucideIcon,
 } from "lucide-react";
+import { NAUTIC } from "@/lib/nautic";
 import Historico from "@/components/historico";
 import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
@@ -486,6 +487,9 @@ export default function Weather() {
                   <div className="text-sm text-sky-100">
                     {windWord(t, cur.wind_speed_10m)}, {windName(t, cur.wind_direction_10m).d} · {t.ui.gustsOf(wind(cur.wind_gusts_10m))}
                   </div>
+                  <a href={`/${P.lang}/kitesurf-windsurf`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-sky-200 underline-offset-4 hover:text-white hover:underline">
+                    {NAUTIC[P.lang].homeLink} ›
+                  </a>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
