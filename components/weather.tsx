@@ -22,6 +22,8 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { NAUTIC } from "@/lib/nautic";
+import { OFFICIAL } from "@/lib/official";
+import { BeachInfo, OfficialAlerts, OfficialFlags, useOfficialBeaches } from "./official";
 import Historico from "@/components/historico";
 import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
@@ -74,7 +76,7 @@ type Forecast = {
 };
 
 type Marine = {
-  current?: { sea_surface_temperature: number | null; wave_height: number | null };
+  current?: { sea_surface_temperature: number | null; wave_height: number | null; wave_period?: number | null; swell_wave_height?: number | null; swell_wave_period?: number | null };
   hourly: { time: string[]; sea_surface_temperature: (number | null)[]; wave_height: (number | null)[] };
   daily: { time: string[]; wave_height_max: (number | null)[] };
 };
@@ -357,6 +359,24 @@ export default function Weather() {
   const cur = data?.f.current;
   const water = data?.m?.current?.sea_surface_temperature ?? days[0]?.water ?? null;
   const waveNow = data?.m?.current?.wave_height ?? null;
+  const wavePer = data?.m?.current?.wave_period ?? null;
+  const officialBeaches = useOfficialBeaches();
+  const O = OFFICIAL[P.lang];
+  /* Próximas 24 horas desde la hora actual */
+  const next24 = (() => {
+    if (!data) return [];
+    const H = data.f.hourly;
+    const nowH = new Date();
+    const key = `${nowH.getFullYear()}-${String(nowH.getMonth() + 1).padStart(2, "0")}-${String(nowH.getDate()).padStart(2, "0")}T${String(nowH.getHours()).padStart(2, "0")}:00`;
+    const i0 = H.time.indexOf(key);
+    if (i0 < 0) return [];
+    const waves = new Map<string, number | null>();
+    data.m?.hourly.time.forEach((x, i) => waves.set(x, data.m!.hourly.wave_height[i]));
+    return H.time.slice(i0, i0 + 24).map((time, k) => {
+      const i = i0 + k;
+      return { time, code: H.weather_code[i], temp: H.temperature_2m[i], wind: H.wind_speed_10m[i], gust: H.wind_gusts_10m[i], dir: H.wind_direction_10m[i], wave: waves.get(time) ?? null };
+    });
+  })();
   const today = days[0] ? verdict(days[0], fx) : null;
   const day = all[Math.min(Math.max(offset + sel, 0), Math.max(all.length - 1, 0))];
   const dayV = day ? verdict(day, fx) : null;
@@ -441,6 +461,8 @@ export default function Weather() {
             </div>
           </div>
 
+          <OfficialAlerts />
+
           {today && (
             <div
               className="mt-5 rounded-3xl p-5 shadow-lg"
@@ -463,7 +485,8 @@ export default function Weather() {
             </div>
           )}
 
-          {flag != null && (
+          {officialBeaches && officialBeaches.length > 0 && <OfficialFlags beaches={officialBeaches} />}
+          {flag != null && !officialBeaches?.length && (
             <div className="mt-3 flex items-start gap-3 rounded-3xl border border-white/15 bg-[#0a2a4f]/60 p-4 backdrop-blur-md" aria-live="polite">
               <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden className="shrink-0">
                 <rect x="2" y="2" width="3" height="36" rx="1.5" fill="#e2e8f0" />
@@ -495,11 +518,37 @@ export default function Weather() {
               <div className="grid grid-cols-2 gap-3">
                 <Stat I={Thermometer} label={t.ui.air} value={`${r(cur.temperature_2m)}°`} sub={t.ui.feels(r(cur.apparent_temperature))} />
                 <Stat I={Droplets} label={t.ui.water} value={water == null ? "–" : `${num(water)}°`} sub={`${t.ui.seaTemp} ›`} href={`/${P.lang}/sea-temperature`} />
-                <Stat I={Waves} label={t.ui.waves} value={waveNow == null ? "–" : `${num(waveNow)} m`} sub={t.ui.heightNow} />
+                <Stat I={Waves} label={t.ui.waves} value={waveNow == null ? "–" : `${num(waveNow)} m`} sub={wavePer != null ? `${t.ui.heightNow} · ${O.wavePeriod(num(wavePer, 0))}` : t.ui.heightNow} />
                 <Stat I={Sun} label={t.ui.uv} value={r(uvToday)} sub={uvToday == null ? undefined : t.ui.uvLevels[uvLevel(uvToday)]} />
                 <Stat I={Sunrise} label={t.ui.sun} value={days[0]?.sunrise ?? "–"} sub={days[0]?.sunset ? t.ui.sunset(days[0].sunset) : undefined} />
                 <Stat I={Umbrella} label={t.ui.rainToday} value={days[0] ? `${r(days[0].rain)}%` : "–"} sub={t.ui.rainChance} />
               </div>
+            </div>
+          )}
+
+          {next24.length > 0 && (
+            <div className="mt-4 rounded-3xl border border-white/15 bg-[#0a2a4f]/55 py-3 backdrop-blur-md">
+              <div className="flex items-baseline justify-between gap-2 px-4">
+                <h2 className="text-sm font-semibold text-sky-100">{O.next24.title}</h2>
+                <span className="text-[11px] text-sky-300">{O.next24.hint}</span>
+              </div>
+              <ol className="mt-2 flex snap-x gap-1 overflow-x-auto px-3 pb-1 [scrollbar-width:none]">
+                {next24.map((h) => {
+                  const S = sky(t, h.code);
+                  return (
+                    <li key={h.time} className="flex w-[58px] shrink-0 snap-start flex-col items-center gap-1 rounded-2xl bg-white/5 py-2 text-center">
+                      <span className="text-[11px] text-sky-200">{h.time.slice(11, 16)}</span>
+                      <S.I width={20} height={20} aria-label={S.t} className="text-amber-200" />
+                      <span className="text-sm font-bold">{r(h.temp)}°</span>
+                      <span className="flex items-center gap-0.5 text-[11px] text-sky-100">
+                        <Arrow deg={h.dir} size={11} />
+                        {P.windV(h.wind)}
+                      </span>
+                      {h.wave != null && <span className="text-[11px] text-sky-300">{num(h.wave)} m</span>}
+                    </li>
+                  );
+                })}
+              </ol>
             </div>
           )}
 
@@ -566,6 +615,8 @@ export default function Weather() {
           </div>
         </section>
       )}
+
+      <BeachInfo />
 
       {data && (
         <Historico

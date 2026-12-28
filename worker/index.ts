@@ -22,8 +22,8 @@ const FORECAST_QUERY =
 const MARINE_QUERY =
   `latitude=${LAT}&longitude=${SEA_LON}` +
   "&timezone=Europe%2FMadrid&forecast_days=8&past_days=30" +
-  "&current=sea_surface_temperature,wave_height" +
-  "&hourly=sea_surface_temperature,wave_height" +
+  "&current=sea_surface_temperature,wave_height,wave_period,swell_wave_height,swell_wave_period" +
+  "&hourly=sea_surface_temperature,wave_height,wave_period" +
   "&daily=wave_height_max";
 
 const ARCHIVE_DAILY =
@@ -64,9 +64,119 @@ function target(url: URL, key: string | undefined): { upstream: string; ttl: num
   return json({ error: "No encontrado" }, 404);
 }
 
+
+/* ---------- Avisos oficiales (AEMET, publicados en Meteoalarm) ---------- */
+/* Zonas de AEMET que cubren Pals: «Costa - Ampurdán» (ES890) y «Ampurdán» (ES184) */
+const WARN_ZONES = ["ES890", "ES184"];
+const METEOALARM = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-spain";
+
+type Warning = { level: number; kind: string; onset: string; expires: string; es: string; en: string; web: string };
+
+/* El feed de España pesa ~1,5 MB: solo se interpretan los avisos que mencionan las zonas de Pals */
+function warningsFrom(text: string, now: number): Warning[] {
+  const out = new Map<string, Warning>();
+  let i = text.indexOf('{"alert"');
+  while (i >= 0) {
+    /* Busca el final del objeto contando llaves fuera de las cadenas */
+    let depth = 0, inStr = false, j = i;
+    for (; j < text.length; j++) {
+      const c = text[j];
+      if (inStr) {
+        if (c === "\\") j++;
+        else if (c === '"') inStr = false;
+      } else if (c === '"') inStr = true;
+      else if (c === "{") depth++;
+      else if (c === "}" && --depth === 0) break;
+    }
+    const chunk = text.slice(i, j + 1);
+    if (WARN_ZONES.some((z) => chunk.includes(`"${z}"`))) {
+      try {
+        const a = JSON.parse(chunk).alert;
+        if (a.msgType !== "Cancel") {
+          const infos: any[] = a.info ?? [];
+          const es = infos.find((x) => String(x.language).startsWith("es")) ?? infos[0];
+          const en = infos.find((x) => String(x.language).startsWith("en")) ?? es;
+          const inZone = (es?.area ?? []).some((ar: any) => (ar.geocode ?? []).some((g: any) => WARN_ZONES.includes(g.value)));
+          const par = Object.fromEntries((es?.parameter ?? []).map((x: any) => [x.valueName, String(x.value)]));
+          const level = Number(String(par.awareness_level ?? "").split(";")[0]);
+          const expires = Date.parse(es?.expires ?? "");
+          if (inZone && level >= 2 && expires > now) {
+            const kind = String(par.awareness_type ?? "").split(";")[1]?.trim() ?? "";
+            const w = { level, kind, onset: es.onset, expires: es.expires, es: es.description ?? "", en: en?.description ?? "", web: es.web ?? "https://www.aemet.es/es/eltiempo/prediccion/avisos" };
+            /* Varias actualizaciones del mismo aviso: se queda la de nivel más alto */
+            const k = `${kind}|${w.onset}`;
+            if (!out.has(k) || out.get(k)!.level < level) out.set(k, w);
+          }
+        }
+      } catch {}
+    }
+    i = text.indexOf('{"alert"', j + 1);
+  }
+  return [...out.values()].sort((a, b) => a.onset.localeCompare(b.onset));
+}
+
+/* ---------- Estado oficial de las playas de Pals (Generalitat, datos abiertos) ---------- */
+const BEACHES =
+  "https://analisi.transparenciacatalunya.cat/resource/4baz-cjv2.json?" +
+  new URLSearchParams({
+    $select: "platja,temps_data,estat_data,estat_bandera,estat_motiubandera,estat_meduses,estat_estatmar,estat_transparenciaaigua",
+    $where: "municipi_municipi='Pals' AND temps_data IS NOT NULL",
+    $order: "temps_data DESC",
+    $limit: "4",
+  }).toString();
+
+async function cached(url: URL, ctx: ExecutionContext, ttl: number, make: () => Promise<unknown>): Promise<Response> {
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+  const hit = await caches.default.match(cacheKey);
+  if (hit) return hit;
+  let body: unknown;
+  try {
+    body = await make();
+  } catch {
+    return json({ error: "Fuente oficial no disponible" }, 502);
+  }
+  const res = new Response(JSON.stringify(body), {
+    headers: { "Content-Type": "application/json; charset=utf-8", "Cache-Control": `public, max-age=${Math.min(ttl, 300)}, s-maxage=${ttl}` },
+  });
+  ctx.waitUntil(caches.default.put(cacheKey, res.clone()));
+  return res;
+}
+
+async function official(src: string, url: URL, ctx: ExecutionContext): Promise<Response | null> {
+  if (src === "avisos")
+    return cached(url, ctx, 15 * 60, async () => {
+      const r = await fetch(METEOALARM, { cf: { cacheTtl: 600, cacheEverything: true } });
+      if (!r.ok) throw new Error("meteoalarm");
+      return { warnings: warningsFrom(await r.text(), Date.now()) };
+    });
+  if (src === "platges")
+    return cached(url, ctx, 30 * 60, async () => {
+      const r = await fetch(BEACHES);
+      if (!r.ok) throw new Error("platges");
+      const rows = (await r.json()) as Record<string, string>[];
+      /* Solo el último parte de cada playa */
+      const last = new Map<string, Record<string, string>>();
+      for (const x of rows) if (!last.has(x.platja)) last.set(x.platja, x);
+      return {
+        beaches: [...last.values()].map((x) => ({
+          name: x.platja,
+          date: (x.temps_data ?? "").slice(0, 10),
+          flag: x.estat_bandera ?? "",
+          reason: x.estat_motiubandera && x.estat_motiubandera !== "N/A" ? x.estat_motiubandera : "",
+          jellyfish: x.estat_meduses && x.estat_meduses !== "N/A" ? x.estat_meduses : "",
+          sea: x.estat_estatmar ?? "",
+          water: x.estat_transparenciaaigua ?? "",
+        })),
+      };
+    });
+  return null;
+}
+
 async function tiempo(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== "GET") return json({ error: "Método no permitido" }, 405);
   const url = new URL(request.url);
+  const off = await official(url.pathname.slice("/api/tiempo/".length), new URL(url.origin + url.pathname), ctx);
+  if (off) return off;
   const t = target(url, env.OPEN_METEO_API_KEY || undefined);
   if (t instanceof Response) return t;
 
