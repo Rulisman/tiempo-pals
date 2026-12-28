@@ -6,7 +6,7 @@ export const SITE_URL = "https://meteopals.com";
 export const LASTMOD = {
   home: "2026-12-28",
   "/sea-temperature": "2026-12-28",
-  "/about": "2026-12-27",
+  "/about": "2026-12-28",
   "/kitesurf-windsurf": "2026-12-28",
   travel: "2026-12-28",
 } as const;
