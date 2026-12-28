@@ -8,7 +8,7 @@ const nl: Dict = {
     photoAlt: "Luchtfoto van het strand van Pals en de Medes-eilanden, met de monding van de Ter",
     title: "Weer strand Pals: wind, zeewatertemperatuur en golven",
     description:
-      "Actueel weer op het strand Platja de Pals (Costa Brava, Spanje): wind en tramontana, zee- en luchttemperatuur, golven, 7-daagse verwachting en terugblik. Is het vandaag stranddag?",
+      "Weer op het strand van Pals (Costa Brava): wind en tramontana, zeewatertemperatuur, golven en 7-daagse verwachting. Is het vandaag stranddag?",
     aboutTitle: "Over MeteoPals: gegevens, strandoordeel en privacy",
     aboutDescription:
       "Wat MeteoPals is, waar de weergegevens voor het strand van Pals vandaan komen, hoe het oordeel ‘stranddag’ wordt bepaald en hoe we met je privacy omgaan.",

@@ -389,7 +389,14 @@ export default function Weather() {
     });
   })();
   const warnings = useWarnings();
-  const vd = (d: Day) => withWarnings(verdict(d, fx), d.date, warnings, P.lang);
+  const vd = (d: Day) => withWarnings(verdict(d, fx), d.date, warnings ?? [], P.lang);
+  /* El bloque principal espera a los avisos y al parte de las playas (máx. 2,5 s) para no saltar al cargar */
+  const [waited, setWaited] = useState(false);
+  useEffect(() => {
+    const id = setTimeout(() => setWaited(true), 2500);
+    return () => clearTimeout(id);
+  }, []);
+  const ready = !!data && ((warnings !== null && officialBeaches !== null) || waited);
   const today = days[0] ? vd(days[0]) : null;
   const day = all[Math.min(Math.max(offset + sel, 0), Math.max(all.length - 1, 0))];
   const dayV = day ? vd(day) : null;
@@ -474,9 +481,9 @@ export default function Weather() {
             </div>
           </div>
 
-          <OfficialAlerts warnings={warnings} />
+          {ready && <OfficialAlerts warnings={warnings} />}
 
-          {today && (
+          {ready && today && (
             <div
               className="mt-5 rounded-3xl p-5 shadow-lg"
               style={{ background: LEVEL[today.level].bg, color: LEVEL[today.level].ink }}
@@ -498,8 +505,8 @@ export default function Weather() {
             </div>
           )}
 
-          {officialBeaches && officialBeaches.length > 0 && <OfficialFlags beaches={officialBeaches} />}
-          {flag != null && !officialBeaches?.length && (
+          {ready && officialBeaches && officialBeaches.length > 0 && <OfficialFlags beaches={officialBeaches} />}
+          {ready && flag != null && !officialBeaches?.length && (
             <div className="mt-3 flex items-start gap-3 rounded-3xl border border-white/15 bg-[#0a2a4f]/60 p-4 backdrop-blur-md" aria-live="polite">
               <svg width="34" height="40" viewBox="0 0 34 40" aria-hidden className="shrink-0">
                 <rect x="2" y="2" width="3" height="36" rx="1.5" fill="#e2e8f0" />
@@ -514,7 +521,7 @@ export default function Weather() {
             </div>
           )}
 
-          {cur && (
+          {ready && cur && (
             <div className="mt-4 grid grid-cols-1 items-center gap-4 sm:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
               <div className="rounded-3xl border border-white/15 bg-[#0a2a4f]/55 p-4 backdrop-blur-md">
                 <Compass deg={cur.wind_direction_10m} speed={cur.wind_speed_10m} />
@@ -539,7 +546,7 @@ export default function Weather() {
             </div>
           )}
 
-          {next24.length > 0 && (
+          {ready && next24.length > 0 && (
             <div className="mt-4 rounded-3xl border border-white/15 bg-[#0a2a4f]/55 py-3 backdrop-blur-md">
               <div className="flex items-baseline justify-between gap-2 px-4">
                 <h2 className="text-sm font-semibold text-sky-100">{O.next24.title}</h2>
@@ -570,11 +577,13 @@ export default function Weather() {
               {t.ui.error} {data && t.ui.errorCached}
             </div>
           )}
-          {!data && loading && (
-            <div className="mt-6 grid gap-3">
-              {[0, 1, 2].map((i) => (
-                <div key={i} className="h-24 animate-pulse rounded-3xl bg-white/15" />
-              ))}
+          {!ready && (loading || !!data) && (
+            /* Mismo alto que el contenido real (veredicto, brújula, fichas y 24 horas) */
+            <div className="mt-5 grid gap-4" aria-hidden>
+              <div className="h-[200px] animate-pulse rounded-3xl bg-white/15" />
+              <div className="h-[360px] animate-pulse rounded-3xl bg-white/10" />
+              <div className="h-[400px] animate-pulse rounded-3xl bg-white/10" />
+              <div className="h-[190px] animate-pulse rounded-3xl bg-white/10" />
             </div>
           )}
         </div>

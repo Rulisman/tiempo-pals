@@ -11,9 +11,9 @@ const ca: Dict = {
   name: "Català",
   meta: {
     photoAlt: "La platja de Pals i les Illes Medes vistes des de l'aire, amb la desembocadura del Ter",
-    title: "El temps a la platja de Pals: vent, temperatura de l'aigua i onades",
+    title: "El temps a la platja de Pals: vent, aigua i onades avui",
     description:
-      "Temps a la Platja de Pals (Costa Brava) al moment: vent i tramuntana, temperatura de l'aigua i de l'aire, onades, previsió a 7 dies i històric. Avui és dia de platja?",
+      "El temps a la Platja de Pals (Costa Brava): vent i tramuntana, temperatura de l'aigua, onades, avisos i previsió a 7 dies. Avui és dia de platja?",
     aboutTitle: "Sobre MeteoPals: dades, veredicte i privacitat",
     aboutDescription:
       "Què és MeteoPals, d'on surten les dades del temps de la platja de Pals, com es calcula el veredicte «dia de platja» i com tractem la teva privacitat.",

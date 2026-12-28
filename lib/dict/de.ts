@@ -8,7 +8,7 @@ const de: Dict = {
     photoAlt: "Luftaufnahme des Strandes von Pals und der Medes-Inseln mit der Mündung des Ter",
     title: "Wetter am Strand von Pals: Wind, Wassertemperatur und Wellen",
     description:
-      "Aktuelles Wetter am Strand Platja de Pals (Costa Brava, Spanien): Wind und Tramontana, Wasser- und Lufttemperatur, Wellen, 7-Tage-Vorhersage und Rückblick. Ist heute Strandtag?",
+      "Wetter am Strand von Pals (Costa Brava): Wind und Tramontana, Wassertemperatur, Wellen und 7-Tage-Vorhersage. Ist heute Strandtag?",
     aboutTitle: "Über MeteoPals: Daten, Strand-Urteil und Datenschutz",
     aboutDescription:
       "Was MeteoPals ist, woher die Wetterdaten für den Strand von Pals stammen, wie das Urteil „Strandtag“ berechnet wird und wie wir mit Ihrer Privatsphäre umgehen.",

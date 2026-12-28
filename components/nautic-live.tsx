@@ -74,7 +74,7 @@ export default function NauticLive() {
   }, []);
 
   if (err) return <p className="rounded-3xl bg-white/10 p-5">{N.error}</p>;
-  if (!hours) return <div className="h-72 animate-pulse rounded-3xl bg-white/10" aria-label={N.loading} />;
+  if (!hours) return <div className="h-[1100px] animate-pulse rounded-3xl bg-white/10 sm:h-[960px]" aria-label={N.loading} />;
 
   const days = [...new Set(hours.map((h) => h.time.slice(0, 10)))].slice(0, 7);
   const dayHours = (d: string) => hours.filter((h) => h.time.startsWith(d));

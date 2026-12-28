@@ -226,7 +226,9 @@ function pickLang(request: Request): string {
 export default {
   async fetch(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
     const url = new URL(request.url);
-    if (url.hostname === `www.${CANONICAL_HOST}` || url.hostname.endsWith(".workers.dev")) {
+    /* http:// → https:// y www o workers.dev → meteopals.com, en una sola redirección */
+    const local = url.hostname === "localhost" || url.hostname === "127.0.0.1";
+    if ((url.protocol === "http:" && !local) || url.hostname === `www.${CANONICAL_HOST}` || url.hostname.endsWith(".workers.dev")) {
       url.hostname = CANONICAL_HOST;
       url.protocol = "https:";
       url.port = "";

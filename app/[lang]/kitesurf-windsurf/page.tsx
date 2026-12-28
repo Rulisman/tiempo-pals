@@ -10,8 +10,7 @@ import CLIMATE from "@/lib/wind-climate.json";
 import Header from "@/components/header";
 import Footer from "@/components/footer";
 import HeroPhoto from "@/components/hero-photo";
-import NauticLive from "@/components/nautic-live";
-import { OfficialAlerts } from "@/components/official";
+import KiteTop from "@/components/kite-top";
 
 type Props = { params: Promise<{ lang: string }> };
 const PATH = "/kitesurf-windsurf";
@@ -80,10 +79,7 @@ export default async function Nautic({ params }: Props) {
           </a>
           <h1 className="mt-1 text-[2.1rem] font-extrabold leading-[1.05] tracking-tight sm:text-5xl">{N.h1}</h1>
           <p className="mt-3 leading-relaxed text-sky-50">{N.intro}</p>
-          <OfficialAlerts context="kite" />
-          <div className="mt-5">
-            <NauticLive />
-          </div>
+          <KiteTop />
         </div>
       </div>
 

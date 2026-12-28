@@ -24,10 +24,11 @@ const getJSON = (u: string) => {
   return once.get(u)!;
 };
 
+/* null mientras carga; [] si no hay avisos o la fuente no responde */
 export function useWarnings() {
-  const [ws, setWs] = useState<Warning[]>([]);
+  const [ws, setWs] = useState<Warning[] | null>(null);
   useEffect(() => {
-    getJSON("/api/tiempo/avisos").then((d) => d && setWs(d.warnings ?? []));
+    getJSON("/api/tiempo/avisos").then((d) => setWs(d?.warnings ?? []));
   }, []);
   return ws;
 }
@@ -41,10 +42,10 @@ function useLocal(ws: Warning[]) {
   const [m, setM] = useState<any>(null);
   useEffect(() => {
     if (!ws.length) return;
-    getJSON("/api/tiempo/forecast").then(setF);
-    getJSON("/api/tiempo/marine").then(setM);
+    getJSON("/api/tiempo/forecast").then((d) => setF(d ?? false));
+    getJSON("/api/tiempo/marine").then((d) => setM(d ?? false));
   }, [ws.length]);
-  return (w: Warning): Local | null => {
+  const calc = (w: Warning): Local | null => {
     if (!f?.hourly) return null;
     const from = madridHour(w.onset);
     const to = madridHour(w.expires);
@@ -64,14 +65,16 @@ function useLocal(ws: Warning[]) {
     });
     return { wind, gust, wave };
   };
+  /* El recuadro se pinta cuando han llegado la previsión y el mar (o la previsión ha fallado) */
+  return { calc, loaded: f !== null && (m !== null || f === false) };
 }
 
 /* Avisos de AEMET para el Empordà, con la zona que cubren y lo previsto en la playa de Pals en esas horas */
-export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: Warning[]; context?: "beach" | "kite" }) {
+export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: Warning[] | null; context?: "beach" | "kite" }) {
   const { lang, t, wind } = usePrefs();
   const O = OFFICIAL[lang].warn;
   const own = useWarnings();
-  const ws = warnings ?? own;
+  const ws = (warnings !== undefined ? warnings : own) ?? [];
   const local = useLocal(ws);
   if (!ws.length) return null;
   const fmt = new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
@@ -81,7 +84,7 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
   return (
     <div className="mt-4 grid gap-2" role="alert">
       {ws.map((w) => {
-        const L = local(w);
+        const L = local.calc(w);
         const coast = w.zone !== "land";
         /* «Tranquilo en Pals»: sin rachas fuertes en la playa durante el aviso */
         const calm = L != null && L.gust < 40;
@@ -99,8 +102,9 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
               {w.es}
             </p>
             <p className="mt-1.5 text-sm leading-snug text-sky-100">{coast ? O.zoneCoast : O.zoneLand}</p>
+            {!local.loaded && <div className="mt-2 h-[72px] animate-pulse rounded-2xl bg-white/10" aria-hidden />}
             {L && (
-              <p className="mt-2 rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
+              <p className="mt-2 min-h-[72px] rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
                 {O.local(spd(L.wind), spd(L.gust), L.wave != null ? dec(L.wave) : null)}
                 {coast && calm && <span className="mt-1 block font-normal text-sky-100">{context === "kite" ? O.calmKite : O.calmBeach}</span>}
               </p>

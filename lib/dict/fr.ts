@@ -8,7 +8,7 @@ const fr: Dict = {
     photoAlt: "Vue aérienne de la plage de Pals et des îles Medes, avec l'embouchure du Ter",
     title: "Météo plage de Pals : vent, température de l'eau et vagues",
     description:
-      "Météo en direct de la plage de Pals (Costa Brava, Espagne) : vent et tramontane, température de l'eau et de l'air, vagues, prévisions à 7 jours et historique. Journée plage aujourd'hui ?",
+      "Météo de la plage de Pals (Costa Brava) : vent et tramontane, température de l'eau, vagues et prévisions à 7 jours. Journée plage aujourd'hui ?",
     aboutTitle: "À propos de MeteoPals : données, verdict et confidentialité",
     aboutDescription:
       "Ce qu'est MeteoPals, d'où viennent les données météo de la plage de Pals, comment est calculé le verdict « journée plage » et comment nous respectons votre vie privée.",

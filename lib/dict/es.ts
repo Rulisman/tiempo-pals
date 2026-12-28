@@ -5,9 +5,9 @@ const es = {
   name: "Español",
   meta: {
     photoAlt: "La playa de Pals y las Illes Medes vistas desde el aire, con la desembocadura del Ter",
-    title: "El tiempo en la playa de Pals: viento, temperatura del agua y olas",
+    title: "Tiempo en la playa de Pals: viento, agua y olas hoy",
     description:
-      "Tiempo en la Platja de Pals (Costa Brava) al momento: viento y tramontana, temperatura del agua y del aire, olas, previsión a 7 días e histórico. ¿Hoy es día de playa?",
+      "Tiempo en la Platja de Pals (Costa Brava): viento y tramontana, temperatura del agua, olas, avisos y previsión a 7 días. ¿Hoy es día de playa?",
     aboutTitle: "Acerca de MeteoPals: datos, veredicto y privacidad",
     aboutDescription:
       "Qué es MeteoPals, de dónde salen los datos del tiempo de la playa de Pals, cómo se calcula el veredicto «día de playa» y cómo tratamos tu privacidad.",
