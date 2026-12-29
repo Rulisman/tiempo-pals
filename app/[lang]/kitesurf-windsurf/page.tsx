@@ -11,6 +11,7 @@ import Header from "@/components/header";
 import Footer from "@/components/footer";
 import HeroPhoto from "@/components/hero-photo";
 import KiteTop from "@/components/kite-top";
+import ModelsAgree from "@/components/models-agree";
 
 type Props = { params: Promise<{ lang: string }> };
 const PATH = "/kitesurf-windsurf";
@@ -84,6 +85,8 @@ export default async function Nautic({ params }: Props) {
       </div>
 
       <div className="mx-auto grid max-w-3xl gap-6 px-4 pt-6">
+        <ModelsAgree />
+
         <section className={card} aria-labelledby="s-winds">
           <h2 id="s-winds" className={h2}>
             <Compass width={22} height={22} aria-hidden className="text-sky-300" /> {N.winds.title}

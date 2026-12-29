@@ -29,6 +29,9 @@ const MARINE_QUERY =
 const ARCHIVE_DAILY =
   "precipitation_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant";
 
+/* Mismo orden que MODELS en lib/models.ts */
+const MODEL_KEYS = "icon_seamless,meteofrance_seamless,ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless";
+
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 const json = (body: unknown, status: number) =>
@@ -46,6 +49,14 @@ function target(url: URL, key: string | undefined): { upstream: string; ttl: num
   const src = url.pathname.slice("/api/tiempo/".length);
   const apikey = key ? `&apikey=${encodeURIComponent(key)}` : "";
   if (src === "forecast") return { upstream: `${host("api", key)}/v1/forecast?${FORECAST_QUERY}${apikey}`, ttl: 15 * 60 };
+  /* Cinco modelos a la vez para el indicador «¿coinciden los modelos?» de la página de kite */
+  if (src === "modelos")
+    return {
+      upstream:
+        `${host("api", key)}/v1/forecast?latitude=${LAT}&longitude=${LON}&elevation=5&timezone=Europe%2FMadrid` +
+        `&forecast_days=7&wind_speed_unit=kn&hourly=wind_speed_10m,wind_direction_10m&models=${MODEL_KEYS}${apikey}`,
+      ttl: 60 * 60,
+    };
   if (src === "marine") return { upstream: `${host("marine-api", key)}/v1/marine?${MARINE_QUERY}${apikey}`, ttl: 30 * 60 };
   if (src === "archive") {
     const start = url.searchParams.get("start") ?? "";

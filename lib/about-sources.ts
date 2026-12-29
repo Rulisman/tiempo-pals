@@ -6,6 +6,7 @@ import { LINKS } from "./official";
 type Src = { key: string; href: string };
 export const ABOUT_SOURCES: Src[] = [
   { key: "openmeteo", href: "https://open-meteo.com/" },
+  { key: "models", href: "https://open-meteo.com/en/docs" },
   { key: "aemet", href: LINKS.aemet },
   { key: "meteoalarm", href: LINKS.meteoalarm },
   { key: "status", href: LINKS.statusData },
@@ -41,6 +42,7 @@ const es: T = {
   sourcesIntro: "Todas las fuentes que usa MeteoPals, con su enlace:",
   names: {
     openmeteo: "Open-Meteo: previsión, mar, olas e histórico (CC BY 4.0)",
+    models: "Modelos comparados en la página de kite: ICON (DWD), AROME/ARPEGE (Météo-France), IFS y AIFS (ECMWF) y GFS (NOAA), a través de Open-Meteo",
     aemet: "AEMET: avisos meteorológicos",
     meteoalarm: "Meteoalarm: avisos de AEMET en formato abierto",
     status: "Generalitat de Catalunya: estado de las playas (datos abiertos)",
@@ -69,6 +71,7 @@ const ca: T = {
   sourcesIntro: "Totes les fonts que fa servir MeteoPals, amb el seu enllaç:",
   names: {
     openmeteo: "Open-Meteo: previsió, mar, onades i històric (CC BY 4.0)",
+    models: "Models comparats a la pàgina de kite: ICON (DWD), AROME/ARPEGE (Météo-France), IFS i AIFS (ECMWF) i GFS (NOAA), a través d'Open-Meteo",
     aemet: "AEMET: avisos meteorològics",
     meteoalarm: "Meteoalarm: avisos de l'AEMET en format obert",
     status: "Generalitat de Catalunya: estat de les platges (dades obertes)",
@@ -97,6 +100,7 @@ const en: T = {
   sourcesIntro: "Every source MeteoPals uses, with its link:",
   names: {
     openmeteo: "Open-Meteo: forecast, sea, waves and history (CC BY 4.0)",
+    models: "Models compared on the kite page: ICON (DWD), AROME/ARPEGE (Météo-France), IFS and AIFS (ECMWF) and GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (Spanish Met Office): weather warnings",
     meteoalarm: "Meteoalarm: AEMET warnings in an open format",
     status: "Government of Catalonia: beach status (open data)",
@@ -125,6 +129,7 @@ const fr: T = {
   sourcesIntro: "Toutes les sources utilisées par MeteoPals, avec leur lien :",
   names: {
     openmeteo: "Open-Meteo : prévisions, mer, vagues et historique (CC BY 4.0)",
+    models: "Modèles comparés sur la page kite : ICON (DWD), AROME/ARPEGE (Météo-France), IFS et AIFS (ECMWF) et GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (météo espagnole) : vigilances météo",
     meteoalarm: "Meteoalarm : vigilances de l'AEMET en format ouvert",
     status: "Generalitat de Catalogne : état des plages (données ouvertes)",
@@ -153,6 +158,7 @@ const de: T = {
   sourcesIntro: "Alle Quellen, die MeteoPals nutzt, mit Link:",
   names: {
     openmeteo: "Open-Meteo: Vorhersage, Meer, Wellen und Archiv (CC BY 4.0)",
+    models: "Auf der Kite-Seite verglichene Modelle: ICON (DWD), AROME/ARPEGE (Météo-France), IFS und AIFS (ECMWF) und GFS (NOAA), über Open-Meteo",
     aemet: "AEMET (spanischer Wetterdienst): Wetterwarnungen",
     meteoalarm: "Meteoalarm: AEMET-Warnungen in offenem Format",
     status: "Regierung Kataloniens: Zustand der Strände (offene Daten)",
@@ -181,6 +187,7 @@ const nl: T = {
   sourcesIntro: "Alle bronnen die MeteoPals gebruikt, met link:",
   names: {
     openmeteo: "Open-Meteo: verwachting, zee, golven en archief (CC BY 4.0)",
+    models: "Op de kitepagina vergeleken modellen: ICON (DWD), AROME/ARPEGE (Météo-France), IFS en AIFS (ECMWF) en GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (Spaanse weerdienst): weerwaarschuwingen",
     meteoalarm: "Meteoalarm: AEMET-waarschuwingen in open formaat",
     status: "Regering van Catalonië: toestand van de stranden (open data)",
