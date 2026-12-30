@@ -14,14 +14,14 @@ const SEA_LON = 3.23;
 
 const FORECAST_QUERY =
   `latitude=${LAT}&longitude=${LON}` +
-  "&elevation=5&timezone=Europe%2FMadrid&forecast_days=8&past_days=30&wind_speed_unit=kmh" +
+  "&elevation=5&timezone=Europe%2FMadrid&forecast_days=16&past_days=30&wind_speed_unit=kmh" +
   "&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,is_day" +
   "&hourly=temperature_2m,weather_code,wind_speed_10m,wind_direction_10m,wind_gusts_10m,precipitation_probability,uv_index" +
   "&daily=weather_code,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant,precipitation_probability_max,uv_index_max,sunrise,sunset,precipitation_sum";
 
 const MARINE_QUERY =
   `latitude=${LAT}&longitude=${SEA_LON}` +
-  "&timezone=Europe%2FMadrid&forecast_days=8&past_days=30" +
+  "&timezone=Europe%2FMadrid&forecast_days=10&past_days=30" +
   "&current=sea_surface_temperature,wave_height,wave_period,swell_wave_height,swell_wave_period" +
   "&hourly=sea_surface_temperature,wave_height,wave_period" +
   "&daily=wave_height_max";

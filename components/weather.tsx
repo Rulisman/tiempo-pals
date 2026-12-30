@@ -373,7 +373,7 @@ export default function Weather() {
   const wavePer = data?.m?.current?.wave_period ?? null;
   const officialBeaches = useOfficialBeaches();
   const O = OFFICIAL[P.lang];
-  /* Próximas 24 horas desde la hora actual */
+  /* Próximas 48 horas desde la hora actual */
   const next24 = (() => {
     if (!data) return [];
     const H = data.f.hourly;
@@ -383,7 +383,7 @@ export default function Weather() {
     if (i0 < 0) return [];
     const waves = new Map<string, number | null>();
     data.m?.hourly.time.forEach((x, i) => waves.set(x, data.m!.hourly.wave_height[i]));
-    return H.time.slice(i0, i0 + 24).map((time, k) => {
+    return H.time.slice(i0, i0 + 48).map((time, k) => {
       const i = i0 + k;
       return { time, code: H.weather_code[i], temp: H.temperature_2m[i], wind: H.wind_speed_10m[i], gust: H.wind_gusts_10m[i], dir: H.wind_direction_10m[i], wave: waves.get(time) ?? null };
     });
@@ -400,6 +400,46 @@ export default function Weather() {
   const today = days[0] ? vd(days[0]) : null;
   const day = all[Math.min(Math.max(offset + sel, 0), Math.max(all.length - 1, 0))];
   const dayV = day ? vd(day) : null;
+
+  const renderDay = (d: Day, i: number) => {
+    const v = vd(d);
+    const S = sky(t, d.code);
+    const active = i === sel;
+    return (
+      <button
+        key={d.date}
+        onClick={() => pick(i)}
+        aria-pressed={active}
+        className={`grid min-h-[64px] cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-3 text-left transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99] ${
+          active ? "border-orange-400 bg-white/15" : "border-white/10 bg-white/5"
+        }`}
+      >
+        <div className="flex min-w-0 items-center gap-3">
+          <S.I width={28} height={28} aria-hidden className="shrink-0 text-amber-200" />
+          <div className="min-w-0">
+            <div className="truncate font-semibold">
+              {i <= 2 ? dayLabel(t, i, d.date) : shortDay(t, d.date)}
+              {i === 3 && <span className="font-normal text-sky-200"> · {t.ui.in3}</span>}
+              {i === 7 && <span className="font-normal text-sky-200"> · {t.ui.in7}</span>}
+            </div>
+            <div className="flex flex-wrap items-center gap-x-3 text-sm text-sky-100">
+              <span>
+                {r(d.tmin)}° / {r(d.tmax)}°
+              </span>
+              <span className="inline-flex items-center gap-1">
+                <Arrow deg={d.dir} size={14} />
+                {wind(d.wind)} · {t.ui.gustsShort(P.windV(d.gust))}
+              </span>
+              {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
+            </div>
+          </div>
+        </div>
+        <span className="rounded-full px-3 py-1 text-sm font-semibold" style={{ background: LEVEL[v.level].bg, color: LEVEL[v.level].ink }}>
+          {v.title}
+        </span>
+      </button>
+    );
+  };
 
   const hours = useMemo(() => {
     if (!data || !day) return [];
@@ -595,46 +635,15 @@ export default function Weather() {
           <h2 className="text-2xl font-bold">{t.ui.forecast}</h2>
           <p className="text-sm text-sky-200">{t.ui.forecastHint}</p>
           <div className="mt-3 grid gap-2">
-            {days.map((d, i) => {
-              const v = vd(d);
-              const S = sky(t, d.code);
-              const active = i === sel;
-              return (
-                <button
-                  key={d.date}
-                  onClick={() => pick(i)}
-                  aria-pressed={active}
-                  className={`grid min-h-[64px] cursor-pointer grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-3 text-left transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99] ${
-                    active ? "border-orange-400 bg-white/15" : "border-white/10 bg-white/5"
-                  }`}
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <S.I width={28} height={28} aria-hidden className="shrink-0 text-amber-200" />
-                    <div className="min-w-0">
-                      <div className="truncate font-semibold">
-                        {i <= 2 ? dayLabel(t, i, d.date) : shortDay(t, d.date)}
-                        {i === 3 && <span className="font-normal text-sky-200"> · {t.ui.in3}</span>}
-                        {i === 7 && <span className="font-normal text-sky-200"> · {t.ui.in7}</span>}
-                      </div>
-                      <div className="flex flex-wrap items-center gap-x-3 text-sm text-sky-100">
-                        <span>
-                          {r(d.tmin)}° / {r(d.tmax)}°
-                        </span>
-                        <span className="inline-flex items-center gap-1">
-                          <Arrow deg={d.dir} size={14} />
-                          {wind(d.wind)} · {t.ui.gustsShort(P.windV(d.gust))}
-                        </span>
-                        {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
-                      </div>
-                    </div>
-                  </div>
-                  <span className="rounded-full px-3 py-1 text-sm font-semibold" style={{ background: LEVEL[v.level].bg, color: LEVEL[v.level].ink }}>
-                    {v.title}
-                  </span>
-                </button>
-              );
-            })}
+            {days.slice(0, 7).map(renderDay)}
           </div>
+          {days.length > 7 && (
+            <>
+              <h3 className="mt-6 text-lg font-bold">{t.ui.trendTitle}</h3>
+              <p className="text-sm text-sky-200">{t.ui.trendHint}</p>
+              <div className="mt-3 grid gap-2 opacity-90">{days.slice(7).map((d, k) => renderDay(d, k + 7))}</div>
+            </>
+          )}
         </section>
       )}
 

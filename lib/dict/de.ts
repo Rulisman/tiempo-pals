@@ -6,9 +6,9 @@ const de: Dict = {
   name: "Deutsch",
   meta: {
     photoAlt: "Luftaufnahme des Strandes von Pals und der Medes-Inseln mit der Mündung des Ter",
-    title: "Wetter am Strand von Pals: Wind, Wassertemperatur und Wellen",
+    title: "Wetter Strand Pals: stündlich, 7 und 16 Tage",
     description:
-      "Wetter am Strand von Pals (Costa Brava): Wind und Tramontana, Wassertemperatur, Wellen und 7-Tage-Vorhersage. Ist heute Strandtag?",
+      "Wetter am Strand von Pals (Costa Brava): stündliche Vorhersage, 7 und 16 Tage, Wind und Tramontana, Wasser, Wellen und Warnungen. Heute Strandtag?",
     aboutTitle: "Über MeteoPals: Daten, Strand-Urteil und Datenschutz",
     aboutDescription:
       "Was MeteoPals ist, woher die Wetterdaten für den Strand von Pals stammen, wie das Urteil „Strandtag“ berechnet wird und wie wir mit Ihrer Privatsphäre umgehen.",
@@ -77,8 +77,10 @@ const de: Dict = {
     flagNote: "Geschätzt aus den vorhergesagten Wellen und dem Wind. Das ist nicht die offizielle Flagge: Es gilt immer die, die die Rettungsschwimmer am Strand hissen.",
     error: "Die Daten konnten nicht aktualisiert werden. Prüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
     errorCached: "Es werden die zuletzt gespeicherten Daten angezeigt.",
-    forecast: "7-Tage-Vorhersage",
-    forecastHint: "Tippen Sie auf einen Tag, um den Wind Stunde für Stunde zu sehen.",
+    forecast: "16-Tage-Vorhersage",
+    forecastHint: "Die nächsten 7 Tage und der Trend bis Tag 16. Tippen Sie auf einen Tag, um den Wind Stunde für Stunde zu sehen.",
+    trendTitle: "Tag 8 bis 16: Trend",
+    trendHint: "Nach mehr als einer Woche ist die Vorhersage unsicher. Nehmen Sie sie als grobe Orientierung und schauen Sie näher am Tag noch einmal nach.",
     in3: "in 3 Tagen",
     in7: "in einer Woche",
     waterShort: (v) => `Wasser ${v}°`,

@@ -76,7 +76,7 @@ const es = {
     waterLink: "Ver los análisis oficiales (ACA)",
     nayadeLink: "Calificación en Náyade (Ministerio de Sanidad)",
   },
-  next24: { title: "Próximas 24 horas", hint: "Desliza para ver más horas." },
+  next24: { title: "Previsión por horas: próximas 48 h", hint: "Desliza para ver más horas." },
   wavePeriod: (s: string) => `periodo ${s} s`,
   swell: (h: string, s: string) => `Mar de fondo: ${h} m · ${s} s`,
 };
@@ -125,7 +125,7 @@ const ca: OfficialDict = {
     waterLink: "Veure les anàlisis oficials (ACA)",
     nayadeLink: "Qualificació a Náyade (Ministeri de Sanitat)",
   },
-  next24: { title: "Properes 24 hores", hint: "Llisca per veure més hores." },
+  next24: { title: "Previsió per hores: properes 48 h", hint: "Llisca per veure més hores." },
   wavePeriod: (s) => `període ${s} s`,
   swell: (h, s) => `Mar de fons: ${h} m · ${s} s`,
 };
@@ -172,7 +172,7 @@ const en: OfficialDict = {
     waterLink: "See the official tests (ACA)",
     nayadeLink: "Rating on Náyade (Spanish Ministry of Health)",
   },
-  next24: { title: "Next 24 hours", hint: "Swipe to see more hours." },
+  next24: { title: "Hourly forecast: next 48 hours", hint: "Swipe to see more hours." },
   wavePeriod: (s) => `period ${s} s`,
   swell: (h, s) => `Swell: ${h} m · ${s} s`,
 };
@@ -219,7 +219,7 @@ const fr: OfficialDict = {
     waterLink: "Voir les analyses officielles (ACA)",
     nayadeLink: "Classement sur Náyade (ministère espagnol de la Santé)",
   },
-  next24: { title: "Prochaines 24 heures", hint: "Faites glisser pour voir plus d'heures." },
+  next24: { title: "Prévisions heure par heure : 48 h", hint: "Faites glisser pour voir plus d'heures." },
   wavePeriod: (s) => `période ${s} s`,
   swell: (h, s) => `Houle : ${h} m · ${s} s`,
 };
@@ -266,7 +266,7 @@ const de: OfficialDict = {
     waterLink: "Offizielle Analysen ansehen (ACA)",
     nayadeLink: "Einstufung bei Náyade (spanisches Gesundheitsministerium)",
   },
-  next24: { title: "Nächste 24 Stunden", hint: "Wischen, um mehr Stunden zu sehen." },
+  next24: { title: "Stündliche Vorhersage: nächste 48 h", hint: "Wischen, um mehr Stunden zu sehen." },
   wavePeriod: (s) => `Periode ${s} s`,
   swell: (h, s) => `Dünung: ${h} m · ${s} s`,
 };
@@ -313,7 +313,7 @@ const nl: OfficialDict = {
     waterLink: "Bekijk de officiële metingen (ACA)",
     nayadeLink: "Beoordeling op Náyade (Spaans ministerie van Volksgezondheid)",
   },
-  next24: { title: "Komende 24 uur", hint: "Veeg om meer uren te zien." },
+  next24: { title: "Verwachting per uur: komende 48 uur", hint: "Veeg om meer uren te zien." },
   wavePeriod: (s) => `periode ${s} s`,
   swell: (h, s) => `Deining: ${h} m · ${s} s`,
 };

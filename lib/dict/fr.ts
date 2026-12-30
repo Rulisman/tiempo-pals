@@ -6,9 +6,9 @@ const fr: Dict = {
   name: "Français",
   meta: {
     photoAlt: "Vue aérienne de la plage de Pals et des îles Medes, avec l'embouchure du Ter",
-    title: "Météo plage de Pals : vent, température de l'eau et vagues",
+    title: "Météo plage de Pals : heure par heure et 15 jours",
     description:
-      "Météo de la plage de Pals (Costa Brava) : vent et tramontane, température de l'eau, vagues et prévisions à 7 jours. Journée plage aujourd'hui ?",
+      "Météo de la plage de Pals (Costa Brava) : prévisions heure par heure, à 7 jours et jusqu’à 16 jours, vent, tramontane, eau, vagues et alertes.",
     aboutTitle: "À propos de MeteoPals : données, verdict et confidentialité",
     aboutDescription:
       "Ce qu'est MeteoPals, d'où viennent les données météo de la plage de Pals, comment est calculé le verdict « journée plage » et comment nous respectons votre vie privée.",
@@ -77,8 +77,10 @@ const fr: Dict = {
     flagNote: "Estimé à partir des vagues et du vent prévus. Ce n'est pas le drapeau officiel : c'est celui hissé par les sauveteurs qui compte.",
     error: "Impossible de mettre à jour les données. Vérifiez votre connexion et réessayez.",
     errorCached: "Voici les dernières données enregistrées.",
-    forecast: "Prévisions à 7 jours",
-    forecastHint: "Touchez un jour pour voir le vent heure par heure.",
+    forecast: "Prévisions à 16 jours",
+    forecastHint: "Les 7 prochains jours, puis la tendance jusqu’à 16. Touchez un jour pour voir le vent heure par heure.",
+    trendTitle: "Du 8e au 16e jour : tendance",
+    trendHint: "Au-delà d’une semaine, la prévision est peu fiable. Prenez-la comme une indication et revérifiez-la à l’approche du jour.",
     in3: "dans 3 jours",
     in7: "dans une semaine",
     waterShort: (v) => `eau ${v}°`,

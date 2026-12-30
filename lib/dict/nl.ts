@@ -6,9 +6,9 @@ const nl: Dict = {
   name: "Nederlands",
   meta: {
     photoAlt: "Luchtfoto van het strand van Pals en de Medes-eilanden, met de monding van de Ter",
-    title: "Weer strand Pals: wind, zeewatertemperatuur en golven",
+    title: "Weer strand Pals: per uur, 7 en 16 dagen",
     description:
-      "Weer op het strand van Pals (Costa Brava): wind en tramontana, zeewatertemperatuur, golven en 7-daagse verwachting. Is het vandaag stranddag?",
+      "Weer op het strand van Pals (Costa Brava): verwachting per uur, 7 en 16 dagen, wind en tramontana, water, golven en waarschuwingen. Vandaag stranddag?",
     aboutTitle: "Over MeteoPals: gegevens, strandoordeel en privacy",
     aboutDescription:
       "Wat MeteoPals is, waar de weergegevens voor het strand van Pals vandaan komen, hoe het oordeel ‘stranddag’ wordt bepaald en hoe we met je privacy omgaan.",
@@ -77,8 +77,10 @@ const nl: Dict = {
     flagNote: "Ingeschat op basis van de verwachte golven en wind. Dit is niet de officiële vlag: de vlag die de strandwacht hijst, geldt altijd.",
     error: "De gegevens konden niet worden bijgewerkt. Controleer je verbinding en probeer het opnieuw.",
     errorCached: "Je ziet de laatst opgeslagen gegevens.",
-    forecast: "7-daagse verwachting",
-    forecastHint: "Tik op een dag om de wind per uur te zien.",
+    forecast: "16-daagse verwachting",
+    forecastHint: "De komende 7 dagen en de trend tot 16 dagen. Tik op een dag om de wind per uur te zien.",
+    trendTitle: "Dag 8 tot 16: trend",
+    trendHint: "Na meer dan een week is de verwachting onzeker. Zie het als een ruwe indicatie en kijk dichter bij de dag nog eens.",
     in3: "over 3 dagen",
     in7: "over een week",
     waterShort: (v) => `water ${v}°`,

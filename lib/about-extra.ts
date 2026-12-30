@@ -16,7 +16,7 @@ export const ABOUT_UPDATED = "2026-12-28";
 const es: Extra = {
   whatTitle: "Qué encontrarás en MeteoPals",
   what: {
-    home: "Veredicto del día para ir a la playa, viento, olas, agua, previsión a 7 días e histórico de 5 años.",
+    home: "Veredicto del día para ir a la playa, viento, olas, agua, previsión por horas y a 16 días e histórico de 5 años.",
     sea: "Temperatura del agua hoy, los próximos días y la media de cada mes.",
     kite: "Viento en nudos hora a hora, aviso de viento de tierra, zonas, temporada y normas.",
     guide: "Qué tiempo hace en Pals cada mes del año y cuál es la mejor época para ir.",
@@ -34,7 +34,7 @@ const es: Extra = {
 const ca: Extra = {
   whatTitle: "Què hi trobaràs, a MeteoPals",
   what: {
-    home: "Veredicte del dia per anar a la platja, vent, onades, aigua, previsió a 7 dies i històric de 5 anys.",
+    home: "Veredicte del dia per anar a la platja, vent, onades, aigua, previsió per hores i a 16 dies i històric de 5 anys.",
     sea: "Temperatura de l'aigua avui, els pròxims dies i la mitjana de cada mes.",
     kite: "Vent en nusos hora a hora, avís de vent de terra, zones, temporada i normes.",
     guide: "Quin temps fa a Pals cada mes de l'any i quina és la millor època per anar-hi.",
@@ -52,7 +52,7 @@ const ca: Extra = {
 const en: Extra = {
   whatTitle: "What you'll find on MeteoPals",
   what: {
-    home: "Today's beach verdict, wind, waves, water, 7-day forecast and 5 years of history.",
+    home: "Today's beach verdict, wind, waves, water, hourly and 16-day forecast and 5 years of history.",
     sea: "Sea temperature today, over the next few days and the average for each month.",
     kite: "Hourly wind in knots, offshore-wind warning, zones, season and rules.",
     guide: "What the weather is like in Pals in every month of the year, and the best time to go.",
@@ -70,7 +70,7 @@ const en: Extra = {
 const fr: Extra = {
   whatTitle: "Ce que vous trouverez sur MeteoPals",
   what: {
-    home: "Le verdict plage du jour, le vent, les vagues, l'eau, les prévisions à 7 jours et 5 ans d'historique.",
+    home: "Le verdict plage du jour, le vent, les vagues, l'eau, les prévisions heure par heure et à 16 jours et 5 ans d'historique.",
     sea: "La température de l'eau aujourd'hui, les prochains jours et la moyenne de chaque mois.",
     kite: "Le vent en nœuds heure par heure, l'alerte vent de terre, les zones, la saison et les règles.",
     guide: "La météo à Pals mois par mois, toute l'année, et la meilleure période pour y aller.",
@@ -88,7 +88,7 @@ const fr: Extra = {
 const de: Extra = {
   whatTitle: "Was Sie auf MeteoPals finden",
   what: {
-    home: "Das Strandurteil für heute, Wind, Wellen, Wasser, 7-Tage-Vorhersage und 5 Jahre Rückblick.",
+    home: "Das Strandurteil für heute, Wind, Wellen, Wasser, stündliche und 16-Tage-Vorhersage und 5 Jahre Rückblick.",
     sea: "Die Wassertemperatur heute, in den nächsten Tagen und im Mittel jedes Monats.",
     kite: "Wind in Knoten Stunde für Stunde, Warnung bei ablandigem Wind, Zonen, Saison und Regeln.",
     guide: "Wie das Wetter in Pals in jedem Monat des Jahres ist und wann die beste Reisezeit ist.",
@@ -106,7 +106,7 @@ const de: Extra = {
 const nl: Extra = {
   whatTitle: "Wat je vindt op MeteoPals",
   what: {
-    home: "Het strandoordeel van vandaag, wind, golven, water, verwachting voor 7 dagen en 5 jaar historie.",
+    home: "Het strandoordeel van vandaag, wind, golven, water, verwachting per uur en voor 16 dagen en 5 jaar historie.",
     sea: "De watertemperatuur vandaag, de komende dagen en het gemiddelde per maand.",
     kite: "Wind in knopen per uur, waarschuwing bij aflandige wind, zones, seizoen en regels.",
     guide: "Hoe het weer in Pals is in elke maand van het jaar, en wanneer je het best kunt gaan.",

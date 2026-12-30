@@ -5,9 +5,9 @@ const es = {
   name: "Español",
   meta: {
     photoAlt: "La playa de Pals y las Illes Medes vistas desde el aire, con la desembocadura del Ter",
-    title: "Tiempo en la playa de Pals: viento, agua y olas hoy",
+    title: "Tiempo en la playa de Pals: hoy, por horas y 16 días",
     description:
-      "Tiempo en la Platja de Pals (Costa Brava): viento y tramontana, temperatura del agua, olas, avisos y previsión a 7 días. ¿Hoy es día de playa?",
+      "Tiempo en la Platja de Pals (Costa Brava): previsión por horas, a 7 y a 16 días, viento y tramontana, agua, olas y avisos. ¿Hoy es día de playa?",
     aboutTitle: "Acerca de MeteoPals: datos, veredicto y privacidad",
     aboutDescription:
       "Qué es MeteoPals, de dónde salen los datos del tiempo de la playa de Pals, cómo se calcula el veredicto «día de playa» y cómo tratamos tu privacidad.",
@@ -76,8 +76,10 @@ const es = {
     flagNote: "Calculada con las olas y el viento previstos. No es la bandera oficial: manda la que pongan los socorristas en la playa.",
     error: "No he podido actualizar los datos. Revisa tu conexión y vuelve a intentarlo.",
     errorCached: "Te muestro los últimos datos guardados.",
-    forecast: "Previsión a 7 días",
-    forecastHint: "Toca un día para ver el viento hora a hora.",
+    forecast: "Previsión a 16 días",
+    forecastHint: "Los próximos 7 días, y la tendencia hasta 16. Toca un día para ver el viento hora a hora.",
+    trendTitle: "Del día 8 al 16: tendencia",
+    trendHint: "Más allá de una semana la previsión es poco fiable. Tómala como orientación y vuelve a mirarla más cerca del día.",
     in3: "en 3 días",
     in7: "en una semana",
     waterShort: (v: string) => `agua ${v}°`,

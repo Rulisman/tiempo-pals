@@ -11,9 +11,9 @@ const ca: Dict = {
   name: "Català",
   meta: {
     photoAlt: "La platja de Pals i les Illes Medes vistes des de l'aire, amb la desembocadura del Ter",
-    title: "El temps a la platja de Pals: vent, aigua i onades avui",
+    title: "El temps a la platja de Pals: per hores, 7 i 16 dies",
     description:
-      "El temps a la Platja de Pals (Costa Brava): vent i tramuntana, temperatura de l'aigua, onades, avisos i previsió a 7 dies. Avui és dia de platja?",
+      "El temps a la Platja de Pals (Costa Brava): previsió per hores, a 7 i a 16 dies, vent i tramuntana, aigua, onades i avisos. Avui és dia de platja?",
     aboutTitle: "Sobre MeteoPals: dades, veredicte i privacitat",
     aboutDescription:
       "Què és MeteoPals, d'on surten les dades del temps de la platja de Pals, com es calcula el veredicte «dia de platja» i com tractem la teva privacitat.",
@@ -82,8 +82,10 @@ const ca: Dict = {
     flagNote: "Calculada amb les onades i el vent previstos. No és la bandera oficial: mana la que posin els socorristes a la platja.",
     error: "No he pogut actualitzar les dades. Revisa la connexió i torna-ho a provar.",
     errorCached: "Et mostro les últimes dades desades.",
-    forecast: "Previsió a 7 dies",
-    forecastHint: "Toca un dia per veure el vent hora a hora.",
+    forecast: "Previsió a 16 dies",
+    forecastHint: "Els propers 7 dies, i la tendència fins a 16. Toca un dia per veure el vent hora a hora.",
+    trendTitle: "Del dia 8 al 16: tendència",
+    trendHint: "Més enllà d'una setmana la previsió és poc fiable. Pren-la com a orientació i torna-la a mirar més a prop del dia.",
     in3: "d'aquí a 3 dies",
     in7: "d'aquí a una setmana",
     waterShort: (v) => `aigua ${v}°`,

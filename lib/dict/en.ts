@@ -6,9 +6,9 @@ const en: Dict = {
   name: "English",
   meta: {
     photoAlt: "Aerial view of Pals beach and the Medes Islands, with the mouth of the river Ter",
-    title: "Pals Beach Weather: Wind, Sea Temperature and Waves",
+    title: "Pals Beach Weather: Hourly, 7 and 16-Day Forecast",
     description:
-      "Live weather for Pals beach (Costa Brava): wind and tramontana, sea temperature, waves and 7-day forecast. Is today a beach day?",
+      "Pals beach weather (Costa Brava): hourly, 7-day and 16-day forecast, wind and tramontana, sea temperature, waves and warnings. Is today a beach day?",
     aboutTitle: "About MeteoPals: data, beach verdict and privacy",
     aboutDescription:
       "What MeteoPals is, where the Pals beach weather data comes from, how the “beach day” verdict is worked out and how we handle your privacy.",
@@ -77,8 +77,10 @@ const en: Dict = {
     flagNote: "Estimated from the forecast waves and wind. It is not the official flag: the one the lifeguards raise on the beach always applies.",
     error: "I couldn't update the data. Check your connection and try again.",
     errorCached: "Showing the last saved data.",
-    forecast: "7-day forecast",
-    forecastHint: "Tap a day to see the wind hour by hour.",
+    forecast: "16-day forecast",
+    forecastHint: "The next 7 days, plus the trend up to 16. Tap a day to see the wind hour by hour.",
+    trendTitle: "Days 8 to 16: trend",
+    trendHint: "Beyond a week the forecast is unreliable. Take it as a rough guide and check again closer to the day.",
     in3: "in 3 days",
     in7: "in a week",
     waterShort: (v) => `sea ${v}°`,
