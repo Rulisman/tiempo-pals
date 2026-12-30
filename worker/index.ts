@@ -29,6 +29,15 @@ const MARINE_QUERY =
 const ARCHIVE_DAILY =
   "precipitation_sum,temperature_2m_max,temperature_2m_min,wind_speed_10m_max,wind_gusts_10m_max,wind_direction_10m_dominant";
 
+/* security.txt (RFC 9116): a quién avisar de un fallo de seguridad. Renovar «Expires» cada año. */
+const SECURITY_TXT = [
+  "Contact: mailto:raulblazquez74@gmail.com",
+  "Expires: 2027-12-30T00:00:00.000Z",
+  "Preferred-Languages: es, ca, en",
+  "Canonical: https://meteopals.com/.well-known/security.txt",
+  "",
+].join("\n");
+
 /* Mismo orden que MODELS en lib/models.ts */
 const MODEL_KEYS = "icon_seamless,meteofrance_seamless,ecmwf_ifs025,ecmwf_aifs025_single,gfs_seamless";
 
@@ -246,6 +255,10 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
     if (url.pathname.startsWith("/api/tiempo/")) return tiempo(request, env, ctx);
+    if (url.pathname === "/.well-known/security.txt" || url.pathname === "/security.txt")
+      return new Response(SECURITY_TXT, {
+        headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "public, max-age=86400" },
+      });
     if (url.pathname === "/" || url.pathname === "/index.html") {
       const to = new URL(`/${pickLang(request)}${url.search}`, url);
       return new Response(null, {
