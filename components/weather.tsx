@@ -1,5 +1,6 @@
 "use client";
 
+import { RADAR } from "@/lib/radar";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   ArrowUp,
@@ -581,7 +582,7 @@ export default function Weather() {
                 <Stat I={Waves} label={t.ui.waves} value={waveNow == null ? "–" : `${num(waveNow)} m`} sub={wavePer != null ? `${t.ui.heightNow} · ${O.wavePeriod(num(wavePer, 0))}` : t.ui.heightNow} />
                 <Stat I={Sun} label={t.ui.uv} value={r(uvToday)} sub={uvToday == null ? undefined : t.ui.uvLevels[uvLevel(uvToday)]} />
                 <Stat I={Sunrise} label={t.ui.sun} value={days[0]?.sunrise ?? "–"} sub={days[0]?.sunset ? t.ui.sunset(days[0].sunset) : undefined} />
-                <Stat I={Umbrella} label={t.ui.rainToday} value={days[0] ? `${r(days[0].rain)}%` : "–"} sub={t.ui.rainChance} />
+                <Stat I={Umbrella} label={t.ui.rainToday} value={days[0] ? `${r(days[0].rain)}%` : "–"} sub={`${RADAR[P.lang].nav} ›`} href={`/${P.lang}/radar`} />
               </div>
             </div>
           )}

@@ -8,5 +8,6 @@ export const LASTMOD = {
   "/sea-temperature": "2026-12-28",
   "/about": "2026-12-30",
   "/kitesurf-windsurf": "2026-12-29",
+  "/radar": "2026-12-31",
   travel: "2026-12-28",
 } as const;

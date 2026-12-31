@@ -1,5 +1,6 @@
 import { LANGS, type Lang } from "@/lib/i18n";
 import { NAUTIC } from "@/lib/nautic";
+import { RADAR } from "@/lib/radar";
 import { DICTS } from "@/lib/dict";
 import { Logo } from "./header";
 
@@ -40,6 +41,9 @@ export default function Footer({ lang, path = "", only }: { lang: Lang; path?: s
         <span className="flex flex-wrap justify-end gap-x-4 gap-y-1">
           <a href={`/${lang}/sea-temperature`} className={link}>
             {t.sea.nav}
+          </a>
+          <a href={`/${lang}/radar`} className={link}>
+            {RADAR[lang].nav}
           </a>
           <a href={`/${lang}/kitesurf-windsurf`} className={link}>
             {NAUTIC[lang].nav}

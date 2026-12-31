@@ -1,8 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { Check, ChevronDown, Droplets, Globe, Home, Info, Menu, Wind, X } from "lucide-react";
+import { Check, ChevronDown, CloudRain, Droplets, Globe, Home, Info, Menu, Wind, X } from "lucide-react";
 import { NAUTIC } from "@/lib/nautic";
+import { RADAR } from "@/lib/radar";
 import { LANGS, LANG_COOKIE, type Lang } from "@/lib/i18n";
 import { DICTS } from "@/lib/dict";
 import { WIND_UNITS } from "@/lib/units";
@@ -137,6 +138,7 @@ export default function Header({ path = "", only }: { path?: string; only?: read
                 {[
                   { href: `/${lang}`, I: Home, label: t.nav.home, here: path === "" },
                   { href: `/${lang}/sea-temperature`, I: Droplets, label: t.sea.nav, here: path === "/sea-temperature" },
+                  { href: `/${lang}/radar`, I: CloudRain, label: RADAR[lang].nav, here: path === "/radar" },
                   { href: `/${lang}/kitesurf-windsurf`, I: Wind, label: NAUTIC[lang].nav, here: path === "/kitesurf-windsurf" },
                   { href: `/${lang}/about`, I: Info, label: t.nav.about, here: path === "/about" },
                 ].map(({ href, I, label, here }) => (
