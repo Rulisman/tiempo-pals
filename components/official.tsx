@@ -81,40 +81,62 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
   const dec = (x: number) => x.toLocaleString(t.locale, { maximumFractionDigits: 1 });
   /* En la página de kite todo va en nudos */
   const spd = (kmh: number) => (context === "kite" ? `${Math.round(kmh / 1.852)} kn` : wind(kmh));
+  /* Todos los avisos en una sola tarjeta: el más próximo completo y los siguientes plegados */
+  const list = [...ws].sort((x, y) => x.onset.localeCompare(y.onset));
+  const top = Math.max(...list.map((w) => w.level));
+  const anyCoast = list.some((w) => w.zone !== "land");
+  const anyLand = list.some((w) => w.zone === "land");
+  const head = (w: Warning) => `${O.levels[w.level] ?? O.levels[2]} · ${O.kinds[w.kind] ?? w.kind} · ${O.zone}`;
+  const when = (w: Warning) => O.when(fmt.format(new Date(w.onset)), fmt.format(new Date(w.expires)));
+  const body = (w: Warning) => {
+    const L = local.calc(w);
+    /* «Tranquilo en Pals»: sin rachas fuertes en la playa durante el aviso */
+    const calm = L != null && L.gust < 40;
+    return (
+      <>
+        <p className="mt-1.5 text-[15px] leading-snug">
+          {O.detail && <span className="text-sky-200">{O.detail} </span>}
+          {w.es}
+        </p>
+        {!local.loaded && <div className="mt-2 h-[72px] animate-pulse rounded-2xl bg-white/10" aria-hidden />}
+        {L && (
+          <p className="mt-2 rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
+            {O.local(spd(L.wind), spd(L.gust), L.wave != null ? dec(L.wave) : null)}
+            {w.zone !== "land" && calm && <span className="mt-1 block font-normal text-sky-100">{context === "kite" ? O.calmKite : O.calmBeach}</span>}
+          </p>
+        )}
+      </>
+    );
+  };
+  const [first, ...rest] = list;
   return (
-    <div className="mt-4 grid gap-2" role="alert">
-      {ws.map((w) => {
-        const L = local.calc(w);
-        const coast = w.zone !== "land";
-        /* «Tranquilo en Pals»: sin rachas fuertes en la playa durante el aviso */
-        const calm = L != null && L.gust < 40;
-        return (
-          <div key={`${w.kind}${w.zone}${w.onset}`} className="rounded-3xl border-l-8 bg-[#0a2a4f]/75 p-4 backdrop-blur-md" style={{ borderColor: WARN_COLORS[w.level] ?? WARN_COLORS[2] }}>
-            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-100">
-              <AlertTriangle width={16} height={16} aria-hidden style={{ color: WARN_COLORS[w.level] }} /> {O.title}
-            </div>
-            <div className="mt-1 text-lg font-bold">
-              {O.levels[w.level] ?? O.levels[2]} · {O.kinds[w.kind] ?? w.kind} · {O.zone}
-            </div>
-            <div className="text-sm text-sky-100">{O.when(fmt.format(new Date(w.onset)), fmt.format(new Date(w.expires)))}</div>
-            <p className="mt-1.5 text-[15px] leading-snug">
-              {O.detail && <span className="text-sky-200">{O.detail} </span>}
-              {w.es}
-            </p>
-            <p className="mt-1.5 text-sm leading-snug text-sky-100">{coast ? O.zoneCoast : O.zoneLand}</p>
-            {!local.loaded && <div className="mt-2 h-[72px] animate-pulse rounded-2xl bg-white/10" aria-hidden />}
-            {L && (
-              <p className="mt-2 min-h-[72px] rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
-                {O.local(spd(L.wind), spd(L.gust), L.wave != null ? dec(L.wave) : null)}
-                {coast && calm && <span className="mt-1 block font-normal text-sky-100">{context === "kite" ? O.calmKite : O.calmBeach}</span>}
-              </p>
-            )}
-            <a href={w.web || LINKS.aemet} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-xs text-sky-200 underline-offset-2 hover:text-white hover:underline">
-              {O.source} <ExternalLink width={12} height={12} aria-hidden />
-            </a>
-          </div>
-        );
-      })}
+    <div className="mt-4 rounded-3xl border-l-8 bg-[#0a2a4f]/75 p-4 backdrop-blur-md" style={{ borderColor: WARN_COLORS[top] ?? WARN_COLORS[2] }} role="alert">
+      <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-100">
+        <AlertTriangle width={16} height={16} aria-hidden style={{ color: WARN_COLORS[top] }} /> {O.title}
+        {list.length > 1 && <span className="rounded-full bg-white/15 px-2 py-0.5 normal-case tracking-normal">{list.length}</span>}
+      </div>
+      <div className="mt-1 text-lg font-bold">{head(first)}</div>
+      <div className="text-sm text-sky-100">{when(first)}</div>
+      {body(first)}
+      {rest.map((w) => (
+        <details key={`${w.kind}${w.zone}${w.onset}`} className="group mt-3 border-t border-white/10 pt-2">
+          <summary className="flex min-h-11 cursor-pointer list-none items-center gap-2">
+            <span aria-hidden className="inline-block h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: WARN_COLORS[w.level] ?? WARN_COLORS[2] }} />
+            <span className="min-w-0 flex-1">
+              <span className="block font-semibold leading-snug">{head(w)}</span>
+              <span className="block text-sm text-sky-100">{when(w)}</span>
+            </span>
+            <span aria-hidden className="text-xl text-sky-300 transition group-open:rotate-45">+</span>
+          </summary>
+          {body(w)}
+        </details>
+      ))}
+      <p className="mt-3 text-sm leading-snug text-sky-100">
+        {anyCoast && O.zoneCoast} {anyLand && O.zoneLand}
+      </p>
+      <a href={first.web || LINKS.aemet} target="_blank" rel="noopener" className="mt-1.5 inline-flex min-h-9 items-center gap-1 text-xs text-sky-200 underline-offset-2 hover:text-white hover:underline">
+        {O.source} <ExternalLink width={12} height={12} aria-hidden />
+      </a>
     </div>
   );
 }
