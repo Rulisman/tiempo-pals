@@ -42,7 +42,7 @@ function bestWindow(hours: Hour[]) {
 }
 
 export default function NauticLive() {
-  const { lang, t, num } = usePrefs();
+  const { lang, t, num, windV, uLabel } = usePrefs();
   const N = NAUTIC[lang].live;
   const [hours, setHours] = useState<Hour[] | null>(null);
   const [err, setErr] = useState(false);
@@ -80,7 +80,8 @@ export default function NauticLive() {
   const dayHours = (d: string) => hours.filter((h) => h.time.startsWith(d));
   const fmtDay = new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric" });
   const fmtLong = new Intl.DateTimeFormat(t.locale, { weekday: "long", day: "numeric", month: "long" });
-  const k = (v: number) => num(v, 0);
+  /* Los cálculos van en nudos; se muestran en la unidad elegida en el menú */
+  const k = (kn: number) => windV(kn * KMH_PER_KN);
   const windName = (deg: number) => t.winds[Math.round((((deg % 360) + 360) % 360) / 45) % 8];
 
   const nowIso = `${ymd(new Date())}T${String(new Date().getHours()).padStart(2, "0")}:00`;
@@ -102,7 +103,7 @@ export default function NauticLive() {
           <div className="flex items-end gap-2">
             <span className="text-5xl font-extrabold leading-none">{k(now.kn)}</span>
             <span className="pb-1 text-sm text-sky-100">
-              kn · {N.gust} {k(now.gust)}
+              {uLabel} · {N.gust} {k(now.gust)}
             </span>
           </div>
           <div className="flex items-center gap-2">
@@ -161,7 +162,7 @@ export default function NauticLive() {
             <Arrow dir={h.dir} color={VERDICT_COLORS[h.v]} />
             <span className="min-w-0 leading-tight">
               <b className="tabular-nums">{k(h.kn)}</b>
-              <span className="text-sky-200"> / {k(h.gust)} kn</span>
+              <span className="text-sky-200"> / {k(h.gust)} {uLabel}</span>
               <span className="block truncate text-xs text-sky-200">
                 {windName(h.dir).n}
                 {h.wave != null ? ` · ${N.waves} ${num(h.wave)} m` : ""}

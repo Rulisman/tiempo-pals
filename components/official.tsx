@@ -80,7 +80,7 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
   const fmt = new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
   const dec = (x: number) => x.toLocaleString(t.locale, { maximumFractionDigits: 1 });
   /* En la página de kite todo va en nudos */
-  const spd = (kmh: number) => (context === "kite" ? `${Math.round(kmh / 1.852)} kn` : wind(kmh));
+  const spd = (kmh: number) => wind(kmh);
   /* Todos los avisos en una sola tarjeta: el más próximo completo y los siguientes plegados */
   const list = [...ws].sort((x, y) => x.onset.localeCompare(y.onset));
   const top = Math.max(...list.map((w) => w.level));

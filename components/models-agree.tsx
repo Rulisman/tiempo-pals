@@ -14,7 +14,9 @@ const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 
 /* Indicador «¿coinciden los modelos?»: un día por fila, un punto por modelo */
 export default function ModelsAgree() {
-  const { lang, t } = usePrefs();
+  const { lang, t, windV, uLabel } = usePrefs();
+  /* Los modelos llegan en nudos; se muestran en la unidad elegida en el menú */
+  const u = (kn: number) => windV(kn * 1.852);
   const T = MODELS_T[lang];
   const [days, setDays] = useState<Day[] | null | false>(null);
 
@@ -83,14 +85,14 @@ export default function ModelsAgree() {
                 <div className="relative mt-0.5 h-4 text-[11px] text-sky-200" aria-hidden>
                   <span className="absolute left-0">0</span>
                   <span className="absolute -translate-x-1/2" style={{ left: pos(RIDE_KN) }}>
-                    {RIDE_KN}
+                    {u(RIDE_KN)}
                   </span>
                   <span className="absolute right-0">
-                    {MAX_KN}+ {T.scale}
+                    {u(MAX_KN)}+ {uLabel}
                   </span>
                 </div>
                 <p className="sr-only">
-                  {d.models.map((m) => `${m.model.name}: ${Math.round(m.max)} ${T.scale}, ${T.cats[m.cat]}`).join("; ")}
+                  {d.models.map((m) => `${m.model.name}: ${u(m.max)} ${uLabel}, ${T.cats[m.cat]}`).join("; ")}
                 </p>
               </li>
             ))}
