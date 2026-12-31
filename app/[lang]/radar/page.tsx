@@ -13,7 +13,7 @@ import RadarMap from "@/components/radar-map";
 type Props = { params: Promise<{ lang: string }> };
 const PATH = RADAR_PATH;
 /* Colores aproximados de la escala de RainViewer, de débil a muy fuerte */
-const LEVEL_COLORS = ["#7fd4f5", "#1f8fe0", "#f5d90a", "#e83d24"];
+const LEVEL_COLORS = ["#cbbd94", "#38a3e8", "#0b55b5", "#f0a020"];
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const lang = (await params).lang as Lang;

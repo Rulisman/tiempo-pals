@@ -43,7 +43,7 @@ const es: T = {
   sourcesIntro: "Todas las fuentes que usa MeteoPals, con su enlace:",
   names: {
     openmeteo: "Open-Meteo: previsión, mar, olas e histórico (CC BY 4.0)",
-    radar: "RainViewer: radar de lluvia (mapa: © OpenStreetMap y CARTO)",
+    radar: "RainViewer: radar de lluvia (mapa: © OpenStreetMap)",
     models: "Modelos comparados en la página de kite: ICON (DWD), AROME/ARPEGE (Météo-France), IFS y AIFS (ECMWF) y GFS (NOAA), a través de Open-Meteo",
     aemet: "AEMET: avisos meteorológicos",
     meteoalarm: "Meteoalarm: avisos de AEMET en formato abierto",
@@ -73,7 +73,7 @@ const ca: T = {
   sourcesIntro: "Totes les fonts que fa servir MeteoPals, amb el seu enllaç:",
   names: {
     openmeteo: "Open-Meteo: previsió, mar, onades i històric (CC BY 4.0)",
-    radar: "RainViewer: radar de pluja (mapa: © OpenStreetMap i CARTO)",
+    radar: "RainViewer: radar de pluja (mapa: © OpenStreetMap)",
     models: "Models comparats a la pàgina de kite: ICON (DWD), AROME/ARPEGE (Météo-France), IFS i AIFS (ECMWF) i GFS (NOAA), a través d'Open-Meteo",
     aemet: "AEMET: avisos meteorològics",
     meteoalarm: "Meteoalarm: avisos de l'AEMET en format obert",
@@ -103,7 +103,7 @@ const en: T = {
   sourcesIntro: "Every source MeteoPals uses, with its link:",
   names: {
     openmeteo: "Open-Meteo: forecast, sea, waves and history (CC BY 4.0)",
-    radar: "RainViewer: rain radar (map: © OpenStreetMap and CARTO)",
+    radar: "RainViewer: rain radar (map: © OpenStreetMap)",
     models: "Models compared on the kite page: ICON (DWD), AROME/ARPEGE (Météo-France), IFS and AIFS (ECMWF) and GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (Spanish Met Office): weather warnings",
     meteoalarm: "Meteoalarm: AEMET warnings in an open format",
@@ -133,7 +133,7 @@ const fr: T = {
   sourcesIntro: "Toutes les sources utilisées par MeteoPals, avec leur lien :",
   names: {
     openmeteo: "Open-Meteo : prévisions, mer, vagues et historique (CC BY 4.0)",
-    radar: "RainViewer : radar de pluie (carte : © OpenStreetMap et CARTO)",
+    radar: "RainViewer : radar de pluie (carte : © OpenStreetMap)",
     models: "Modèles comparés sur la page kite : ICON (DWD), AROME/ARPEGE (Météo-France), IFS et AIFS (ECMWF) et GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (météo espagnole) : vigilances météo",
     meteoalarm: "Meteoalarm : vigilances de l'AEMET en format ouvert",
@@ -163,7 +163,7 @@ const de: T = {
   sourcesIntro: "Alle Quellen, die MeteoPals nutzt, mit Link:",
   names: {
     openmeteo: "Open-Meteo: Vorhersage, Meer, Wellen und Archiv (CC BY 4.0)",
-    radar: "RainViewer: Regenradar (Karte: © OpenStreetMap und CARTO)",
+    radar: "RainViewer: Regenradar (Karte: © OpenStreetMap)",
     models: "Auf der Kite-Seite verglichene Modelle: ICON (DWD), AROME/ARPEGE (Météo-France), IFS und AIFS (ECMWF) und GFS (NOAA), über Open-Meteo",
     aemet: "AEMET (spanischer Wetterdienst): Wetterwarnungen",
     meteoalarm: "Meteoalarm: AEMET-Warnungen in offenem Format",
@@ -193,7 +193,7 @@ const nl: T = {
   sourcesIntro: "Alle bronnen die MeteoPals gebruikt, met link:",
   names: {
     openmeteo: "Open-Meteo: verwachting, zee, golven en archief (CC BY 4.0)",
-    radar: "RainViewer: buienradar (kaart: © OpenStreetMap en CARTO)",
+    radar: "RainViewer: buienradar (kaart: © OpenStreetMap)",
     models: "Op de kitepagina vergeleken modellen: ICON (DWD), AROME/ARPEGE (Météo-France), IFS en AIFS (ECMWF) en GFS (NOAA), via Open-Meteo",
     aemet: "AEMET (Spaanse weerdienst): weerwaarschuwingen",
     meteoalarm: "Meteoalarm: AEMET-waarschuwingen in open formaat",

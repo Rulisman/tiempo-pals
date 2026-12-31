@@ -7,7 +7,7 @@ import "leaflet/dist/leaflet.css";
 import { usePrefs } from "./prefs";
 import { RADAR } from "@/lib/radar";
 
-/* Radar de lluvia de RainViewer sobre un mapa oscuro de CARTO, centrado en Pals */
+/* Radar de lluvia de RainViewer sobre el mapa de OpenStreetMap (oscurecido con CSS), centrado en Pals */
 const PALS: [number, number] = [41.97, 3.205];
 const API = "https://api.rainviewer.com/public/weather-maps.json";
 /* La API gratuita solo sirve hasta el zoom 7: por encima se amplía la imagen */
@@ -38,10 +38,10 @@ export default function RadarMap() {
         const past: Frame[] = data?.radar?.past ?? [];
         if (!alive || !box.current || !past.length) throw new Error("sin imágenes");
         const m = L.map(box.current, { center: PALS, zoom: 8, minZoom: 5, maxZoom: 10, zoomControl: true, attributionControl: true });
-        L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
-          subdomains: "abcd",
+        L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 10,
-          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>',
+          className: "radar-base",
+          attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>',
         }).addTo(m);
         layers.current = past.map((f, i) =>
           L.tileLayer(`${data.host}${f.path}/256/{z}/{x}/{y}/2/1_1.png`, {

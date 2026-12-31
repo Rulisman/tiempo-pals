@@ -59,7 +59,7 @@ export const RADAR: Record<Lang, T> = {
       { q: "¿Cada cuánto se actualiza el radar?", a: "Cada 10 minutos. El mapa muestra las imágenes de las últimas 2 horas y se puede reproducir como una animación." },
       { q: "¿Por qué llueve y el radar no lo muestra?", a: "Una llovizna muy débil o la lluvia muy cerca del suelo pueden quedar por debajo de lo que detecta el radar. También puede haber unos minutos de retraso entre la lluvia y la imagen." },
     ],
-    source: "Datos de radar de RainViewer. Mapa: © OpenStreetMap y CARTO.",
+    source: "Datos de radar de RainViewer. Mapa: © OpenStreetMap.",
   },
   ca: {
     nav: "Radar de pluja",
@@ -91,7 +91,7 @@ export const RADAR: Record<Lang, T> = {
       { q: "Cada quan s'actualitza el radar?", a: "Cada 10 minuts. El mapa mostra les imatges de les últimes 2 hores i es pot reproduir com una animació." },
       { q: "Per què plou i el radar no ho mostra?", a: "Un plugim molt feble o la pluja molt a prop del terra poden quedar per sota del que detecta el radar. També hi pot haver uns minuts de retard entre la pluja i la imatge." },
     ],
-    source: "Dades de radar de RainViewer. Mapa: © OpenStreetMap i CARTO.",
+    source: "Dades de radar de RainViewer. Mapa: © OpenStreetMap.",
   },
   en: {
     nav: "Rain radar",
@@ -123,7 +123,7 @@ export const RADAR: Record<Lang, T> = {
       { q: "How often is the radar updated?", a: "Every 10 minutes. The map shows the images from the last 2 hours and can be played as an animation." },
       { q: "Why is it raining but the radar shows nothing?", a: "Very light drizzle, or rain very close to the ground, can fall below what the radar detects. There can also be a few minutes' delay between the rain and the image." },
     ],
-    source: "Radar data by RainViewer. Map: © OpenStreetMap and CARTO.",
+    source: "Radar data by RainViewer. Map: © OpenStreetMap.",
   },
   fr: {
     nav: "Radar de pluie",
@@ -155,7 +155,7 @@ export const RADAR: Record<Lang, T> = {
       { q: "À quelle fréquence le radar est-il mis à jour ?", a: "Toutes les 10 minutes. La carte montre les images des 2 dernières heures et peut être lue comme une animation." },
       { q: "Pourquoi pleut-il alors que le radar ne montre rien ?", a: "Une bruine très faible, ou une pluie très près du sol, peut passer sous le seuil de détection du radar. Il peut aussi y avoir quelques minutes de décalage entre la pluie et l’image." },
     ],
-    source: "Données radar de RainViewer. Carte : © OpenStreetMap et CARTO.",
+    source: "Données radar de RainViewer. Carte : © OpenStreetMap.",
   },
   de: {
     nav: "Regenradar",
@@ -187,7 +187,7 @@ export const RADAR: Record<Lang, T> = {
       { q: "Wie oft wird das Radar aktualisiert?", a: "Alle 10 Minuten. Die Karte zeigt die Bilder der letzten 2 Stunden und lässt sich als Animation abspielen." },
       { q: "Warum regnet es, aber das Radar zeigt nichts?", a: "Sehr leichter Nieselregen oder Regen sehr nah am Boden kann unter der Erfassungsgrenze des Radars liegen. Außerdem kann es einige Minuten dauern, bis der Regen im Bild erscheint." },
     ],
-    source: "Radardaten von RainViewer. Karte: © OpenStreetMap und CARTO.",
+    source: "Radardaten von RainViewer. Karte: © OpenStreetMap.",
   },
   nl: {
     nav: "Buienradar",
@@ -219,6 +219,6 @@ export const RADAR: Record<Lang, T> = {
       { q: "Hoe vaak wordt de radar bijgewerkt?", a: "Elke 10 minuten. De kaart toont de afbeeldingen van de afgelopen 2 uur en kun je als animatie afspelen." },
       { q: "Waarom regent het terwijl de radar niets laat zien?", a: "Heel lichte motregen of regen vlak boven de grond kan onder de detectiegrens van de radar blijven. Ook kan het een paar minuten duren voordat de regen op de afbeelding verschijnt." },
     ],
-    source: "Radargegevens van RainViewer. Kaart: © OpenStreetMap en CARTO.",
+    source: "Radargegevens van RainViewer. Kaart: © OpenStreetMap.",
   },
 };
