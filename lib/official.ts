@@ -48,6 +48,7 @@ const es = {
     local: (w: string, g: string, h: string | null) => `En la playa de Pals en esas horas se prevé viento de hasta ${w}, con rachas de ${g}${h ? ` y olas de hasta ${h} m` : ""}.`,
     calmBeach: "En la orilla de Pals no se espera viento fuerte, pero puede llegar oleaje. Respeta la bandera.",
     calmKite: "Mar adentro puede soplar mucho más fuerte que en la orilla. No te alejes de la costa.",
+    foldedGust: (g: string) => `En Pals: rachas de hasta ${g}`,
     verdict: (lvl: string, kind: string) => `${lvl} de AEMET por ${kind}`,
   },
   flag: {
@@ -97,6 +98,7 @@ const ca: OfficialDict = {
     local: (w, g, h) => `A la platja de Pals, en aquestes hores, es preveu vent de fins a ${w}, amb ràfegues de ${g}${h ? ` i onades de fins a ${h} m` : ""}.`,
     calmBeach: "A la vora de Pals no s'espera vent fort, però hi pot arribar onatge. Respecta la bandera.",
     calmKite: "Mar endins pot bufar molt més fort que a la vora. No t'allunyis de la costa.",
+    foldedGust: (g: string) => `A Pals: ràfegues de fins a ${g}`,
     verdict: (lvl, kind) => `${lvl} de l'AEMET per ${kind}`,
   },
   flag: {
@@ -144,6 +146,7 @@ const en: OfficialDict = {
     local: (w, g, h) => `At Pals beach during those hours: wind up to ${w}, gusts of ${g}${h ? ` and waves up to ${h} m` : ""}.`,
     calmBeach: "No strong wind is expected on the shore at Pals, but swell can reach the beach. Follow the flag.",
     calmKite: "Offshore the wind can be much stronger than on the shore. Stay close to the coast.",
+    foldedGust: (g: string) => `In Pals: gusts up to ${g}`,
     verdict: (lvl, kind) => `AEMET ${lvl.toLowerCase()} for ${kind}`,
   },
   flag: {
@@ -191,6 +194,7 @@ const fr: OfficialDict = {
     local: (w, g, h) => `Sur la plage de Pals pendant ces heures : vent jusqu'à ${w}, rafales à ${g}${h ? ` et vagues jusqu'à ${h} m` : ""}.`,
     calmBeach: "Pas de vent fort attendu sur le rivage de Pals, mais la houle peut arriver. Respectez le drapeau.",
     calmKite: "Au large, le vent peut être bien plus fort qu'au bord. Restez près de la côte.",
+    foldedGust: (g: string) => `À Pals : rafales jusqu’à ${g}`,
     verdict: (lvl, kind) => `${lvl} de l'AEMET pour ${kind}`,
   },
   flag: {
@@ -238,6 +242,7 @@ const de: OfficialDict = {
     local: (w, g, h) => `Am Strand von Pals in diesen Stunden: Wind bis ${w}, Böen bis ${g}${h ? ` und Wellen bis ${h} m` : ""}.`,
     calmBeach: "Am Ufer von Pals wird kein starker Wind erwartet, aber Dünung kann den Strand erreichen. Achten Sie auf die Flagge.",
     calmKite: "Draußen auf dem Meer kann der Wind viel stärker sein als am Ufer. Bleiben Sie in Küstennähe.",
+    foldedGust: (g: string) => `In Pals: Böen bis ${g}`,
     verdict: (lvl, kind) => `${lvl} der AEMET wegen ${kind}`,
   },
   flag: {
@@ -285,6 +290,7 @@ const nl: OfficialDict = {
     local: (w, g, h) => `Op het strand van Pals in die uren: wind tot ${w}, windstoten tot ${g}${h ? ` en golven tot ${h} m` : ""}.`,
     calmBeach: "Aan de waterkant van Pals wordt geen harde wind verwacht, maar deining kan het strand bereiken. Let op de vlag.",
     calmKite: "Verder op zee kan het veel harder waaien dan aan de kant. Blijf dicht bij de kust.",
+    foldedGust: (g: string) => `In Pals: windstoten tot ${g}`,
     verdict: (lvl, kind) => `${lvl} van AEMET voor ${kind}`,
   },
   flag: {

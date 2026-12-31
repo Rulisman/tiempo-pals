@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { AlertTriangle, Droplets, ExternalLink, LifeBuoy } from "lucide-react";
+import { AlertTriangle, Droplets, ExternalLink, LifeBuoy, Wind } from "lucide-react";
 import { usePrefs } from "./prefs";
 import { BEACH_SERVICES, LINKS, OFFICIAL, OFFICIAL_FLAG_COLORS, SEASON_2026, SERVICES_DATE, WARN_COLORS } from "@/lib/official";
 
@@ -125,6 +125,14 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
             <span className="min-w-0 flex-1">
               <span className="block font-semibold leading-snug">{head(w)}</span>
               <span className="block text-sm text-sky-100">{when(w)}</span>
+              {(() => {
+                const L = local.calc(w);
+                return L && L.gust >= 40 ? (
+                  <span className="mt-0.5 flex items-center gap-1 text-sm font-bold text-amber-300">
+                    <Wind width={14} height={14} aria-hidden /> {O.foldedGust(spd(L.gust))}
+                  </span>
+                ) : null;
+              })()}
             </span>
             <span aria-hidden className="text-xl text-sky-300 transition group-open:rotate-45">+</span>
           </summary>
