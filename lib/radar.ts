@@ -5,6 +5,8 @@ export const RADAR_PATH = "/radar";
 
 type T = {
   nav: string;
+  homeTitle: string;
+  homeSub: string;
   title: string;
   description: string;
   h1: string;
@@ -31,6 +33,8 @@ type T = {
 export const RADAR: Record<Lang, T> = {
   es: {
     nav: "Radar de lluvia",
+    homeTitle: "Radar de lluvia en directo",
+    homeSub: "Mira si se acerca la lluvia a Pals: últimas 2 horas",
     title: "Radar de lluvia en Pals y la Costa Brava, en directo",
     description: "Radar de lluvia en directo sobre Pals, el Empordà y la Costa Brava: mira cómo se ha movido la lluvia en las últimas 2 horas y si se acerca a la playa.",
     h1: "Radar de lluvia en Pals",
@@ -63,6 +67,8 @@ export const RADAR: Record<Lang, T> = {
   },
   ca: {
     nav: "Radar de pluja",
+    homeTitle: "Radar de pluja en directe",
+    homeSub: "Mira si s'acosta la pluja a Pals: últimes 2 hores",
     title: "Radar de pluja a Pals i l'Empordà, en directe",
     description: "Radar de pluja en directe sobre Pals, l'Empordà i la Costa Brava: mira com s'ha mogut la pluja les últimes 2 hores i si s'acosta a la platja.",
     h1: "Radar de pluja a Pals",
@@ -95,6 +101,8 @@ export const RADAR: Record<Lang, T> = {
   },
   en: {
     nav: "Rain radar",
+    homeTitle: "Live rain radar",
+    homeSub: "See if rain is heading for Pals: last 2 hours",
     title: "Live Rain Radar for Pals and the Costa Brava",
     description: "Live rain radar over Pals, the Empordà and the Costa Brava: see how the rain has moved over the last 2 hours and whether it is heading for the beach.",
     h1: "Pals rain radar",
@@ -127,6 +135,8 @@ export const RADAR: Record<Lang, T> = {
   },
   fr: {
     nav: "Radar de pluie",
+    homeTitle: "Radar de pluie en direct",
+    homeSub: "Voyez si la pluie approche de Pals : 2 dernières heures",
     title: "Radar de pluie en direct à Pals et sur la Costa Brava",
     description: "Radar de pluie en direct sur Pals, l’Empordà et la Costa Brava : voyez comment la pluie s’est déplacée ces 2 dernières heures et si elle approche de la plage.",
     h1: "Radar de pluie à Pals",
@@ -159,6 +169,8 @@ export const RADAR: Record<Lang, T> = {
   },
   de: {
     nav: "Regenradar",
+    homeTitle: "Regenradar live",
+    homeSub: "Sehen Sie, ob Regen auf Pals zukommt: letzte 2 Stunden",
     title: "Regenradar Pals und Costa Brava – live",
     description: "Regenradar live über Pals, dem Empordà und der Costa Brava: Sehen Sie, wie sich der Regen in den letzten 2 Stunden bewegt hat und ob er auf den Strand zukommt.",
     h1: "Regenradar Pals",
@@ -191,6 +203,8 @@ export const RADAR: Record<Lang, T> = {
   },
   nl: {
     nav: "Buienradar",
+    homeTitle: "Live buienradar",
+    homeSub: "Zie of er regen naar Pals komt: afgelopen 2 uur",
     title: "Buienradar Pals en de Costa Brava, live",
     description: "Live buienradar boven Pals, de Empordà en de Costa Brava: zie hoe de regen de afgelopen 2 uur is getrokken en of die richting het strand komt.",
     h1: "Buienradar Pals",

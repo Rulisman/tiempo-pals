@@ -2,26 +2,7 @@
 
 import { RADAR } from "@/lib/radar";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import {
-  ArrowUp,
-  Cloud,
-  CloudDrizzle,
-  CloudFog,
-  CloudLightning,
-  CloudRain,
-  CloudSun,
-  Droplets,
-  RefreshCw,
-  Share2,
-  Sunrise,
-  Umbrella,
-  Snowflake,
-  Sun,
-  Thermometer,
-  Waves,
-  Wind,
-  type LucideIcon,
-} from "lucide-react";
+import { ArrowUp, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, RefreshCw, Share2, Snowflake, Sun, Sunrise, Thermometer, Umbrella, Waves, Wind, type LucideIcon } from "lucide-react";
 import { NAUTIC } from "@/lib/nautic";
 import { OFFICIAL } from "@/lib/official";
 import { BeachInfo, OfficialAlerts, OfficialFlags, useOfficialBeaches, useWarnings, warningOnDay, type Warning } from "./official";
@@ -611,6 +592,20 @@ export default function Weather() {
                 })}
               </ol>
             </div>
+          )}
+
+          {ready && (
+            <a
+              href={`/${P.lang}/radar`}
+              className="mt-4 flex min-h-[64px] items-center gap-3 rounded-3xl border border-white/15 bg-[#0a2a4f]/55 p-4 backdrop-blur-md transition hover:bg-[#0a2a4f]/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+            >
+              <CloudRain width={28} height={28} aria-hidden className="shrink-0 text-sky-300" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">{RADAR[P.lang].homeTitle}</span>
+                <span className="block text-sm text-sky-200">{RADAR[P.lang].homeSub}</span>
+              </span>
+              <ChevronRight width={22} height={22} aria-hidden className="shrink-0 text-amber-300" />
+            </a>
           )}
 
           {err && (
