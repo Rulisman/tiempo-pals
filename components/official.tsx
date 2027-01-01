@@ -79,6 +79,7 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
   const own = useWarnings();
   const ws = (warnings !== undefined ? warnings : own) ?? [];
   const local = useLocal(ws);
+  const [full, setFull] = useState(false);
   if (!ws.length) return null;
   const fmt = new Intl.DateTimeFormat(t.locale, { weekday: "short", day: "numeric", hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
   const dec = (x: number) => x.toLocaleString(t.locale, { maximumFractionDigits: 1 });
@@ -132,12 +133,67 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
     );
   };
   const [first, ...rest] = list;
+  /* Con 3 avisos o más: resumen de una línea por día y el detalle completo plegado */
+  const compact = list.length >= 3;
+  const dayKey = new Intl.DateTimeFormat("en-CA", { year: "numeric", month: "2-digit", day: "2-digit", timeZone: "Europe/Madrid" });
+  const dayName = new Intl.DateTimeFormat(t.locale, { weekday: "long", day: "numeric", timeZone: "Europe/Madrid" });
+  const hm = new Intl.DateTimeFormat(t.locale, { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Madrid" });
+  const byDay = new Map<string, Warning[]>();
+  for (const w of list) {
+    const k = dayKey.format(new Date(w.onset));
+    byDay.set(k, [...(byDay.get(k) ?? []), w]);
+  }
+  const days = [...byDay.values()].map((g) => {
+    const lv = Math.max(...g.map((w) => w.level));
+    const start = g.reduce((a, w) => (w.onset < a ? w.onset : a), g[0].onset);
+    const end = g.reduce((a, w) => (w.expires > a ? w.expires : a), g[0].expires);
+    const kinds = [...new Set(g.map((w) => O.kinds[w.kind] ?? w.kind))].join(", ");
+    const gusts = g.map((w) => local.calc(w)?.gust ?? 0);
+    return { key: start, lv, start, end, kinds, gust: Math.max(0, ...gusts) };
+  });
+  const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
   return (
     <div className="mt-4 rounded-3xl border-l-8 bg-[#0a2a4f]/75 p-4 backdrop-blur-md" style={{ borderColor: WARN_COLORS[top] ?? WARN_COLORS[2] }} role="alert">
       <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide text-sky-100">
         <AlertTriangle width={16} height={16} aria-hidden style={{ color: WARN_COLORS[top] }} /> {O.title}
         {list.length > 1 && <span className="rounded-full bg-white/15 px-2 py-0.5 normal-case tracking-normal">{list.length}</span>}
       </div>
+      {compact && (
+        <ul className="mt-2 grid gap-1.5">
+          {days.map((d) => (
+            <li key={d.key} className="flex items-start gap-2.5 rounded-2xl bg-white/5 px-3 py-2">
+              <span aria-hidden className="mt-1.5 inline-block h-3 w-3 shrink-0 rounded-full" style={{ background: WARN_COLORS[d.lv] ?? WARN_COLORS[2] }} />
+              <span className="min-w-0 flex-1 leading-snug">
+                <span className="flex flex-wrap items-baseline justify-between gap-x-2">
+                  <b>{cap(dayName.format(new Date(d.start)))}</b>
+                  <span className="text-sm tabular-nums text-sky-100">
+                    {hm.format(new Date(d.start))}–{hm.format(new Date(d.end))}
+                  </span>
+                </span>
+                <span className="block text-sm">
+                  <span style={{ color: WARN_COLORS[d.lv] }}>{O.levels[d.lv] ?? O.levels[2]}</span> · {d.kinds}
+                </span>
+                {d.gust >= 40 && (
+                  <span className="mt-0.5 flex items-center gap-1 text-sm font-bold text-amber-300">
+                    <Wind width={14} height={14} aria-hidden /> {O.foldedGust(spd(d.gust))}
+                  </span>
+                )}
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {compact && (
+        <button
+          onClick={() => setFull((x) => !x)}
+          aria-expanded={full}
+          className="mt-2 min-h-11 w-full cursor-pointer rounded-2xl border border-white/15 bg-white/10 px-4 text-sm font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+        >
+          {full ? O.hideAll : O.showAll(list.length)}
+        </button>
+      )}
+      {(!compact || full) && (
+        <div className={compact ? "mt-3 border-t border-white/10 pt-3" : ""}>
       <div className="mt-1 text-lg font-bold">{head(first)}</div>
       <div className="text-sm text-sky-100">{when(first)}</div>
       {body(first)}
@@ -162,6 +218,8 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
           {body(w)}
         </details>
       ))}
+        </div>
+      )}
       <p className="mt-3 text-sm leading-snug text-sky-100">
         {anyCoast && O.zoneCoast} {anyLand && O.zoneLand}
       </p>
