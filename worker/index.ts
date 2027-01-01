@@ -3,8 +3,11 @@
  * a Open-Meteo y los guarda en la caché de Cloudflare para que todos los visitantes compartan consulta.
  * Con el secreto OPEN_METEO_API_KEY (plan comercial) usa los servidores de cliente de Open-Meteo.
  */
+import { TR_LANGS, translateAemet, type TrLang } from "../lib/aemet-translate";
+
 interface Env {
   ASSETS: Fetcher;
+  AI?: Ai;
   OPEN_METEO_API_KEY?: string;
 }
 
@@ -90,7 +93,54 @@ function target(url: URL, key: string | undefined): { upstream: string; ttl: num
 const WARN_ZONES = ["ES890", "ES184"];
 const METEOALARM = "https://feeds.meteoalarm.org/api/v1/warnings/feeds-spain";
 
-type Warning = { level: number; kind: string; zone: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string };
+type Warning = {
+  level: number; kind: string; zone: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string;
+  /* Detalle traducido a cada idioma y si es traducción automática (IA) o de frases fijas */
+  tr?: Partial<Record<TrLang, string>>;
+  auto?: Partial<Record<TrLang, boolean>>;
+};
+
+/* Traducción automática con la IA de Cloudflare, guardada una semana por texto e idioma */
+async function aiTranslate(env: Env, ctx: ExecutionContext, text: string, l: TrLang): Promise<string | null> {
+  if (!env.AI || !text) return null;
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${l}|${text}`));
+  const h = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
+  const key = new Request(`https://meteopals.com/__tr/${h}`);
+  const hit = await caches.default.match(key);
+  if (hit) return hit.text();
+  try {
+    const r = (await env.AI.run("@cf/meta/m2m100-1.2b", { text, source_lang: "es", target_lang: l })) as { translated_text?: string };
+    const out = r?.translated_text?.trim();
+    if (!out) return null;
+    ctx.waitUntil(caches.default.put(key, new Response(out, { headers: { "Cache-Control": "public, s-maxage=604800" } })));
+    return out;
+  } catch {
+    return null;
+  }
+}
+
+async function translateWarnings(ws: Warning[], env: Env, ctx: ExecutionContext): Promise<Warning[]> {
+  return Promise.all(
+    ws.map(async (w) => {
+      const tr: Partial<Record<TrLang, string>> = {};
+      const auto: Partial<Record<TrLang, boolean>> = {};
+      await Promise.all(
+        TR_LANGS.map(async (l) => {
+          const fixed = translateAemet(w.es, l);
+          if (fixed) tr[l] = fixed;
+          else {
+            const ai = await aiTranslate(env, ctx, w.es, l);
+            if (ai) {
+              tr[l] = ai;
+              auto[l] = true;
+            }
+          }
+        }),
+      );
+      return { ...w, tr, auto };
+    }),
+  );
+}
 
 /* El feed de España pesa ~1,5 MB: solo se interpretan los avisos que mencionan las zonas de Pals */
 function warningsFrom(text: string, now: number): Warning[] {
@@ -164,12 +214,12 @@ async function cached(url: URL, ctx: ExecutionContext, ttl: number, make: () => 
   return res;
 }
 
-async function official(src: string, url: URL, ctx: ExecutionContext): Promise<Response | null> {
+async function official(src: string, url: URL, env: Env, ctx: ExecutionContext): Promise<Response | null> {
   if (src === "avisos")
     return cached(url, ctx, 15 * 60, async () => {
       const r = await fetch(METEOALARM, { cf: { cacheTtl: 600, cacheEverything: true } });
       if (!r.ok) throw new Error("meteoalarm");
-      return { warnings: warningsFrom(await r.text(), Date.now()) };
+      return { warnings: await translateWarnings(warningsFrom(await r.text(), Date.now()), env, ctx) };
     });
   if (src === "platges")
     return cached(url, ctx, 30 * 60, async () => {
@@ -197,7 +247,7 @@ async function official(src: string, url: URL, ctx: ExecutionContext): Promise<R
 async function tiempo(request: Request, env: Env, ctx: ExecutionContext): Promise<Response> {
   if (request.method !== "GET") return json({ error: "Método no permitido" }, 405);
   const url = new URL(request.url);
-  const off = await official(url.pathname.slice("/api/tiempo/".length), new URL(url.origin + url.pathname), ctx);
+  const off = await official(url.pathname.slice("/api/tiempo/".length), new URL(url.origin + url.pathname), env, ctx);
   if (off) return off;
   const t = target(url, env.OPEN_METEO_API_KEY || undefined);
   if (t instanceof Response) return t;

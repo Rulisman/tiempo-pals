@@ -5,7 +5,10 @@ import { AlertTriangle, Droplets, ExternalLink, LifeBuoy, Wind } from "lucide-re
 import { usePrefs } from "./prefs";
 import { BEACH_SERVICES, LINKS, OFFICIAL, OFFICIAL_FLAG_COLORS, SEASON_2026, SERVICES_DATE, WARN_COLORS } from "@/lib/official";
 
-export type Warning = { level: number; kind: string; zone?: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string };
+export type Warning = { level: number; kind: string; zone?: "coast" | "land"; onset: string; expires: string; es: string; en: string; web: string;
+  tr?: Partial<Record<"ca" | "en" | "fr" | "de" | "nl", string>>;
+  auto?: Partial<Record<"ca" | "en" | "fr" | "de" | "nl", boolean>>;
+};
 export type OfficialBeach = { name: string; date: string; flag: string; reason: string; jellyfish: string; sea: string; water: string };
 
 const ymd = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
@@ -94,10 +97,30 @@ export function OfficialAlerts({ warnings, context = "beach" }: { warnings?: War
     const calm = L != null && L.gust < 40;
     return (
       <>
-        <p className="mt-1.5 text-[15px] leading-snug">
-          {O.detail && <span className="text-sky-200">{O.detail} </span>}
-          {w.es}
-        </p>
+        {(() => {
+          /* Traducción del detalle (AEMET solo lo publica en castellano); si no hay, el original */
+          const tl = lang === "es" ? undefined : (lang as Exclude<typeof lang, "es">);
+          const tr = tl ? w.tr?.[tl] : undefined;
+          if (!tr)
+            return (
+              <p className="mt-1.5 text-[15px] leading-snug">
+                {O.detail && <span className="text-sky-200">{O.detail} </span>}
+                {w.es}
+              </p>
+            );
+          return (
+            <>
+              <p className="mt-1.5 text-[15px] leading-snug">
+                <span className="text-sky-200">{w.auto?.[tl!] ? O.detailAuto : O.detailTr} </span>
+                {tr}
+              </p>
+              <details className="mt-1 text-sm text-sky-200">
+                <summary className="inline-flex min-h-9 cursor-pointer items-center underline-offset-2 hover:text-white hover:underline">{O.original}</summary>
+                <p lang="es" className="mt-1 text-sky-100">{w.es}</p>
+              </details>
+            </>
+          );
+        })()}
         {!local.loaded && <div className="mt-2 h-[72px] animate-pulse rounded-2xl bg-white/10" aria-hidden />}
         {L && (
           <p className="mt-2 rounded-2xl bg-white/10 p-2.5 text-sm font-semibold leading-snug">
