@@ -300,14 +300,18 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
     });
   }, [groups, period]);
 
-  const years = [5, 4, 3, 2, 1, 0].map((k) => {
+  /* Las primeras semanas de enero el año en curso casi no tiene datos: se muestra el año anterior completo */
+  const yCur = groups.ys[String(thisYear)];
+  const early = !yCur || yCur.n < 15;
+  const refYear = String(early ? thisYear - 1 : thisYear);
+  const years = (early ? [5, 4, 3, 2, 1] : [5, 4, 3, 2, 1, 0]).map((k) => {
     const y = String(thisYear - k);
     const s = groups.ys[y];
-    return { y, s: s && s.n > 0 ? s : null, partial: k === 0 };
+    return { y, s: s && s.n > 0 ? s : null, partial: !early && k === 0 };
   });
   const yAvg = avgStat(fullYears.map((y) => groups.ys[String(y)]));
   const ytdAvg = avgStat(fullYears.map((y) => groups.ytd[String(y)]));
-  const yNow = groups.ys[String(thisYear)];
+  const yNow = groups.ys[refYear];
 
   const periodName = period === "12" ? H.last12In : period;
   const monthHead = (m: (typeof months)[number]) => <b>{cap(fMonLong.format(m.d))}</b>;
@@ -448,15 +452,17 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
     /* ----- por años ----- */
     if (!arch || !yNow || !yAvg) return null;
     const labels = years.map((y) => y.y);
-    const note = <span>{H.partialYear(String(thisYear))}</span>;
+    const note = early ? null : <span>{H.partialYear(String(thisYear))}</span>;
     const base = { labels, gap: "gap-3", prompt: H.promptYear, aria };
     if (metric === "lluvia") {
       const mx = argmax(years.filter((y) => y.s && !y.partial), (y) => y.s!.p);
       return {
         ...base,
         stats: [
-          { big: mm(yNow.p), small: H.rainYtd(String(thisYear)), accent: true },
-          { big: ytdAvg && ytdAvg.p > 0 ? pct(yNow.p, ytdAvg.p) : "–", small: H.vsYtd },
+          { big: mm(yNow.p), small: early ? H.rainYear(refYear) : H.rainYtd(refYear), accent: true },
+          early
+            ? { big: pct(yNow.p, yAvg.p), small: H.vsAnnual(span) }
+            : { big: ytdAvg && ytdAvg.p > 0 ? pct(yNow.p, ytdAvg.p) : "–", small: H.vsYtd },
           { big: mm(yAvg.p), small: H.annualAvg(span) },
         ],
         bars: years.map((y) => ({ key: y.y, lo: 0, hi: y.s?.p ?? null, top: y.s ? String(Math.round(y.s.p)) : " ", color: RAIN, striped: y.partial })),
@@ -478,8 +484,10 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
       return {
         ...base,
         stats: [
-          { big: `${n1(mean(yNow))}°`, small: H.tempYtd(String(thisYear)), accent: true },
-          { big: ytdAvg ? delta(mean(yNow), mean(ytdAvg)) : "–", small: H.vsYtd },
+          { big: `${n1(mean(yNow))}°`, small: early ? H.tempYear(refYear) : H.tempYtd(refYear), accent: true },
+          early
+            ? { big: delta(mean(yNow), mean(yAvg)), small: H.vsAnnual(span) }
+            : { big: ytdAvg ? delta(mean(yNow), mean(ytdAvg)) : "–", small: H.vsYtd },
           { big: warm ? `${n1(mean(warm.s!))}°` : "–", small: warm ? H.warmest(warm.y) : H.warmestLabel },
         ],
         bars: years.map((y) => ({ key: y.y, lo, hi: y.s ? mean(y.s) : null, top: y.s ? `${n1(mean(y.s))}°` : " ", color: TEMP, striped: y.partial })),
@@ -499,9 +507,11 @@ export default function Historico({ recent, offset }: { recent: Recent; offset: 
     return {
       ...base,
       stats: [
-        { big: String(yNow.windy), small: H.windyIn(String(thisYear)), accent: true },
-        { big: ytdAvg && ytdAvg.windy > 0 ? pct(yNow.windy, ytdAvg.windy) : "–", small: H.vsYtd },
-        { big: windV(yNow.gmax), small: H.gustMaxYear(uLabel, String(thisYear), dm(yNow.gmaxT)) },
+        { big: String(yNow.windy), small: H.windyIn(refYear), accent: true },
+        early
+          ? { big: yAvg.windy > 0 ? pct(yNow.windy, yAvg.windy) : "–", small: H.vsAnnual(span) }
+          : { big: ytdAvg && ytdAvg.windy > 0 ? pct(yNow.windy, ytdAvg.windy) : "–", small: H.vsYtd },
+        { big: windV(yNow.gmax), small: H.gustMaxYear(uLabel, refYear, dm(yNow.gmaxT)) },
       ],
       bars: years.map((y) => ({ key: y.y, lo: 0, hi: y.s?.windy ?? null, top: y.s ? String(y.s.windy) : " ", color: RAIN, striped: y.partial })),
       min: 0,
