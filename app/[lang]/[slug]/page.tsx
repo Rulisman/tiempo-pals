@@ -75,7 +75,7 @@ export default async function TravelPage({ params }: Props) {
   return (
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ld).replace(/</g, "\\u003c") }} />
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <div className="relative bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <HeroPhoto alt={t.meta.photoAlt} />
         <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
           <Header path={`/${slug}`} only={TRAVEL_LANGS} />

@@ -43,7 +43,7 @@ export default async function About({ params }: Props) {
   ];
   return (
     <main className="min-h-dvh" style={{ paddingBottom: "max(4rem, env(safe-area-inset-bottom))" }}>
-      <div className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <div className="relative bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <HeroPhoto alt={t.meta.photoAlt} />
         <div className="relative mx-auto max-w-3xl px-4 pb-8 pt-4">
           <Header path="/about" />

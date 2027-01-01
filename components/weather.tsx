@@ -658,7 +658,7 @@ export default function Weather({ view = "home" }: { view?: "home" | "history" }
   return (
     <div>
       {/* Cabecera con escena */}
-      <section className="relative overflow-hidden bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
+      <section className="relative bg-gradient-to-b from-[#1d5fa8] via-[#1b6fb3] to-[#0a2a4f]" style={{ paddingTop: "env(safe-area-inset-top)" }}>
         <HeroPhoto alt={t.meta.photoAlt} />
         <div className="relative mx-auto max-w-3xl px-4 pb-6 pt-4">
           <Header />
