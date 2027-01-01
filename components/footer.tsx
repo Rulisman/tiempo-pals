@@ -10,7 +10,7 @@ export default function Footer({ lang, path = "", only }: { lang: Lang; path?: s
   const t = DICTS[lang];
   const link = "underline underline-offset-2 hover:text-white";
   return (
-    <footer className="mx-auto mt-12 max-w-3xl border-t border-white/10 px-4 pt-8 text-xs text-sky-200">
+    <footer className="mx-auto mt-12 max-w-3xl border-t border-white/10 px-4 pb-14 pt-8 text-xs text-sky-200">
       <p className="text-sm font-semibold text-white">{t.footer.disclaimer}</p>
       <p className="mt-2">
         {t.footer.dataFrom}{" "}
