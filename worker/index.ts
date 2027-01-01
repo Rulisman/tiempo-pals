@@ -100,17 +100,32 @@ type Warning = {
   auto?: Partial<Record<TrLang, boolean>>;
 };
 
+const AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast";
+const AI_LANG: Record<TrLang, string> = { ca: "Catalan", en: "English", fr: "French", de: "German", nl: "Dutch" };
+
 /* Traducción automática con la IA de Cloudflare, guardada una semana por texto e idioma */
 async function aiTranslate(env: Env, ctx: ExecutionContext, text: string, l: TrLang): Promise<string | null> {
   if (!env.AI || !text) return null;
   const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${l}|${text}`));
   const h = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 32);
-  const key = new Request(`https://meteopals.com/__tr/${h}`);
+  const key = new Request(`https://meteopals.com/__tr/v2/${h}`);
   const hit = await caches.default.match(key);
   if (hit) return hit.text();
   try {
-    const r = (await env.AI.run("@cf/meta/m2m100-1.2b", { text, source_lang: "es", target_lang: l })) as { translated_text?: string };
-    const out = r?.translated_text?.trim();
+    /* Un modelo de lenguaje traduce los términos meteorológicos mucho mejor que un traductor básico
+       (m2m100 traducía «granizo» por «arcoíris») */
+    const r = (await env.AI.run(AI_MODEL as any, {
+      temperature: 0,
+      max_tokens: 400,
+      messages: [
+        {
+          role: "system",
+          content: `You translate official Spanish weather warnings from AEMET into ${AI_LANG[l]} for beach visitors. Use correct meteorological terms (granizo = hail, mar de fondo = swell, rachas = gusts, tormentas = thunderstorms). Keep all numbers and units. Reply with the translation only, no quotes or notes.`,
+        },
+        { role: "user", content: text },
+      ],
+    })) as { response?: string };
+    const out = r?.response?.trim().replace(/^["«]|["»]$/g, "");
     if (!out) return null;
     ctx.waitUntil(caches.default.put(key, new Response(out, { headers: { "Cache-Control": "public, s-maxage=604800" } })));
     return out;

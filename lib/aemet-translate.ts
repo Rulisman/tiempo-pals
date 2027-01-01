@@ -111,7 +111,7 @@ const RULES: Rule[] = [
     tr: (l, m) => {
       const h = m[1].toLowerCase() === "una" ? "1" : m[1];
       const hw = { ca: h === "1" ? "hora" : "hores", en: h === "1" ? "hour" : "hours", fr: h === "1" ? "heure" : "heures", de: h === "1" ? "Stunde" : "Stunden", nl: "uur" }[l];
-      return ({ ca: "Precipitació acumulada en", en: "Accumulated rainfall in", fr: "Précipitations cumulées en", de: "Niederschlag in", nl: "Neerslag in" })[l] + ` ${h} ${hw}: ${num(l, m[2])} mm`;
+      return ({ ca: "Precipitació acumulada en", en: "Accumulated rainfall in", fr: "Précipitations cumulées en", de: "Niederschlag in", nl: "Neerslag in" })[l] + ` ${h} ${hw}${l === "fr" ? " :" : ":"} ${num(l, m[2])} mm`;
     },
   },
   {
@@ -120,6 +120,23 @@ const RULES: Rule[] = [
     tr: (l, m) => {
       const max = m[1].toLowerCase().startsWith("má");
       return ({ ca: max ? "Temperatura màxima:" : "Temperatura mínima:", en: max ? "Maximum temperature:" : "Minimum temperature:", fr: max ? "Température maximale :" : "Température minimale :", de: max ? "Höchsttemperatur:" : "Tiefsttemperatur:", nl: max ? "Maximumtemperatuur:" : "Minimumtemperatuur:" })[l] + ` ${m[2]} °C`;
+    },
+  },
+  {
+    /* Tormentas con granizo */
+    re: /^tormentas?(?: (con|y) granizo)?/i,
+    tr: (l, m) =>
+      m[1]
+        ? { ca: "Tempestes amb calamarsa", en: "Thunderstorms with hail", fr: "Orages avec grêle", de: "Gewitter mit Hagel", nl: "Onweer met hagel" }[l]
+        : { ca: "Tempestes", en: "Thunderstorms", fr: "Orages", de: "Gewitter", nl: "Onweer" }[l],
+  },
+  {
+    /* Mar de fondo del este de 2 a 3 metros */
+    re: new RegExp(`^mar de fondo(?: del ${D})? de ${N}(?: a ${N})? (?:metros|m)\\b`, "i"),
+    tr: (l, m) => {
+      const r = range(l, m[2], m[3]);
+      const from = m[1] ? " " + fromDirs(l, m[1]) : "";
+      return { ca: `mar de fons${from} de ${r} metres`, en: `swell${from} of ${r} metres`, fr: `houle${from} de ${r} mètres`, de: `Dünung${from} von ${r} Metern`, nl: `deining${from} van ${r} meter` }[l];
     },
   },
   { re: /^y /i, tr: (l) => ({ ca: "i ", en: "and ", fr: "et ", de: "und ", nl: "en " })[l] },
