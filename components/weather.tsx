@@ -1,11 +1,13 @@
 "use client";
 
 import { RADAR } from "@/lib/radar";
-import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUp, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, RefreshCw, Share2, Snowflake, Sun, Sunrise, Thermometer, Umbrella, Waves, Wind, type LucideIcon } from "lucide-react";
-import { NAUTIC } from "@/lib/nautic";
+import { Fragment, useCallback, useEffect, useMemo, useState, type ReactNode } from "react";
+import { ArrowUp, ChevronRight, Cloud, CloudDrizzle, CloudFog, CloudLightning, CloudRain, CloudSun, Droplets, RefreshCw, Share2, Snowflake, Sun, Sunrise, Thermometer, Umbrella, Waves, Wind, BarChart3, MapPin, X, type LucideIcon } from "lucide-react";
+import { KMH_PER_KN, NAUTIC, VERDICT_COLORS, hourVerdict } from "@/lib/nautic";
+import { SECTIONS } from "@/lib/sections";
+import RadarMap from "./radar-map";
 import { OFFICIAL } from "@/lib/official";
-import { BeachInfo, OfficialAlerts, OfficialFlags, useOfficialBeaches, useWarnings, warningOnDay, type Warning } from "./official";
+import { OfficialAlerts, OfficialFlags, useOfficialBeaches, useWarnings, warningOnDay, type Warning } from "./official";
 import Historico from "@/components/historico";
 import Header from "@/components/header";
 import { usePrefs } from "@/components/prefs";
@@ -279,7 +281,8 @@ function Stat({ I, label, value, sub, href }: { I: LucideIcon; label: string; va
 
 /* ---------- página ---------- */
 
-export default function Weather() {
+/* view "home": portada · view "history": página del histórico (gráficas y días pasados) */
+export default function Weather({ view = "home" }: { view?: "home" | "history" }) {
   const P = usePrefs();
   const { t, wind, num } = P;
   const fx: Fmt = { t, wind, num };
@@ -344,10 +347,19 @@ export default function Weather() {
   const days = useMemo(() => all.slice(offset), [all, offset]);
   const past = useMemo(() => all.slice(0, offset).reverse(), [all, offset]);
   const [showAll, setShowAll] = useState(false);
+  const [showTrend, setShowTrend] = useState(false);
+  /* El detalle de un día se abre justo debajo del día tocado; tocarlo otra vez lo cierra */
+  const [open, setOpen] = useState(false);
   const pick = (i: number) => {
+    if (open && i === sel) {
+      setOpen(false);
+      return;
+    }
     setSel(i);
-    setTimeout(() => document.getElementById("detalle")?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
+    setOpen(true);
+    setTimeout(() => document.getElementById("detalle")?.scrollIntoView({ behavior: "smooth", block: "nearest" }), 60);
   };
+  const S2 = SECTIONS[P.lang];
 
   const cur = data?.f.current;
   const water = data?.m?.current?.sea_surface_temperature ?? days[0]?.water ?? null;
@@ -370,6 +382,33 @@ export default function Weather() {
       return { time, code: H.weather_code[i], temp: H.temperature_2m[i], wind: H.wind_speed_10m[i], gust: H.wind_gusts_10m[i], dir: H.wind_direction_10m[i], wave: waves.get(time) ?? null };
     });
   })();
+  /* Kite y windsurf hoy: la franja navegable más larga entre las 8 y las 20 h, y el viento de ahora */
+  const kite = (() => {
+    if (!data) return null;
+    const H = data.f.hourly;
+    const d0 = new Date();
+    const today = ymd(d0);
+    const nowH = d0.getHours();
+    const pad = (n: number) => String(n).padStart(2, "0");
+    const at = (i: number) => ({
+      kmh: H.wind_speed_10m[i],
+      v: hourVerdict(H.wind_speed_10m[i] / KMH_PER_KN, H.wind_gusts_10m[i] / KMH_PER_KN, H.wind_direction_10m[i]),
+    });
+    let best: { a: number; b: number } | null = null;
+    let run: { a: number; b: number } | null = null;
+    H.time.forEach((time, i) => {
+      if (!time.startsWith(today)) return;
+      const h = Number(time.slice(11, 13));
+      if (h < Math.max(8, nowH) || h > 20) return;
+      if (at(i).v === 1) {
+        run = run && run.b === h - 1 ? { a: run.a, b: h } : { a: h, b: h };
+        if (!best || run.b - run.a > best.b - best.a) best = { ...run };
+      } else run = null;
+    });
+    const iNow = H.time.indexOf(`${today}T${pad(nowH)}:00`);
+    const b = best as { a: number; b: number } | null;
+    return { best: b ? `${pad(b.a)}–${pad(b.b + 1)} h` : null, now: iNow >= 0 ? at(iNow) : null };
+  })();
   const warnings = useWarnings();
   const vd = (d: Day) => withWarnings(verdict(d, fx), d.date, warnings ?? [], P.lang);
   /* El bloque principal espera a los avisos y al parte de las playas (máx. 2,5 s) para no saltar al cargar */
@@ -386,7 +425,7 @@ export default function Weather() {
   const renderDay = (d: Day, i: number) => {
     const v = vd(d);
     const S = sky(t, d.code);
-    const active = i === sel;
+    const active = open && i === sel;
     return (
       <button
         key={d.date}
@@ -466,6 +505,155 @@ export default function Weather() {
     } catch {}
   };
   const flag = days[0] && bathingSeason(days[0].date) ? flagLevel(days[0]) : null;
+
+  const detail = day && dayV ? (
+        <section id="detalle" className="scroll-mt-24 rounded-3xl border border-orange-400/50 bg-[#0a2a4f]/60 p-4">
+          <div className="flex items-start justify-between gap-2">
+            <h3 className="text-xl font-bold">
+            {dayLabel(t, sel, day.date)}
+            {sel < 0 && <span className="font-normal text-sky-200"> · {t.ui.howItWas}</span>}
+          </h3>
+            <button onClick={() => setOpen(false)} aria-label={S2.close} title={S2.close} className="-mr-1 -mt-1 flex h-11 w-11 shrink-0 cursor-pointer items-center justify-center rounded-full hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-orange-400">
+              <X width={20} height={20} aria-hidden />
+            </button>
+          </div>
+          <p className="text-sm text-sky-200">
+            {sky(t, day.code).t} · {t.ui.dominant(windName(t, day.dir).n, windName(t, day.dir).d)} · {t.ui.rainPct(r(day.rain))}
+            {day.wave != null && ` · ${t.ui.wavesUpTo(num(day.wave))}`}
+          </p>
+          <ul className="mt-3 space-y-1 text-[15px]">
+            {dayV.why.map((w) => (
+              <li key={w} className="flex gap-2">
+                <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ background: LEVEL[dayV.level].bg }} />
+                {w}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-5 rounded-3xl border border-white/10 bg-white/5 p-4">
+            <div className="mb-3 flex items-center gap-2 font-semibold">
+              <Wind width={18} height={18} aria-hidden /> {t.ui.hourly}
+            </div>
+            <div className="grid gap-2">
+              {hours.map((h) => {
+                const S = sky(t, h.code);
+                const w = Math.min(100, (h.wind / 60) * 100);
+                const g = Math.min(100, (h.gust / 60) * 100);
+                const strong = h.wind >= 22 || h.gust >= 38;
+                return (
+                  <div key={h.h} className="grid grid-cols-[3rem_1.5rem_2.75rem_minmax(0,1fr)] items-center gap-2 text-sm">
+                    <span className="text-sky-100">{h.h}</span>
+                    <S.I width={18} height={18} aria-label={S.t} className="text-amber-200" />
+                    <span className="font-semibold">{r(h.temp)}°</span>
+                    <div className="min-w-0">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="inline-flex items-center gap-1">
+                          <Arrow deg={h.dir} size={14} />
+                          <b>{P.windV(h.wind)}</b> {P.uLabel} <span className="text-sky-200">{t.ui.gustsShort(P.windV(h.gust))}</span>
+                        </span>
+                        {h.rain >= 30 && <span className="text-sky-200">{t.ui.rainH(r(h.rain))}</span>}
+                      </div>
+                      <div className="relative mt-1 h-2 rounded-full bg-white/10">
+                        <div className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${g}%` }} />
+                        <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${w}%`, background: strong ? "#f97316" : "#7dd3fc" }} />
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="mt-3 text-xs text-sky-200">{t.ui.barNote(wind(22))}</p>
+          </div>
+        </section>
+  ) : null;
+  const withDetail = (node: ReactNode, i: number, key: string) => (
+    <Fragment key={key}>
+      {node}
+      {open && i === sel && detail}
+    </Fragment>
+  );
+
+  if (view === "history")
+    return (
+      <div>
+      {data && (
+        <Historico
+          offset={offset}
+          recent={{
+            time: data.f.daily.time,
+            p: data.f.daily.precipitation_sum,
+            tx: data.f.daily.temperature_2m_max,
+            tn: data.f.daily.temperature_2m_min,
+            w: data.f.daily.wind_speed_10m_max,
+            g: data.f.daily.wind_gusts_10m_max,
+            d: data.f.daily.wind_direction_10m_dominant,
+          }}
+        />
+      )}
+
+      {/* Histórico */}
+      {past.length > 0 && (
+        <section className="mx-auto max-w-3xl px-4 pt-8">
+          <h2 className="text-2xl font-bold">{t.ui.past}</h2>
+          <p className="text-sm text-sky-200">{t.ui.pastHint(past.length)}</p>
+          <div className="mt-3 grid gap-2">
+            {past.slice(0, showAll ? past.length : 7).map((d, j) => {
+              const i = -(j + 1);
+              const v = verdict(d, fx);
+              const S = sky(t, d.code);
+              const active = open && i === sel;
+              const strong = d.wind >= 22 || d.gust >= 38;
+              return withDetail(
+                <button
+                  onClick={() => pick(i)}
+                  aria-pressed={active}
+                  className={`grid min-h-[56px] cursor-pointer grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-3 text-left text-sm transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99] ${
+                    active ? "border-orange-400 bg-white/15" : "border-white/10 bg-white/5"
+                  }`}
+                >
+                  <span className="flex items-center gap-2 font-semibold">
+                    <S.I width={18} height={18} aria-label={S.t} className="shrink-0 text-amber-200" />
+                    {i === -1 ? t.ui.yesterday : shortDay(t, d.date)}
+                  </span>
+                  <span className="min-w-0">
+                    <span className="flex flex-wrap items-center gap-x-3 text-sky-100">
+                      <span>
+                        {r(d.tmin)}° / {r(d.tmax)}°
+                      </span>
+                      <span className="inline-flex items-center gap-1">
+                        <Arrow deg={d.dir} size={13} />
+                        {P.windV(d.wind)} · {t.ui.gustsShort(wind(d.gust))}
+                      </span>
+                      {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
+                    </span>
+                    <span className="relative mt-1 block h-1.5 rounded-full bg-white/10">
+                      <span className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${Math.min(100, (d.gust / 80) * 100)}%` }} />
+                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(100, (d.wind / 80) * 100)}%`, background: strong ? "#f97316" : "#7dd3fc" }} />
+                    </span>
+                  </span>
+                  <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: LEVEL[v.level].bg, color: LEVEL[v.level].ink }}>
+                    {v.title}
+                  </span>
+                </button>,
+                i,
+                d.date,
+              );
+            })}
+          </div>
+          {past.length > 7 && (
+            <button
+              onClick={() => setShowAll((x) => !x)}
+              className="mt-3 min-h-11 w-full cursor-pointer rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99]"
+            >
+              {showAll ? t.ui.showWeek : t.ui.showAll(past.length)}
+            </button>
+          )}
+        </section>
+      )}
+
+        {!data && <p className="mx-auto max-w-3xl px-4 pt-8 text-sky-200">{t.ui.loading}</p>}
+      </div>
+    );
 
   return (
     <div>
@@ -552,9 +740,6 @@ export default function Weather() {
                   <div className="text-sm text-sky-100">
                     {windWord(t, cur.wind_speed_10m)}, {windName(t, cur.wind_direction_10m).d} · {t.ui.gustsOf(wind(cur.wind_gusts_10m))}
                   </div>
-                  <a href={`/${P.lang}/kitesurf-windsurf`} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold text-sky-200 underline-offset-4 hover:text-white hover:underline">
-                    {NAUTIC[P.lang].homeLink} ›
-                  </a>
                 </div>
               </div>
               <div className="grid grid-cols-2 gap-3">
@@ -594,15 +779,23 @@ export default function Weather() {
             </div>
           )}
 
-          {ready && (
+          {ready && kite && (
             <a
-              href={`/${P.lang}/radar`}
+              href={`/${P.lang}/kitesurf-windsurf`}
               className="mt-4 flex min-h-[64px] items-center gap-3 rounded-3xl border border-white/15 bg-[#0a2a4f]/55 p-4 backdrop-blur-md transition hover:bg-[#0a2a4f]/75 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
             >
-              <CloudRain width={28} height={28} aria-hidden className="shrink-0 text-sky-300" />
+              <Wind width={28} height={28} aria-hidden className="shrink-0 text-sky-300" />
               <span className="min-w-0 flex-1">
-                <span className="block font-bold">{RADAR[P.lang].homeTitle}</span>
-                <span className="block text-sm text-sky-200">{RADAR[P.lang].homeSub}</span>
+                <span className="block font-bold">{S2.kiteTitle}</span>
+                <span className="block text-sm">{kite.best ? S2.kiteBest(kite.best) : S2.kiteNone}</span>
+                {kite.now && (
+                  <span className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-sm text-sky-200">
+                    {S2.kiteNow}: {wind(kite.now.kmh)}
+                    <span className="rounded-full px-2 py-0.5 text-xs font-bold text-[#0a2a4f]" style={{ background: VERDICT_COLORS[kite.now.v] }}>
+                      {NAUTIC[P.lang].live.verdicts[kite.now.v]}
+                    </span>
+                  </span>
+                )}
               </span>
               <ChevronRight width={22} height={22} aria-hidden className="shrink-0 text-amber-300" />
             </a>
@@ -631,150 +824,72 @@ export default function Weather() {
           <h2 className="text-2xl font-bold">{t.ui.forecast}</h2>
           <p className="text-sm text-sky-200">{t.ui.forecastHint}</p>
           <div className="mt-3 grid gap-2">
-            {days.slice(0, 7).map(renderDay)}
+            {days.slice(0, 7).map((d, i) => withDetail(renderDay(d, i), i, d.date))}
           </div>
           {days.length > 7 && (
             <>
-              <h3 className="mt-6 text-lg font-bold">{t.ui.trendTitle}</h3>
-              <p className="text-sm text-sky-200">{t.ui.trendHint}</p>
-              <div className="mt-3 grid gap-2 opacity-90">{days.slice(7).map((d, k) => renderDay(d, k + 7))}</div>
+              <button
+                onClick={() => setShowTrend((x) => !x)}
+                aria-expanded={showTrend}
+                className="mt-3 min-h-11 w-full cursor-pointer rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99]"
+              >
+                {showTrend ? S2.trendHide : S2.trendShow}
+              </button>
+              {showTrend && (
+                <>
+                  <h3 className="mt-6 text-lg font-bold">{t.ui.trendTitle}</h3>
+                  <p className="text-sm text-sky-200">{t.ui.trendHint}</p>
+                  <div className="mt-3 grid gap-2 opacity-90">{days.slice(7).map((d, k) => withDetail(renderDay(d, k + 7), k + 7, d.date))}</div>
+                </>
+              )}
             </>
           )}
         </section>
       )}
 
-      <BeachInfo />
-
-      {data && (
-        <Historico
-          offset={offset}
-          recent={{
-            time: data.f.daily.time,
-            p: data.f.daily.precipitation_sum,
-            tx: data.f.daily.temperature_2m_max,
-            tn: data.f.daily.temperature_2m_min,
-            w: data.f.daily.wind_speed_10m_max,
-            g: data.f.daily.wind_gusts_10m_max,
-            d: data.f.daily.wind_direction_10m_dominant,
-          }}
-        />
-      )}
-
-      {/* Histórico */}
-      {past.length > 0 && (
+      {/* Radar en la portada */}
+      {ready && (
         <section className="mx-auto max-w-3xl px-4 pt-8">
-          <h2 className="text-2xl font-bold">{t.ui.past}</h2>
-          <p className="text-sm text-sky-200">{t.ui.pastHint(past.length)}</p>
-          <div className="mt-3 grid gap-2">
-            {past.slice(0, showAll ? past.length : 7).map((d, j) => {
-              const i = -(j + 1);
-              const v = verdict(d, fx);
-              const S = sky(t, d.code);
-              const active = i === sel;
-              const strong = d.wind >= 22 || d.gust >= 38;
-              return (
-                <button
-                  key={d.date}
-                  onClick={() => pick(i)}
-                  aria-pressed={active}
-                  className={`grid min-h-[56px] cursor-pointer grid-cols-[5.5rem_minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border p-3 text-left text-sm transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99] ${
-                    active ? "border-orange-400 bg-white/15" : "border-white/10 bg-white/5"
-                  }`}
-                >
-                  <span className="flex items-center gap-2 font-semibold">
-                    <S.I width={18} height={18} aria-label={S.t} className="shrink-0 text-amber-200" />
-                    {i === -1 ? t.ui.yesterday : shortDay(t, d.date)}
-                  </span>
-                  <span className="min-w-0">
-                    <span className="flex flex-wrap items-center gap-x-3 text-sky-100">
-                      <span>
-                        {r(d.tmin)}° / {r(d.tmax)}°
-                      </span>
-                      <span className="inline-flex items-center gap-1">
-                        <Arrow deg={d.dir} size={13} />
-                        {P.windV(d.wind)} · {t.ui.gustsShort(wind(d.gust))}
-                      </span>
-                      {d.water != null && <span>{t.ui.waterShort(r(d.water))}</span>}
-                    </span>
-                    <span className="relative mt-1 block h-1.5 rounded-full bg-white/10">
-                      <span className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${Math.min(100, (d.gust / 80) * 100)}%` }} />
-                      <span className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${Math.min(100, (d.wind / 80) * 100)}%`, background: strong ? "#f97316" : "#7dd3fc" }} />
-                    </span>
-                  </span>
-                  <span className="rounded-full px-2.5 py-0.5 text-xs font-semibold" style={{ background: LEVEL[v.level].bg, color: LEVEL[v.level].ink }}>
-                    {v.title}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
-          {past.length > 7 && (
-            <button
-              onClick={() => setShowAll((x) => !x)}
-              className="mt-3 min-h-11 w-full cursor-pointer rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400 active:scale-[.99]"
-            >
-              {showAll ? t.ui.showWeek : t.ui.showAll(past.length)}
-            </button>
-          )}
-        </section>
-      )}
-
-      {/* Detalle del día elegido */}
-      {day && dayV && (
-        <section id="detalle" className="mx-auto max-w-3xl scroll-mt-4 px-4 pt-8">
-          <h2 className="text-2xl font-bold">
-            {dayLabel(t, sel, day.date)}
-            {sel < 0 && <span className="font-normal text-sky-200"> · {t.ui.howItWas}</span>}
+          <h2 className="flex items-center gap-2 text-2xl font-bold">
+            <CloudRain width={24} height={24} aria-hidden className="text-sky-300" /> {S2.radarTitle}
           </h2>
-          <p className="text-sm text-sky-200">
-            {sky(t, day.code).t} · {t.ui.dominant(windName(t, day.dir).n, windName(t, day.dir).d)} · {t.ui.rainPct(r(day.rain))}
-            {day.wave != null && ` · ${t.ui.wavesUpTo(num(day.wave))}`}
-          </p>
-          <ul className="mt-3 space-y-1 text-[15px]">
-            {dayV.why.map((w) => (
-              <li key={w} className="flex gap-2">
-                <span aria-hidden className="mt-2 h-2 w-2 shrink-0 rounded-full" style={{ background: LEVEL[dayV.level].bg }} />
-                {w}
-              </li>
-            ))}
-          </ul>
-
-          <div className="mt-5 rounded-3xl border border-white/10 bg-white/5 p-4">
-            <div className="mb-3 flex items-center gap-2 font-semibold">
-              <Wind width={18} height={18} aria-hidden /> {t.ui.hourly}
-            </div>
-            <div className="grid gap-2">
-              {hours.map((h) => {
-                const S = sky(t, h.code);
-                const w = Math.min(100, (h.wind / 60) * 100);
-                const g = Math.min(100, (h.gust / 60) * 100);
-                const strong = h.wind >= 22 || h.gust >= 38;
-                return (
-                  <div key={h.h} className="grid grid-cols-[3rem_1.5rem_2.75rem_minmax(0,1fr)] items-center gap-2 text-sm">
-                    <span className="text-sky-100">{h.h}</span>
-                    <S.I width={18} height={18} aria-label={S.t} className="text-amber-200" />
-                    <span className="font-semibold">{r(h.temp)}°</span>
-                    <div className="min-w-0">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="inline-flex items-center gap-1">
-                          <Arrow deg={h.dir} size={14} />
-                          <b>{P.windV(h.wind)}</b> {P.uLabel} <span className="text-sky-200">{t.ui.gustsShort(P.windV(h.gust))}</span>
-                        </span>
-                        {h.rain >= 30 && <span className="text-sky-200">{t.ui.rainH(r(h.rain))}</span>}
-                      </div>
-                      <div className="relative mt-1 h-2 rounded-full bg-white/10">
-                        <div className="absolute inset-y-0 left-0 rounded-full bg-white/25" style={{ width: `${g}%` }} />
-                        <div className="absolute inset-y-0 left-0 rounded-full" style={{ width: `${w}%`, background: strong ? "#f97316" : "#7dd3fc" }} />
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
-            </div>
-            <p className="mt-3 text-xs text-sky-200">{t.ui.barNote(wind(22))}</p>
+          <p className="text-sm text-sky-200">{S2.radarHint}</p>
+          <div className="mt-3">
+            <RadarMap compact />
           </div>
+          <a
+            href={`/${P.lang}/radar`}
+            className="mt-3 flex min-h-11 items-center justify-center gap-1 rounded-2xl border border-white/15 bg-white/10 px-4 font-semibold transition hover:bg-white/15 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+          >
+            {S2.radarOpen} <ChevronRight width={18} height={18} aria-hidden />
+          </a>
         </section>
       )}
+
+      {/* Más información: páginas propias */}
+      <section className="mx-auto max-w-3xl px-4 pt-8">
+        <h2 className="text-2xl font-bold">{S2.moreTitle}</h2>
+        <div className="mt-3 grid gap-2 sm:grid-cols-3">
+          {[
+            { href: `/${P.lang}/sea-temperature`, I: Droplets, title: t.sea.nav, sub: S2.seaSub },
+            { href: `/${P.lang}/beach`, I: MapPin, title: S2.beach.nav, sub: S2.beach.sub },
+            { href: `/${P.lang}/weather-history`, I: BarChart3, title: S2.history.nav, sub: S2.history.sub },
+          ].map(({ href, I, title, sub }) => (
+            <a
+              key={href}
+              href={href}
+              className="flex min-h-[72px] items-center gap-3 rounded-2xl border border-white/10 bg-white/5 p-4 transition hover:bg-white/10 focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-orange-400"
+            >
+              <I width={24} height={24} aria-hidden className="shrink-0 text-sky-300" />
+              <span className="min-w-0 flex-1">
+                <span className="block font-bold">{title}</span>
+                <span className="block text-sm text-sky-200">{sub}</span>
+              </span>
+              <ChevronRight width={20} height={20} aria-hidden className="shrink-0 text-amber-300" />
+            </a>
+          ))}
+        </div>
+      </section>
 
     </div>
   );

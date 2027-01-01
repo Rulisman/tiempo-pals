@@ -57,7 +57,7 @@ export default async function Home({ params }: Props) {
       <div className="mx-auto mt-6 max-w-3xl px-4">
         <TravelLinks lang={lang} />
       </div>
-      <Guide lang={lang} />
+      <Guide lang={lang} parts={["winds", "faq"]} />
       <Footer lang={lang} />
     </main>
   );

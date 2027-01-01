@@ -19,7 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       alternates: { languages },
     }));
   });
-  const main = (["", "/sea-temperature", "/radar", "/kitesurf-windsurf", "/about"] as const).flatMap((path) => {
+  const main = (["", "/radar", "/sea-temperature", "/kitesurf-windsurf", "/beach", "/weather-history", "/about"] as const).flatMap((path) => {
     const languages = Object.fromEntries(LANGS.map((l) => [DICTS[l].locale, `${SITE_URL}/${l}${path}`]));
     return LANGS.map((l) => ({
       url: `${SITE_URL}/${l}${path}`,

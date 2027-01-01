@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
-import { ArrowLeft, CalendarDays, Droplets, ExternalLink, Sun, Wind } from "lucide-react";
+import { ArrowLeft, BarChart3, CalendarDays, CloudRain, Droplets, ExternalLink, MapPin, Sun, Wind } from "lucide-react";
 import { ABOUT_OFFICIAL, ABOUT_SOURCES } from "@/lib/about-sources";
 import { ABOUT_EXTRA, ABOUT_UPDATED } from "@/lib/about-extra";
 import { NAUTIC } from "@/lib/nautic";
+import { RADAR } from "@/lib/radar";
+import { SECTIONS } from "@/lib/sections";
 import { GUIDE, guidePage, isTravelLang } from "@/lib/travel";
 import type { Lang } from "@/lib/i18n";
 import { DICTS } from "@/lib/dict";
@@ -33,7 +35,10 @@ export default async function About({ params }: Props) {
   const what = [
     { href: `/${lang}`, I: Sun, title: t.nav.home, d: X.what.home },
     { href: `/${lang}/sea-temperature`, I: Droplets, title: t.sea.nav, d: X.what.sea },
+    { href: `/${lang}/radar`, I: CloudRain, title: RADAR[lang].nav, d: RADAR[lang].homeSub },
     { href: `/${lang}/kitesurf-windsurf`, I: Wind, title: NAUTIC[lang].nav, d: X.what.kite },
+    { href: `/${lang}/beach`, I: MapPin, title: SECTIONS[lang].beach.nav, d: SECTIONS[lang].beach.sub },
+    { href: `/${lang}/weather-history`, I: BarChart3, title: SECTIONS[lang].history.nav, d: SECTIONS[lang].history.sub },
     ...(isTravelLang(lang) ? [{ href: `/${lang}/${GUIDE}`, I: CalendarDays, title: guidePage(lang).h1, d: X.what.guide }] : []),
   ];
   return (

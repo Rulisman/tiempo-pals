@@ -16,7 +16,9 @@ const STEP_MS = 700;
 
 type Frame = { time: number; path: string };
 
-export default function RadarMap() {
+/* compact: versión de la portada. Se carga al acercarse a la pantalla, se anima sola
+   y no atrapa el dedo al desplazar la página (el mapa no se arrastra ni se amplía) */
+export default function RadarMap({ compact = false }: { compact?: boolean }) {
   const { lang, t } = usePrefs();
   const T = RADAR[lang];
   const box = useRef<HTMLDivElement>(null);
@@ -26,9 +28,23 @@ export default function RadarMap() {
   const [failed, setFailed] = useState(false);
   const [idx, setIdx] = useState(0);
   const [playing, setPlaying] = useState(false);
+  const [near, setNear] = useState(!compact);
+
+  useEffect(() => {
+    if (near || !box.current) return;
+    const io = new IntersectionObserver((e) => {
+      if (e.some((x) => x.isIntersecting)) {
+        setNear(true);
+        io.disconnect();
+      }
+    }, { rootMargin: "300px" });
+    io.observe(box.current);
+    return () => io.disconnect();
+  }, [near]);
 
   /* Mapa y capas del radar */
   useEffect(() => {
+    if (!near) return;
     let alive = true;
     (async () => {
       try {
@@ -37,7 +53,8 @@ export default function RadarMap() {
         const data = await res.json();
         const past: Frame[] = data?.radar?.past ?? [];
         if (!alive || !box.current || !past.length) throw new Error("sin imágenes");
-        const m = L.map(box.current, { center: PALS, zoom: 8, minZoom: 5, maxZoom: 10, zoomControl: true, attributionControl: true });
+        const still = compact ? { dragging: false, touchZoom: false, scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false } : {};
+        const m = L.map(box.current, { center: PALS, zoom: compact ? 7 : 8, minZoom: 5, maxZoom: 10, zoomControl: !compact, attributionControl: true, ...still });
         L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
           maxZoom: 10,
           className: "radar-base",
@@ -58,6 +75,7 @@ export default function RadarMap() {
         map.current = m;
         setFrames(past);
         setIdx(past.length - 1);
+        if (compact) setPlaying(true);
       } catch {
         if (alive) setFailed(true);
       }
@@ -68,7 +86,7 @@ export default function RadarMap() {
       map.current = null;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+  }, [near]);
 
   /* Mostrar solo la imagen elegida */
   useEffect(() => {
@@ -90,7 +108,7 @@ export default function RadarMap() {
 
   return (
     <div className="overflow-hidden rounded-3xl border border-white/10 bg-[#0d1b2e]">
-      <div className="relative h-[60vh] max-h-[520px] min-h-[360px]">
+      <div className={`relative ${compact ? "h-[300px]" : "h-[60vh] max-h-[520px] min-h-[360px]"}`}>
         <div ref={box} className="absolute inset-0" role="img" aria-label={T.h1} />
         {!frames && !failed && <div className="absolute inset-0 grid place-items-center text-sky-100">{T.loading}</div>}
         {failed && <div className="absolute inset-0 grid place-items-center p-6 text-center text-sky-100">{T.error}</div>}
@@ -99,12 +117,14 @@ export default function RadarMap() {
         <button className={btn} onClick={() => setPlaying((p) => !p)} disabled={!frames} aria-label={playing ? T.pause : T.play}>
           {playing ? <Pause width={20} height={20} aria-hidden /> : <Play width={20} height={20} aria-hidden />}
         </button>
+        {!compact && (<>
         <button className={btn} onClick={() => { setPlaying(false); setIdx((i) => Math.max(0, i - 1)); }} disabled={!frames || idx === 0} aria-label={T.prev}>
           <ChevronLeft width={20} height={20} aria-hidden />
         </button>
         <button className={btn} onClick={() => { setPlaying(false); setIdx((i) => Math.min((frames?.length ?? 1) - 1, i + 1)); }} disabled={!frames || idx === (frames?.length ?? 1) - 1} aria-label={T.next}>
           <ChevronRight width={20} height={20} aria-hidden />
         </button>
+        </>)}
         <div className="min-w-0 flex-1" aria-live="polite">
           {frame && (
             <>
@@ -114,7 +134,7 @@ export default function RadarMap() {
           )}
         </div>
       </div>
-      {frames && (
+      {frames && !compact && (
         <input
           type="range"
           min={0}

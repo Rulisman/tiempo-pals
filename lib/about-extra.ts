@@ -11,12 +11,12 @@ type Extra = {
   updated: (d: string) => string;
 };
 
-export const ABOUT_UPDATED = "2026-12-28";
+export const ABOUT_UPDATED = "2027-01-01";
 
 const es: Extra = {
   whatTitle: "Qué encontrarás en MeteoPals",
   what: {
-    home: "Veredicto del día para ir a la playa, viento, olas, agua, previsión por horas y a 16 días e histórico de 5 años.",
+    home: "Veredicto del día para ir a la playa, viento, olas, agua, avisos, radar de lluvia y previsión por horas y a 16 días.",
     sea: "Temperatura del agua hoy, los próximos días y la media de cada mes.",
     kite: "Viento en nudos hora a hora, aviso de viento de tierra, zonas, temporada y normas.",
     guide: "Qué tiempo hace en Pals cada mes del año y cuál es la mejor época para ir.",
@@ -27,14 +27,14 @@ const es: Extra = {
     { h: "Medias por meses", p: ["La temperatura media del agua de cada mes se calcula con los datos diarios de 2023 a 2026, que es desde cuando hay datos marinos de Open-Meteo para Pals. Los días de viento por mes, con los datos hora a hora de 2021 a 2026. Los modelos tienden a quedarse cortos con el viento de costa, así que esas cifras sirven sobre todo para comparar meses."] },
     { h: "La foto", p: ["La foto aérea de la Platja de Pals con las Illes Medes al fondo se usa con permiso."] },
   ],
-  units: "Puedes ver el viento en km/h, en nudos o en la escala Beaufort. En el móvil, el selector está en el menú (☰); en pantallas grandes, arriba. La web recuerda tu elección en este dispositivo. En la página de kitesurf y windsurf el viento va siempre en nudos.",
+  units: "Puedes ver el viento en km/h, en nudos o en la escala Beaufort. En el móvil, el selector está en el menú (☰); en pantallas grandes, arriba. La web recuerda tu elección en este dispositivo.",
   updated: (d) => `Página actualizada el ${d}.`,
 };
 
 const ca: Extra = {
   whatTitle: "Què hi trobaràs, a MeteoPals",
   what: {
-    home: "Veredicte del dia per anar a la platja, vent, onades, aigua, previsió per hores i a 16 dies i històric de 5 anys.",
+    home: "Veredicte del dia per anar a la platja, vent, onades, aigua, avisos, radar de pluja i previsió per hores i a 16 dies.",
     sea: "Temperatura de l'aigua avui, els pròxims dies i la mitjana de cada mes.",
     kite: "Vent en nusos hora a hora, avís de vent de terra, zones, temporada i normes.",
     guide: "Quin temps fa a Pals cada mes de l'any i quina és la millor època per anar-hi.",
@@ -45,14 +45,14 @@ const ca: Extra = {
     { h: "Mitjanes per mesos", p: ["La temperatura mitjana de l'aigua de cada mes es calcula amb les dades diàries del 2023 al 2026, que és des de quan hi ha dades marines d'Open-Meteo per a Pals. Els dies de vent per mes, amb les dades hora a hora del 2021 al 2026. Els models tendeixen a quedar-se curts amb el vent de costa, així que aquestes xifres serveixen sobretot per comparar mesos."] },
     { h: "La foto", p: ["La foto aèria de la Platja de Pals amb les Illes Medes al fons s'utilitza amb permís."] },
   ],
-  units: "Pots veure el vent en km/h, en nusos o en l'escala Beaufort. Al mòbil, el selector és al menú (☰); en pantalles grans, a dalt. El web recorda la teva elecció en aquest dispositiu. A la pàgina de kitesurf i windsurf el vent va sempre en nusos.",
+  units: "Pots veure el vent en km/h, en nusos o en l'escala Beaufort. Al mòbil, el selector és al menú (☰); en pantalles grans, a dalt. El web recorda la teva elecció en aquest dispositiu.",
   updated: (d) => `Pàgina actualitzada el ${d}.`,
 };
 
 const en: Extra = {
   whatTitle: "What you'll find on MeteoPals",
   what: {
-    home: "Today's beach verdict, wind, waves, water, hourly and 16-day forecast and 5 years of history.",
+    home: "Today's beach verdict, wind, waves, water, warnings, rain radar and the hourly and 16-day forecast.",
     sea: "Sea temperature today, over the next few days and the average for each month.",
     kite: "Hourly wind in knots, offshore-wind warning, zones, season and rules.",
     guide: "What the weather is like in Pals in every month of the year, and the best time to go.",
@@ -63,14 +63,14 @@ const en: Extra = {
     { h: "Monthly averages", p: ["Each month's average sea temperature is based on daily data from 2023 to 2026, which is when Open-Meteo's marine data for Pals begins. Windy days per month use hourly data from 2021 to 2026. Models tend to underestimate coastal wind, so those figures are mainly useful for comparing months."] },
     { h: "The photo", p: ["The aerial photo of Pals beach with the Medes Islands in the background is used with permission."] },
   ],
-  units: "You can show the wind in km/h, knots or on the Beaufort scale. On a phone, the selector is in the menu (☰); on larger screens, at the top. The site remembers your choice on this device. On the kitesurf and windsurf page, wind is always in knots.",
+  units: "You can show the wind in km/h, knots or on the Beaufort scale. On a phone, the selector is in the menu (☰); on larger screens, at the top. The site remembers your choice on this device.",
   updated: (d) => `Page updated on ${d}.`,
 };
 
 const fr: Extra = {
   whatTitle: "Ce que vous trouverez sur MeteoPals",
   what: {
-    home: "Le verdict plage du jour, le vent, les vagues, l'eau, les prévisions heure par heure et à 16 jours et 5 ans d'historique.",
+    home: "Le verdict plage du jour, le vent, les vagues, l'eau, les alertes, le radar de pluie et les prévisions heure par heure et à 16 jours.",
     sea: "La température de l'eau aujourd'hui, les prochains jours et la moyenne de chaque mois.",
     kite: "Le vent en nœuds heure par heure, l'alerte vent de terre, les zones, la saison et les règles.",
     guide: "La météo à Pals mois par mois, toute l'année, et la meilleure période pour y aller.",
@@ -81,14 +81,14 @@ const fr: Extra = {
     { h: "Moyennes mensuelles", p: ["La température moyenne de l'eau de chaque mois est calculée à partir des données quotidiennes de 2023 à 2026, date à laquelle commencent les données marines d'Open-Meteo pour Pals. Les jours de vent par mois utilisent les données horaires de 2021 à 2026. Les modèles sous-estiment souvent le vent sur la côte : ces chiffres servent surtout à comparer les mois."] },
     { h: "La photo", p: ["La photo aérienne de la plage de Pals avec les îles Medes en arrière-plan est utilisée avec autorisation."] },
   ],
-  units: "Vous pouvez afficher le vent en km/h, en nœuds ou sur l'échelle de Beaufort. Sur mobile, le sélecteur se trouve dans le menu (☰) ; sur grand écran, en haut. Le site mémorise votre choix sur cet appareil. Sur la page kitesurf et windsurf, le vent est toujours en nœuds.",
+  units: "Vous pouvez afficher le vent en km/h, en nœuds ou sur l'échelle de Beaufort. Sur mobile, le sélecteur se trouve dans le menu (☰) ; sur grand écran, en haut. Le site mémorise votre choix sur cet appareil.",
   updated: (d) => `Page mise à jour le ${d}.`,
 };
 
 const de: Extra = {
   whatTitle: "Was Sie auf MeteoPals finden",
   what: {
-    home: "Das Strandurteil für heute, Wind, Wellen, Wasser, stündliche und 16-Tage-Vorhersage und 5 Jahre Rückblick.",
+    home: "Das Strandurteil für heute, Wind, Wellen, Wasser, Warnungen, Regenradar und die stündliche und 16-Tage-Vorhersage.",
     sea: "Die Wassertemperatur heute, in den nächsten Tagen und im Mittel jedes Monats.",
     kite: "Wind in Knoten Stunde für Stunde, Warnung bei ablandigem Wind, Zonen, Saison und Regeln.",
     guide: "Wie das Wetter in Pals in jedem Monat des Jahres ist und wann die beste Reisezeit ist.",
@@ -99,14 +99,14 @@ const de: Extra = {
     { h: "Monatsmittel", p: ["Die mittlere Wassertemperatur jedes Monats beruht auf Tageswerten von 2023 bis 2026, denn erst seitdem gibt es Meeresdaten von Open-Meteo für Pals. Die Windtage pro Monat beruhen auf Stundenwerten von 2021 bis 2026. Modelle unterschätzen den Wind an der Küste oft, daher eignen sich diese Zahlen vor allem zum Vergleich der Monate."] },
     { h: "Das Foto", p: ["Das Luftbild vom Strand von Pals mit den Medes-Inseln im Hintergrund wird mit Erlaubnis verwendet."] },
   ],
-  units: "Sie können den Wind in km/h, Knoten oder auf der Beaufort-Skala anzeigen. Auf dem Handy finden Sie die Auswahl im Menü (☰), auf großen Bildschirmen oben. Die Seite merkt sich Ihre Wahl auf diesem Gerät. Auf der Seite für Kite- und Windsurfer wird der Wind immer in Knoten angegeben.",
+  units: "Sie können den Wind in km/h, Knoten oder auf der Beaufort-Skala anzeigen. Auf dem Handy finden Sie die Auswahl im Menü (☰), auf großen Bildschirmen oben. Die Seite merkt sich Ihre Wahl auf diesem Gerät.",
   updated: (d) => `Seite aktualisiert am ${d}.`,
 };
 
 const nl: Extra = {
   whatTitle: "Wat je vindt op MeteoPals",
   what: {
-    home: "Het strandoordeel van vandaag, wind, golven, water, verwachting per uur en voor 16 dagen en 5 jaar historie.",
+    home: "Het strandoordeel van vandaag, wind, golven, water, waarschuwingen, regenradar en de verwachting per uur en voor 16 dagen.",
     sea: "De watertemperatuur vandaag, de komende dagen en het gemiddelde per maand.",
     kite: "Wind in knopen per uur, waarschuwing bij aflandige wind, zones, seizoen en regels.",
     guide: "Hoe het weer in Pals is in elke maand van het jaar, en wanneer je het best kunt gaan.",
@@ -117,7 +117,7 @@ const nl: Extra = {
     { h: "Maandgemiddelden", p: ["De gemiddelde watertemperatuur per maand is berekend met dagwaarden van 2023 tot 2026, want pas sindsdien heeft Open-Meteo zeedata voor Pals. De winddagen per maand gebruiken uurwaarden van 2021 tot 2026. Modellen onderschatten de wind aan de kust vaak, dus die cijfers zijn vooral nuttig om maanden te vergelijken."] },
     { h: "De foto", p: ["De luchtfoto van het strand van Pals met de Medes-eilanden op de achtergrond wordt met toestemming gebruikt."] },
   ],
-  units: "Je kunt de wind tonen in km/u, knopen of op de schaal van Beaufort. Op je telefoon zit de keuze in het menu (☰), op grote schermen bovenaan. De site onthoudt je keuze op dit apparaat. Op de pagina voor kite- en windsurfers staat de wind altijd in knopen.",
+  units: "Je kunt de wind tonen in km/u, knopen of op de schaal van Beaufort. Op je telefoon zit de keuze in het menu (☰), op grote schermen bovenaan. De site onthoudt je keuze op dit apparaat.",
   updated: (d) => `Pagina bijgewerkt op ${d}.`,
 };
 

@@ -1,6 +1,7 @@
 import { LANGS, type Lang } from "@/lib/i18n";
 import { NAUTIC } from "@/lib/nautic";
 import { RADAR } from "@/lib/radar";
+import { SECTIONS } from "@/lib/sections";
 import { DICTS } from "@/lib/dict";
 import { Logo } from "./header";
 
@@ -47,6 +48,12 @@ export default function Footer({ lang, path = "", only }: { lang: Lang; path?: s
           </a>
           <a href={`/${lang}/kitesurf-windsurf`} className={link}>
             {NAUTIC[lang].nav}
+          </a>
+          <a href={`/${lang}/beach`} className={link}>
+            {SECTIONS[lang].beach.nav}
+          </a>
+          <a href={`/${lang}/weather-history`} className={link}>
+            {SECTIONS[lang].history.nav}
           </a>
           <a href={`/${lang}/about`} className={link}>
             {t.nav.about}
