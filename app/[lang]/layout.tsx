@@ -5,6 +5,7 @@ import "../globals.css";
 import { SITE_URL } from "@/lib/site";
 import { LANGS, isLang } from "@/lib/i18n";
 import { PrefsProvider } from "@/components/prefs";
+import BackToTop from "@/components/back-to-top";
 
 export const dynamicParams = false;
 export function generateStaticParams() {
@@ -41,7 +42,10 @@ export default async function RootLayout({ children, params }: { children: React
   return (
     <html lang={lang}>
       <body className={`${outfit.variable} antialiased`}>
-        <PrefsProvider lang={lang}>{children}</PrefsProvider>
+        <PrefsProvider lang={lang}>
+          {children}
+          <BackToTop />
+        </PrefsProvider>
       </body>
     </html>
   );
